@@ -183,7 +183,7 @@ Kód: CSS bloky `/* step navigation */`, `/* 1 · philosophy */` … `/* 8 · su
 
 **V repe hotové 24. 10.:** `CNAME`, `hreflang` a `og:image` s plnou adresou `https://miluj.julimvision.com/…`, presmerovania starých adres, `404.html`. Od tejto chvíle `martinsiladi-spec.github.io/miluj-web/` presmeruje na `miluj.julimvision.com`.
 **24. 10. večer:** DNS vo WEDOS prepnuté (zóna 2026102402, `miluj CNAME martinsiladi-spec.github.io`, ChatGPT TXT zmazané). Web beží na `http://miluj.julimvision.com/` vo všetkých jazykoch, presmerovania aj 404 fungujú. **Zostáva:** po vydaní certifikátu zaškrtnúť **Enforce HTTPS** v GitHub → Settings → Pages.
-**Problém (24. 10., 23:40):** jeden DNS server WEDOS (odpovedá z IP `75.2.92.86`) stále posiela starú zónu `2026100302` (CNAME na ChatGPT), druhý (`45.138.106.1`) novú `2026102402`. Návštevníci náhodne vidia starý alebo nový web a GitHub nevie vydať certifikát. Martin má kontaktovať podporu WEDOS (vynútiť synchronizáciu zóny). Overenie: `dns.google/resolve?name=julimvision.com&type=SOA&cd=1` opakovane, porovnať serial a „Comment“. Starý web na ChatGPT Sites zatiaľ nevypínať.
+**Vyriešené (3. 11.):** WEDOS medzičasom zosynchronizoval všetky DNS servery (aj ázijské). Certifikát GitHub vydal po odstránení a opätovnom pridaní domény v Settings → Pages; `https://miluj.julimvision.com` funguje a Enforce HTTPS je zapnuté.
 
 **DNS je vo WEDOS (`julimvision.com`). Dnes:**
 - `miluj CNAME custom-domains.chatgpt.site`;
@@ -202,7 +202,7 @@ Kód: CSS bloky `/* step navigation */`, `/* 1 · philosophy */` … `/* 8 · su
 
 1. ~~Prerobiť `/temple-houses`~~: Martin 23. 10. rozhodol, že **podstránku Temple Houses zatiaľ nerobíme**, stačí sekcia Grounds na úvodnej stránke.
 2. ~~SK/ES verzie úvodnej stránky~~: hotové 23. 10. (generátor `tools/build_i18n.py`). Podstránka `/water` preložená tiež (23. 10. večer).
-3. **Doména prepnutá** 24. 10. (bod 8); zostáva Enforce HTTPS po vydaní certifikátu.
+3. ~~Prepnúť doménu~~: hotové, `https://miluj.julimvision.com` beží s platným certifikátom (3. 11.). Tlačidlo na julimvision.com vrátiť na `https://miluj.julimvision.com/`; dočasná kópia na hostingu WEDOS (`julimvision.com/miluj-web/miluj/`) sa potom môže zmazať.
 4. Odpovede od Martina (23. 10., zapracované na webe):
    - **všetkých 22 domov sú Temple Houses**, každý s iným zameraním na liečenie;
    - **bazén** je zásobený vodou systému, jeho časť je vodíková, liečenie prebieha aj cez pokožku pri pobyte v bazéne;
