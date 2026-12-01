@@ -359,6 +359,83 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .inv-form[hidden],.inv-done[hidden],.inv-error[hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){.inv-dialog[open]{animation:none}}
 
+/* ambassadors (replaces the investor section; the investor request stays as a quiet link) */
+.amb{position:relative;background:var(--paper);color:var(--ink);padding-block:120px}
+.amb-anchor{position:absolute;top:0}
+.amb .eyebrow{color:#8A6D2C}
+.amb-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.amb h2{font-size:var(--fs-h2);margin-top:14px;max-width:14ch}
+.amb h2 em.g{color:#9A7A33}
+.amb-lead p{color:var(--mute-l)}
+.amb-lead p + p{margin-top:14px}
+.amb-map{margin-top:56px;background:var(--night);color:var(--ivory);border-radius:24px;padding:22px 24px 24px;box-shadow:0 30px 70px rgba(27,26,21,.18)}
+.amb-map .eyebrow{color:var(--gold)}
+.amb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.amb-legend{display:flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--mute-d)}
+.amb-legend .d{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.amb-legend .d.b{margin-left:12px;background:var(--gold-2);box-shadow:0 0 0 4px rgba(227,204,148,.22)}
+.amb-stage{position:relative;margin-top:14px}
+.amb-plot{position:relative}
+.amb-svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:manipulation}
+.amb-svg path{fill:none;stroke-linecap:round;stroke-dasharray:0 1;stroke-width:.56}
+.amb-svg .base{stroke:rgba(245,239,226,.15)}
+.amb-svg .langs path{stroke:var(--gold);opacity:.5;transition:opacity .45s var(--ease-out),stroke .45s var(--ease-out),stroke-width .45s var(--ease-out)}
+.amb-svg .langs path.pulse{opacity:1;stroke:var(--gold-2)}
+.amb-map.focus .amb-svg .langs path{opacity:.2}
+.amb-map.focus .amb-svg .langs path.on{opacity:1;stroke:var(--gold-2);stroke-width:.72}
+.amb-svg .bali circle{fill:var(--gold-2)}
+.amb-svg .bali .ring{fill:none;stroke:var(--gold-2);stroke-width:.25;transform-origin:center;transform-box:fill-box;animation:ring 2.4s ease-out infinite}
+.amb-bali{position:absolute;transform:translate(10px,-50%);font:500 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);white-space:nowrap;pointer-events:none}
+.amb-info{position:absolute;left:0;bottom:2%;width:min(320px,34%);padding:16px 18px;border-radius:16px;background:rgba(11,14,12,.66);border:1px solid var(--line-d);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.amb-k{font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.amb-info h3{font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin-top:6px;color:var(--ivory)}
+.amb-meta{font-size:var(--fs-small);color:var(--mute-d);margin-top:8px}
+.amb-pick{all:unset;cursor:pointer;margin-top:12px;font:500 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);border-bottom:1px solid rgba(227,204,148,.5);padding-bottom:4px}
+.amb-pick[hidden]{display:none}
+.amb-keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-d)}
+.amb-keys button{all:unset;cursor:pointer;font:400 13px/1 var(--body);color:var(--mute-d);padding:.6em .95em;border-radius:999px;border:1px solid rgba(194,162,94,.28);transition:background .25s,color .25s,border-color .25s}
+.amb-keys button:hover{border-color:var(--gold);color:var(--ivory)}
+.amb-keys button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.amb-keys button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.amb-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
+.amb-cols > div{border-top:1px solid rgba(27,26,21,.2);padding-top:22px}
+.amb-cols h4{margin:0 0 12px;font:500 15px var(--body);color:#8A6D2C}
+.amb-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.amb-cols li{position:relative;padding-left:20px;color:var(--mute-l);font-size:var(--fs-body);line-height:1.5}
+.amb-cols li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#C2A25E}
+.amb-stone-row{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:80px}
+.amb-stone{margin:0;position:relative;aspect-ratio:5/4;border-radius:10px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vw,26px);
+  background:
+    radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.10),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E"),
+    #4A4A43;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -30px 60px rgba(0,0,0,.35),0 30px 60px rgba(27,26,21,.25)}
+.cv{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:rgba(30,30,26,.72);text-shadow:0 1px 0 rgba(255,255,255,.16),0 -1px 0 rgba(0,0,0,.55);font-size:clamp(14px,1.5vw,19px);margin:0}
+.cv.t{font-size:clamp(17px,2vw,26px);letter-spacing:.3em;text-align:center;color:rgba(214,186,120,.78);text-shadow:0 1px 0 rgba(255,255,255,.1),0 -1px 0 rgba(0,0,0,.6)}
+.cv-rows{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px) clamp(18px,3vw,36px)}
+.cv-rows .cv{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,12px)}
+.cv-rows .cv::after{content:"";height:2px;border-radius:2px;background:rgba(0,0,0,.42);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.amb-carve h3{font-size:var(--fs-h3);margin-top:12px;max-width:20ch}
+.amb-carve > p:not(.eyebrow):not(.wa-note):not(.amb-inv){color:var(--mute-l);margin-top:14px}
+.amb-carve .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.amb-inv{margin-top:28px;padding-top:18px;border-top:1px solid rgba(27,26,21,.14);font-size:var(--fs-small);color:var(--mute-l)}
+.amb-link{all:unset;cursor:pointer;color:#7A5F1F;border-bottom:1px solid rgba(122,95,31,.4)}
+.amb-link:focus-visible{outline:2px solid #8A6D2C;outline-offset:2px}
+@media (max-width:900px){
+  .amb{padding-block:88px}
+  .amb-head,.amb-stone-row{grid-template-columns:1fr;gap:28px}
+  .amb-map{padding:18px 14px 18px;border-radius:18px;margin-left:calc(-1 * var(--gut) + 8px);margin-right:calc(-1 * var(--gut-r) + 8px)}
+  .amb-info{position:static;width:auto;margin-top:12px}
+  .amb-bali{font-size:9px;transform:translate(calc(-100% - 7px),-50%)}
+  .amb-keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .amb-keys::-webkit-scrollbar{display:none}
+  .amb-keys button{flex:none}
+  .amb-cols{grid-template-columns:1fr;gap:28px}
+  .amb-svg path{stroke-width:.7}
+}
+@media (prefers-reduced-motion: reduce){.amb-svg .bali .ring{animation:none}.amb-svg .langs path{transition:none}}
+
 /* closing */
 .closing{background:var(--night);padding-block:120px;text-align:center}
 .closing img{width:200px;margin:0 auto 28px;opacity:.95}
@@ -615,7 +692,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     <img class="hero-logo" src="../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum">
     <h1>Vitajte doma na <em class="g">Novej Zemi</em></h1>
     <p class="lead">Liečivé a retreatové útočisko na Bali: chrám premeny, kde sa stretáva uzemnená spiritualita, zámerná architektúra a nová veda.</p>
-    <div class="ctas"><a class="btn solid" href="#invest">Pre investorov ↗</a></div>
+    <div class="ctas"><a class="btn solid" href="#ambassadors">Stať sa ambasádorom ↗</a></div>
     <div class="cue">Posúvajte a vstúpte</div>
   </div>
 </section>
@@ -818,14 +895,90 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
   </div>
 </section>
 
-<section class="invest" id="invest">
+<section class="amb" id="ambassadors">
+  <span id="invest" class="amb-anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="i-grid">
-      <div><h2>Viac než investícia.</h2><p class="h-sub">Pozvanie tvoriť skutočný dopad.</p></div>
-      <div><p class="eyebrow">Súčasná hodnota projektu</p><div class="val">5,7 mil. €</div><p>Architektúra, voda, veda a duch, ktoré sa rozvíjajú spolu.</p></div>
+    <div class="amb-head">
+      <div><p class="eyebrow">Ambasádori MILUJ</p><h2>Jeden odkaz. <em class="g">Každý jazyk sveta.</em></h2></div>
+      <div class="amb-lead">
+        <p>Kým na Bali rastie centrum z kameňa a vody, staviame aj jeho druhý domov: online priestor pre ľudí z celého sveta. Vzdelávanie, osobný rast a liečenie. Princípy, hodnoty a technológie, na ktorých MILUJ stojí, s lektormi a špecialistami, ktorí ich žijú.</p>
+        <p>Aby tento odkaz zaznel v každom jazyku, hľadáme ambasádorov. Kto hovorí po španielsky, nesie ho do Španielska aj celej Latinskej Ameriky. Kto po francúzsky, do všetkých frankofónnych krajín.</p>
+      </div>
     </div>
-    <div class="ctas"><button type="button" class="btn dark" id="invOpen">Požiadať o prehľad pre investorov ↗</button></div>
-    <p class="wa-note">Privítame vás e-mailom a pozveme na krátky hovor.</p>
+
+    <div class="amb-map" id="ambMap">
+      <div class="amb-top"><p class="eyebrow">Mapa jazykov</p><p class="amb-legend"><span class="d"></span>Hľadáme ambasádora <span class="d b"></span>MILUJ Bali</p></div>
+      <div class="amb-stage">
+        <div class="amb-plot"><svg class="amb-svg" viewBox="-1 -1 202 90" role="img" aria-label="Mapa sveta s jazykmi, pre ktoré hľadáme ambasádorov"><path class="base" d="M129 22h1M129 23h4M124 24h1M128 24h6M136 24h0M166 24h0M124 25h1M128 25h7M165 25h1M129 26h6M166 26h0M132 27h1M149 33h0M153 33h0M152 34h1M152 35h1M152 36h2M151 37h5M152 38h2M156 38h1M153 39h0M156 39h2M121 40h0M153 40h1M121 41h1M159 41h0M123 42h0M155 42h0M158 42h1M155 43h0M158 43h1M118 44h0M124 44h0M126 44h1M158 44h0M114 45h5M125 45h2M145 45h0M115 46h3M145 46h0M115 47h4M116 48h3M117 68h0M115 70h0"/><g class="langs"><path data-l="en fr" d="M65 1h0M67 1h8M60 2h0M64 2h2M68 2h2M53 3h1M62 3h0M65 3h4M55 4h1M60 4h0M62 4h5M49 5h2M53 5h0M56 5h0M59 5h0M61 5h1M64 5h4M49 6h0M52 6h4M60 6h1M63 6h7M40 7h0M43 7h5M51 7h5M58 7h3M64 7h1M68 7h3M39 8h13M54 8h7M63 8h1M67 8h0M69 8h3M39 9h23M68 9h2M72 9h0M38 10h22M62 10h1M68 10h2M37 11h21M64 11h1M69 11h0M36 12h20M65 12h3M38 13h18M64 13h3M70 13h0M38 14h18M64 14h7M39 15h20M64 15h7M36 16h0M38 16h22M63 16h9M36 17h0M38 17h22M62 17h10M38 18h32M72 18h0M38 19h14M54 19h12M69 19h0M72 19h1M57 20h7M66 20h1M71 20h1M58 21h6M66 21h1M59 22h2M67 22h0M58 23h1"/><path data-l="da" d="M77 1h18M74 2h18M72 3h20M77 4h14M78 5h12M78 6h12M79 7h10M77 8h8M77 9h6M77 10h4M78 11h2M79 12h1"/><path data-l="no" d="M105 2h3M108 7h3M107 8h0M106 9h0M105 10h0M103 11h2M103 12h2M103 13h1"/><path data-l="ru" d="M137 2h3M140 3h2M123 4h1M136 4h9M156 4h2M160 4h0M122 5h1M134 5h15M151 5h1M25 6h0M123 6h0M129 6h25M156 6h7M175 6h1M21 7h1M113 7h1M126 7h1M129 7h1M132 7h39M173 7h3M21 8h2M113 8h4M119 8h0M121 8h10M133 8h46M22 9h3M114 9h1M118 9h63M114 10h65M115 11h58M175 11h4M181 11h0M113 12h58M175 12h3M113 13h52M171 13h0M175 13h0M114 14h51M174 14h2M115 15h49M174 15h2M116 16h13M136 16h29M167 16h0M175 16h2M116 17h13M139 17h19M162 17h7M176 17h0M118 18h6M129 18h0M142 18h6M151 18h7M163 18h5M170 18h0M120 19h3M165 19h4M120 20h4M168 20h1M171 20h0M117 21h0M120 21h4M168 21h1M120 22h3M167 22h2M123 23h1M168 23h0"/><path data-l="en" d="M31 7h8M29 8h9M27 9h11M29 10h8M26 11h10M25 12h10M25 13h3M36 13h1M26 14h0M28 14h0M23 15h1M38 15h0M53 19h0M38 20h18M38 21h19M65 21h0M38 22h20M62 22h3M37 23h20M60 23h3M36 24h27M36 25h25M36 26h24M36 27h24M37 28h22M38 29h20M40 30h16M44 31h12M46 32h2M56 32h0M47 33h0M56 33h0M47 34h0M56 34h0M13 37h0M14 38h0"/><path data-l="fi" d="M112 7h0M111 8h1M111 9h2M111 10h2M110 11h4M110 12h2"/><path data-l="sv" d="M108 8h2M107 9h2M106 10h3M106 11h1M106 12h2M106 13h2M106 14h1"/><path data-l="is" d="M90 9h0M92 9h1M90 10h2"/><path data-l="et" d="M111 13h1"/><path data-l="en" d="M98 14h1M98 15h1M97 16h0M99 16h0M98 17h2M98 18h2"/><path data-l="lv" d="M112 14h1"/><path data-l="da" d="M104 15h0M106 15h0"/><path data-l="lt" d="M111 15h1"/><path data-l="ru" d="M113 15h1M112 16h3M112 17h3"/><path data-l="en" d="M96 16h0M96 17h0"/><path data-l="de" d="M105 16h1M104 17h3M104 18h2M104 19h2M105 20h0"/><path data-l="pl" d="M108 16h3M108 17h3M108 18h3"/><path data-l="ru" d="M130 16h5M130 17h8M125 18h3M130 18h11M124 19h19M125 20h17M127 21h14M126 22h2M131 22h9M127 23h1M134 23h3M140 23h1M135 24h0"/><path data-l="nl" d="M103 17h0"/><path data-l="zh" d="M159 17h2M159 18h3M158 19h6M143 20h2M160 20h7M142 21h3M159 21h8M141 22h6M157 22h9M142 23h7M157 23h10M141 24h24M139 25h23M164 25h0M140 26h21M140 27h24M142 28h21M142 29h22M142 30h22M144 31h21M146 32h4M153 32h12M154 33h11M154 34h11M154 35h10M155 36h8M161 37h0M161 38h0"/><path data-l="fr" d="M101 18h0M100 19h3M99 20h4M100 21h3M100 22h3M100 23h1M70 48h0M70 49h0"/><path data-l="fr nl" d="M102 18h1"/><path data-l="cs" d="M107 18h0M107 19h1"/><path data-l="uk" d="M112 18h5M112 19h7M115 20h4M115 21h0"/><path data-l="mn" d="M149 18h1M144 19h13M146 20h13M146 21h12M148 22h8M150 23h6"/><path data-l="sk" d="M109 19h2"/><path data-l="fr de it" d="M104 20h0M104 21h0"/><path data-l="de" d="M106 20h2"/><path data-l="hu" d="M109 20h2M109 21h0"/><path data-l="ro" d="M112 20h1M111 21h3M112 22h2"/><path data-l="ro" d="M114 20h0"/><path data-l="it" d="M105 21h1M104 22h2M106 23h1M107 24h1M105 25h0"/><path data-l="sl" d="M107 21h0"/><path data-l="sh" d="M108 21h0M108 22h0M109 23h0"/><path data-l="sh" d="M110 21h0M110 22h1M111 23h0"/><path data-l="sh" d="M109 22h0"/><path data-l="ja" d="M172 22h0M172 23h1M173 25h0M173 26h0M172 27h2M171 28h3M171 29h1M170 30h0"/><path data-l="es" d="M96 23h3M97 24h4M97 25h2M97 26h2M97 27h1"/><path data-l="sh" d="M110 23h0"/><path data-l="bg" d="M112 23h2M112 24h1"/><path data-l="ka" d="M121 23h1M123 24h0"/><path data-l="ru" d="M138 23h1M137 24h3M137 25h1"/><path data-l="pt" d="M96 24h0M96 25h0M96 26h0"/><path data-l="bg" d="M111 24h0"/><path data-l="tr" d="M114 24h0M117 24h1M122 24h0M114 25h9M114 26h9M115 27h4"/><path data-l="el" d="M111 25h0M112 26h0M112 27h0M113 28h0"/><path data-l="fa" d="M136 25h0M136 26h0M138 26h1"/><path data-l="fa" d="M124 26h1M124 27h7M125 28h7M125 29h7M126 30h6M126 31h7M128 32h5M129 33h5M132 34h1"/><path data-l="fa" d="M137 26h0M134 27h4M133 28h4M133 29h4M133 30h4M134 31h1"/><path data-l="ko" d="M167 26h0M167 27h1M167 28h1"/><path data-l="fr ar" d="M102 27h2M99 28h5M100 29h4M100 30h4M98 31h7M96 32h9M96 33h9M97 34h8M98 35h7M99 36h7M101 37h3M102 38h1"/><path data-l="fr ar" d="M105 27h0M105 28h0M105 29h0M105 30h0"/><path data-l="ar" d="M120 27h2M119 28h2M120 29h1"/><path data-l="ar" d="M123 27h0M122 28h2M122 29h2M121 30h4M123 31h2M125 32h0"/><path data-l="en ur" d="M139 27h0M138 28h3M138 29h1M138 30h2M136 31h3M134 32h5M135 33h3M134 34h4M137 35h1"/><path data-l="fr ar" d="M97 28h1M96 29h3M95 30h4M95 31h2M95 32h0M93 33h2M93 34h0M92 35h1M92 36h0M91 37h0"/><path data-l="ar" d="M119 29h0"/><path data-l="en hi" d="M140 29h1M141 30h0M140 31h3M140 32h3M151 32h1M139 33h5M148 33h0M150 33h2M139 34h12M139 35h9M151 35h0M138 36h10M151 36h0M139 37h8M141 38h6M141 39h5M141 40h4M142 41h2M142 42h2M142 43h2M143 44h1M143 45h1"/><path data-l="es" d="M38 30h1M38 31h0M40 31h3M40 32h5M38 33h0M41 33h5M39 34h0M41 34h5M39 35h0M42 35h4M42 36h4M43 37h3M52 37h0M42 38h4M51 38h0M43 39h4M49 39h2M45 40h4"/><path data-l="ar" d="M106 30h2M111 30h1M106 31h3M111 31h2M106 32h7M106 33h7M106 34h7M106 35h7M108 36h0M110 36h3M111 37h2M113 38h0"/><path data-l="ar" d="M119 30h1M119 31h1"/><path data-l="ar" d="M114 31h4M114 32h4M114 33h4M114 34h4M114 35h5M114 36h5"/><path data-l="ar" d="M121 31h1M119 32h5M120 33h6M120 34h7M121 35h7M122 36h6M122 37h8M123 38h7M123 39h3"/><path data-l="ne" d="M144 32h1M145 33h2"/><path data-l="en" d="M58 34h0"/><path data-l="ar" d="M94 34h1M92 37h0"/><path data-l="ar" d="M96 34h0M94 35h2M93 36h3M93 37h3M92 38h4M92 39h4M91 40h5M93 41h1"/><path data-l="fr" d="M97 35h0M97 36h1M97 37h3M97 38h4M97 39h5M97 40h5M95 41h6M94 42h4M94 43h3M96 44h0"/><path data-l="ar" d="M130 35h0M129 36h1"/><path data-l="bn" d="M149 35h1M149 36h1"/><path data-l="zh" d="M166 35h0M166 36h0"/><path data-l="es" d="M55 36h0M57 37h0M58 38h0"/><path data-l="fr" d="M107 36h0M105 37h3M104 38h4M103 39h5M103 40h5M102 41h5M101 42h1M104 42h3M102 43h0"/><path data-l="fr ar" d="M109 36h0M109 37h1M109 38h3M109 39h4M109 40h4M108 41h4M108 42h4M109 43h3M109 44h3M108 45h3M109 46h0"/><path data-l="ar" d="M131 36h1M131 37h1M131 38h0M129 39h2"/><path data-l="ar" d="M114 37h6M114 38h6M114 39h6M114 40h6M113 41h7M113 42h7M113 43h6M113 44h4M119 44h0"/><path data-l="vi" d="M157 37h2M158 38h0M159 40h0M160 41h0M160 42h0M160 43h1M159 44h1M159 45h0"/><path data-l="th" d="M155 38h0M154 39h1M155 40h3M155 41h3M156 42h1M156 46h0M157 47h0"/><path data-l="en" d="M57 39h0"/><path data-l="fr" d="M59 39h1"/><path data-l="es" d="M61 39h1"/><path data-l="es" d="M63 39h0"/><path data-l="ar" d="M127 39h1M124 40h5M124 41h4M125 42h1"/><path data-l="en" d="M167 39h0M167 40h0M167 41h0M168 42h0M170 43h0M169 44h0M169 45h0M169 46h1M170 47h0"/><path data-l="es" d="M50 40h0M49 41h1"/><path data-l="en" d="M51 40h0"/><path data-l="es" d="M51 41h2"/><path data-l="fr" d="M91 41h1M91 42h2"/><path data-l="es" d="M50 42h1"/><path data-l="es" d="M52 42h1M52 43h1M53 44h0"/><path data-l="fr" d="M99 42h1M98 43h3M97 44h1"/><path data-l="en" d="M103 42h0M103 43h5M103 44h4M102 45h5M102 46h4M103 47h2M104 48h0"/><path data-l="am" d="M121 42h1M120 43h3M120 44h3M120 45h4M119 46h7M120 47h5M121 48h3"/><path data-l="es" d="M60 43h0M58 44h1M58 45h0M57 46h2M57 47h5M57 48h4M57 49h5M56 50h4M58 51h2M59 52h1"/><path data-l="pt" d="M91 43h1"/><path data-l="fr" d="M93 43h0M92 44h3M95 45h0M95 46h0"/><path data-l="fr ar" d="M124 43h0"/><path data-l="es" d="M61 44h0M59 45h0M61 45h4M60 46h6M63 47h2M62 48h3M63 49h0M63 50h0"/><path data-l="en" d="M99 44h0M99 45h1M99 46h1M99 47h1"/><path data-l="fr" d="M100 44h0M101 47h0"/><path data-l="fr" d="M101 44h1M101 45h0M101 46h0"/><path data-l="fr" d="M108 44h0M107 46h1M106 47h2M105 48h3M106 49h2"/><path data-l="ar" d="M128 44h0M128 45h0M127 46h0M126 47h1M125 48h1M124 49h2M124 50h1M124 51h0"/><path data-l="es" d="M56 45h0M55 46h0"/><path data-l="en" d="M93 45h1M93 46h0"/><path data-l="fr" d="M96 45h2M96 46h2M96 47h2M96 48h0"/><path data-l="fr" d="M112 45h1M110 46h4M109 47h5M109 48h1M112 48h0M109 49h0"/><path data-l="en" d="M67 46h0M66 47h1M67 48h0M67 49h0M67 50h0"/><path data-l="en" d="M94 46h0M94 47h1"/><path data-l="id" d="M166 47h0M157 48h1M165 48h1M157 49h1M164 49h0M158 50h0M162 50h2"/><path data-l="pt" d="M66 48h0M64 49h2M71 49h0M61 50h1M64 50h2M68 50h3M61 51h10M61 52h13M61 53h16M60 54h18M59 55h21M59 56h21M60 57h20M61 58h0M64 58h15M64 59h14M67 60h11M67 61h11M68 62h10M69 63h9M69 64h8M69 65h8M70 66h6M71 67h3M71 68h2M71 69h2M70 70h3M70 71h2M72 72h0"/><path data-l="nl" d="M68 48h1M68 49h1"/><path data-l="fr" d="M111 48h0M113 48h2M111 49h6M111 50h6M110 51h6M110 52h6M109 53h7M109 54h7M110 55h6M110 56h0M113 56h4M113 57h2M113 58h2M116 59h0"/><path data-l="en sw" d="M120 48h0M120 49h3M120 50h3M120 51h3M120 52h3M122 53h0M122 54h0"/><path data-l="id" d="M154 48h1M155 49h1M165 49h0M156 50h1M165 50h1M172 50h0M156 51h2M162 51h4M157 52h1M162 52h3M168 52h0M174 52h1M158 53h1M163 53h2M167 53h1M172 53h1M175 53h0M177 53h2M158 54h1M169 54h0M177 54h2M160 55h0M178 55h1M162 56h1M178 56h1M170 57h0"/><path data-l="fr" d="M110 49h0M108 50h2M108 51h1M109 52h0M107 53h1M108 54h0"/><path data-l="en sw" d="M118 49h1M118 50h1M117 51h2"/><path data-l="es" d="M106 50h0"/><path data-l="fr" d="M107 50h0M106 51h1M106 52h2M106 53h0"/><path data-l="es" d="M55 51h2M55 52h2M56 53h0"/><path data-l="es" d="M58 52h0M57 53h3M55 54h4M55 55h3M56 56h2M56 57h3M57 58h3M57 59h4M58 60h3M59 61h2M60 62h1"/><path data-l="fr" d="M117 52h0"/><path data-l="sw" d="M118 52h1M118 53h3M117 54h4M117 55h4M118 56h3M119 57h3M120 58h2"/><path data-l="fr" d="M117 53h0"/><path data-l="pt" d="M107 54h0M107 55h2M108 56h1M111 56h1M108 57h4M108 58h4M108 59h5M107 60h5M107 61h5M107 62h5"/><path data-l="en" d="M180 54h1M180 55h2M184 55h0M187 55h0M180 56h2M180 57h0M183 57h0"/><path data-l="en" d="M189 56h0"/><path data-l="en" d="M116 57h2M116 58h2M114 59h1M117 59h1M113 60h5M113 61h3M113 62h2"/><path data-l="es" d="M62 58h1M62 59h1M62 60h4M62 61h4M62 62h5M62 63h6M63 64h2M68 64h0M63 65h2"/><path data-l="en" d="M119 58h0M119 59h0M119 60h0"/><path data-l="pt" d="M120 59h2M120 60h2M117 61h5M119 62h2M119 63h1M119 64h0M118 65h1M118 66h1M118 67h1"/><path data-l="en" d="M174 59h2M173 60h2M179 60h1M170 61h5M179 61h1M169 62h7M179 62h1M168 63h12M167 64h14M164 65h18M163 66h19M163 67h20M162 68h21M162 69h21M162 70h20M162 71h20M162 72h6M172 72h9M162 73h3M172 73h0M174 73h6M174 74h5M174 75h4M174 76h2M175 78h1M175 79h0"/><path data-l="fr" d="M127 60h0M127 61h1M125 62h2M125 63h2M125 64h1M124 65h2M124 66h2M124 67h1"/><path data-l="en" d="M116 62h2M115 63h3M115 64h3M116 65h1"/><path data-l="en" d="M107 63h4M108 64h3M108 65h3M108 66h2M108 67h2M109 68h1M109 69h1"/><path data-l="en" d="M112 63h2M112 64h2M112 65h3M111 66h4M111 67h3M112 68h0"/><path data-l="es" d="M62 64h0M62 65h0M62 66h1M62 67h0M62 68h0M62 69h0M62 70h0M62 71h0M62 72h0M62 73h0M62 74h0M62 75h0M62 76h0M62 77h0M62 78h0M62 79h1M63 80h0M63 81h0M63 82h0M63 83h0M64 84h0M64 85h2M65 86h2"/><path data-l="es" d="M66 64h1M66 65h2M67 66h2M68 67h2M69 68h1"/><path data-l="fr" d="M191 65h0"/><path data-l="es" d="M64 66h2M63 67h4M63 68h5M63 69h7M63 70h6M63 71h5M63 72h5M63 73h5M63 74h6M63 75h7M63 76h6M63 77h4M63 78h3M64 79h3M64 80h2M64 81h2M64 82h3M64 83h2M65 84h1"/><path data-l="en" d="M116 66h1M115 67h2M111 68h0M113 68h3M111 69h6M109 70h5M116 70h1M110 71h6M110 72h5M110 73h3"/><path data-l="es" d="M69 71h0M69 72h2M69 73h2"/><path data-l="en" d="M192 74h0M192 75h0M192 76h1M191 77h0M189 78h0M188 79h0M186 80h1M184 81h1"/><path data-l="en" d="M66 44h0"/><path data-l="en" d="M91 42h0"/><path data-l="en" d="M199 62h0"/><path data-l="en fr" d="M193 61h0"/><path data-l="en" d="M71 85h0"/><path data-l="es" d="M53 45h0"/><path data-l="pt" d="M171 57h0"/><path data-l="fr de" d="M103 19h0"/><path data-l="sh sq" d="M111 23h0"/><path data-l="el" d="M117 28h0"/><path data-l="sq" d="M110 24h0"/><path data-l="tr" d="M118 28h0"/><path data-l="hy" d="M123 25h0"/><path data-l="ar" d="M128 35h0"/><path data-l="ar" d="M126 32h0"/><path data-l="ar" d="M119 30h0"/><path data-l="he" d="M119 30h0"/><path data-l="id" d="M165 48h0"/></g><g class="bali" transform="translate(164.7 56.5)"><circle class="ring" r="2.2"/><circle r=".75"/></g></svg>
+        <span class="amb-bali" style="left:82.03%;top:63.89%">MILUJ Bali</span></div>
+        <div class="amb-info" id="ambInfo" aria-live="polite">
+          <p class="amb-k" id="ambK">Mapa sveta</p>
+          <h3 id="ambName">Každý jazyk čaká na svoj hlas</h3>
+          <p class="amb-meta" id="ambMeta">Ukážte na krajinu alebo vyberte jazyk.</p>
+          <button type="button" class="amb-pick" id="ambPick" hidden>Chcem niesť tento jazyk ↗</button>
+        </div>
+      </div>
+      <div class="amb-keys" id="ambKeys" role="group" aria-label="Jazyky"></div>
+    </div>
+
+    <div class="amb-cols">
+      <div><h4>Čo ambasádor robí</h4><ul>
+        <li>Prenáša odkaz MILUJ do svojho jazyka a kultúry, nielen do slov.</li>
+        <li>Buduje okolo neho komunitu vo svojej krajine.</li>
+        <li>Zúčastňuje sa vybraných stretnutí so zakladateľmi a má skutočný hlas pri tom, ako bude centrum vyzerať.</li></ul></div>
+      <div><h4>Čo dostáva</h4><ul>
+        <li>Podiel na zisku z online priestoru.</li>
+        <li>Zľavové kódy na pobyty v centre.</li>
+        <li>Prístup do zákulisia a miesto v dokumentárnom filme.</li>
+        <li>Prístup ku všetkým projektom a produktom MILUJ.</li>
+        <li>Každý rok niekoľko dní v hotovom centre.</li></ul></div>
+      <div><h4>Koho hľadáme</h4><ul>
+        <li>Človeka, ktorý hodnoty MILUJ žije, nielen o nich hovorí.</li>
+        <li>Vedomie a rebríček hodnôt, v ktorom láska a pravda stoja vyššie než zisk.</li>
+        <li>Spoznáme sa v rozhovore. Energia ukáže, či sme sa našli.</li></ul></div>
+    </div>
+
+    <div class="amb-stone-row">
+      <figure class="amb-stone" aria-hidden="true">
+        <p class="cv t">Spolutvorcovia MILUJ</p>
+        <div class="cv-rows"><p class="cv">Español</p><p class="cv">Français</p><p class="cv">Deutsch</p><p class="cv">日本語</p><p class="cv">Português</p><p class="cv">Slovenčina</p></div>
+      </figure>
+      <div class="amb-carve">
+        <p class="eyebrow">Vytesané do kameňa</p>
+        <h3>Mená ambasádorov budú vytesané do kameňa centra.</h3>
+        <p>Ako podpis ľudí, ktorí MILUJ spolutvorili. Nie je to práca. Je to životné poslanie.</p>
+        <div class="ctas"><button type="button" class="btn dark" id="ambOpen">Chcem byť ambasádorom ↗</button></div>
+        <p class="wa-note">Napíšte nám, aký jazyk nesiete. Ozveme sa a pozveme vás na rozhovor.</p>
+        <p class="amb-inv">Zaujíma vás investícia do projektu? <button type="button" class="amb-link" id="invOpen">Požiadajte o prehľad pre investorov ↗</button></p>
+      </div>
+    </div>
+
+    <dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
+      <form class="inv-form" id="ambForm" novalidate>
+        <button type="button" class="inv-close" id="ambClose" aria-label="Zavrieť">×</button>
+        <h3 id="ambTitle">Chcem byť ambasádorom</h3>
+        <p class="inv-intro">Povedzte nám o sebe. Ozveme sa e-mailom a pozveme vás na rozhovor so zakladateľmi.</p>
+        <label for="ambNameIn">Meno</label>
+        <input id="ambNameIn" name="name" type="text" autocomplete="name" required>
+        <label for="ambEmail">E-mail</label>
+        <input id="ambEmail" name="email" type="email" autocomplete="email" required>
+        <label for="ambLang">Jazyk, ktorý nesiete</label>
+        <input id="ambLang" name="language" type="text" list="ambLangList" autocomplete="off">
+        <datalist id="ambLangList"></datalist>
+        <label for="ambCountry">Krajina</label>
+        <input id="ambCountry" name="country" type="text" autocomplete="country-name">
+        <label for="ambMsg">Čo vás k MILUJ privádza? <span>(nepovinné)</span></label>
+        <textarea id="ambMsg" name="message" rows="4"></textarea>
+        <input type="text" name="_honey" class="inv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="inv-error" id="ambError" hidden></p>
+        <button type="submit" class="btn dark inv-send" id="ambSend">Odoslať</button>
+      </form>
+      <div class="inv-done" id="ambDone" hidden>
+        <h3>Ďakujeme</h3>
+        <p>Vaša správa k nám dorazila. Čoskoro sa vám ozveme a pozveme vás na rozhovor.</p>
+        <button type="button" class="btn dark" id="ambDoneClose">Zavrieť</button>
+      </div>
+    </dialog>
     <dialog class="inv-dialog" id="invDialog" aria-labelledby="invTitle">
       <form class="inv-form" id="invForm" novalidate>
         <button type="button" class="inv-close" id="invClose" aria-label="Zavrieť">×</button>
@@ -856,7 +1009,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
   <div class="wrap">
     <img src="../assets/x_logo.webp" alt="MILUJ Sanctuary">
     <h2 style="margin-top:28px">Tento projekt si vás nevyberá, pozýva vás.</h2>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px"><a class="btn solid" href="#invest" data-inv-open>Pre investorov ↗</a></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px"><a class="btn solid" href="#ambassadors" data-amb-open>Chcem byť ambasádorom ↗</a></div>
   </div>
 </section>
 
@@ -1384,7 +1537,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     else if (!reduce && t._below) t.animate([{opacity: 0, transform: 'translateY(28px)'},{opacity: 1, transform: 'none'}], {duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)'});
   }), {threshold: .25});
   io.observe($('#chart'));
-  document.querySelectorAll('.three > div, .w-card, .steps > div:not(.fill), .blocks > div, .measure h2, .water h2, .plan h2, .invest h2, .practices h2').forEach(el => { el._below = el.getBoundingClientRect().top > innerHeight; io.observe(el); });
+  document.querySelectorAll('.three > div, .w-card, .steps > div:not(.fill), .amb-cols > div, .measure h2, .water h2, .plan h2, .amb h2, .practices h2').forEach(el => { el._below = el.getBoundingClientRect().top > innerHeight; io.observe(el); });
 
   /* film scrub */
   const film = $('#film'), vid = $('#filmVideo'), bar = $('#filmBar'), ftime = $('#filmTime');
@@ -1516,6 +1669,145 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       } catch (x) {
         err.textContent = 'Žiadosť sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ' + TO + '.'; err.hidden = false;
       } finally { send.disabled = false; send.textContent = 'Odoslať žiadosť'; }
+    });
+  })();
+
+  /* ambassadors: language map (dot map: one path per country, data-l = its languages) */
+  (() => {
+    const map = document.getElementById('ambMap'); if (!map) return;
+    const LANGS = [
+      ['sk', 'Slovenčina', 'slovenčina'],
+      ['en', 'English', 'angličtina'],
+      ['es', 'Español', 'španielčina'],
+      ['pt', 'Português', 'portugalčina'],
+      ['fr', 'Français', 'francúzština'],
+      ['de', 'Deutsch', 'nemčina'],
+      ['it', 'Italiano', 'taliančina'],
+      ['nl', 'Nederlands', 'holandčina'],
+      ['cs', 'Čeština', 'čeština'],
+      ['pl', 'Polski', 'poľština'],
+      ['hu', 'Magyar', 'maďarčina'],
+      ['ro', 'Română', 'rumunčina'],
+      ['sl', 'Slovenščina', 'slovinčina'],
+      ['sh', 'Hrvatski · Srpski · Bosanski', 'chorvátčina, srbčina, bosniačtina'],
+      ['bg', 'Български', 'bulharčina'],
+      ['el', 'Ελληνικά', 'gréčtina'],
+      ['sq', 'Shqip', 'albánčina'],
+      ['uk', 'Українська', 'ukrajinčina'],
+      ['ru', 'Русский', 'ruština'],
+      ['lt', 'Lietuvių', 'litovčina'],
+      ['lv', 'Latviešu', 'lotyština'],
+      ['et', 'Eesti', 'estónčina'],
+      ['sv', 'Svenska', 'švédčina'],
+      ['no', 'Norsk', 'nórčina'],
+      ['da', 'Dansk', 'dánčina'],
+      ['fi', 'Suomi', 'fínčina'],
+      ['is', 'Íslenska', 'islandčina'],
+      ['tr', 'Türkçe', 'turečtina'],
+      ['ka', 'ქართული', 'gruzínčina'],
+      ['hy', 'Հայերեն', 'arménčina'],
+      ['ar', 'العربية', 'arabčina'],
+      ['he', 'עברית', 'hebrejčina'],
+      ['fa', 'فارسی', 'perzština'],
+      ['hi', 'हिन्दी', 'hindčina'],
+      ['ur', 'اردو', 'urdčina'],
+      ['bn', 'বাংলা', 'bengálčina'],
+      ['ne', 'नेपाली', 'nepálčina'],
+      ['sw', 'Kiswahili', 'svahilčina'],
+      ['am', 'አማርኛ', 'amharčina'],
+      ['zh', '中文', 'čínština'],
+      ['ja', '日本語', 'japončina'],
+      ['ko', '한국어', 'kórejčina'],
+      ['mn', 'Монгол', 'mongolčina'],
+      ['th', 'ไทย', 'thajčina'],
+      ['vi', 'Tiếng Việt', 'vietnamčina'],
+      ['id', 'Bahasa Indonesia', 'indonézština']
+    ];
+    const NOTE = { sk: 'jazyk zakladateľov', id: 'domov centra MILUJ' };
+    const svg = map.querySelector('svg'), paths = [...svg.querySelectorAll('.langs path')], keys = document.getElementById('ambKeys');
+    const k = document.getElementById('ambK'), nm = document.getElementById('ambName'), meta = document.getElementById('ambMeta'), pick = document.getElementById('ambPick');
+    const D = { k: k.textContent, n: nm.textContent, m: meta.textContent };
+    const info = Object.fromEntries(LANGS.map(([c, n, s]) => [c, { n, s, count: paths.filter(p => p.dataset.l.split(' ').includes(c)).length }]));
+    const plural = n => n === 1 ? 'krajina' : n < 5 ? 'krajiny' : 'krajín';
+    const vb = svg.viewBox.baseVal, cell = new Map();
+    paths.forEach((p, i) => { for (const m of p.getAttribute('d').matchAll(/M(\d+) (\d+)h(\d+)/g)) for (let x = +m[1]; x <= +m[1] + +m[3]; x++) cell.set(x + ',' + m[2], i); });
+    let pinned = null, hover = null, chosen = null;
+    LANGS.forEach(([c, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.dataset.l = c; b.setAttribute('aria-pressed', 'false'); keys.append(b); });
+    const chips = [...keys.children];
+    const render = () => {
+      const ls = hover || pinned;
+      map.classList.toggle('focus', !!ls);
+      chips.forEach(b => b.setAttribute('aria-pressed', String(!!pinned && pinned.length === 1 && pinned[0] === b.dataset.l)));
+      if (!ls) { k.textContent = D.k; nm.textContent = D.n; meta.textContent = D.m; pick.hidden = true; paths.forEach(p => p.classList.remove('on')); return; }
+      const set = new Set(ls);
+      paths.forEach(p => p.classList.toggle('on', p.dataset.l.split(' ').some(l => set.has(l))));
+      k.textContent = 'Hľadáme ambasádora';
+      if (ls.length === 1) { const i = info[ls[0]]; nm.textContent = i.n; meta.textContent = i.s + ' · ' + i.count + ' ' + plural(i.count) + (NOTE[ls[0]] ? ' · ' + NOTE[ls[0]] : ''); }
+      else { nm.textContent = ls.map(c => info[c].n).join(' · '); meta.textContent = ls.map(c => info[c].s).join(', '); }
+      chosen = ls.length === 1 ? ls[0] : null; pick.hidden = !chosen;
+    };
+    const at = e => {
+      const r = svg.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * vb.width + vb.x, y = (e.clientY - r.top) / r.height * vb.height + vb.y;
+      let best = null, bd = 2.2;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const cx = Math.round(x) + dx, cy = Math.round(y) + dy, i = cell.get(cx + ',' + cy);
+        if (i === undefined) continue; const d = Math.hypot(cx - x, cy - y); if (d < bd) { bd = d; best = i; }
+      }
+      return best === null ? null : paths[best].dataset.l.split(' ');
+    };
+    svg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; hover = at(e); render(); });
+    svg.addEventListener('pointerleave', () => { hover = null; render(); });
+    svg.addEventListener('click', e => { const ls = at(e); pinned = ls && pinned && pinned.join() === ls.join() ? null : ls; hover = null; render(); });
+    keys.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pinned = pinned && pinned.length === 1 && pinned[0] === b.dataset.l ? null : [b.dataset.l]; render(); });
+    keys.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (!b || e.pointerType !== 'mouse') return; hover = [b.dataset.l]; render(); });
+    keys.addEventListener('pointerleave', () => { hover = null; render(); });
+    pick.addEventListener('click', () => { if (window.ambOpen) window.ambOpen(chosen ? info[chosen].n : ''); });
+    const list = document.getElementById('ambLangList');
+    LANGS.forEach(([c, n, s]) => { const o = document.createElement('option'); o.value = n; o.label = s; list.append(o); });
+    // a quiet heartbeat: while nobody points at the map, one language at a time lights up
+    if (!reduce) {
+      let seen = false; new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(map);
+      setInterval(() => {
+        if (!seen || map.classList.contains('focus')) return;
+        const c = LANGS[Math.floor(Math.random() * LANGS.length)][0];
+        const ps = paths.filter(p => p.dataset.l.split(' ').includes(c));
+        ps.forEach(p => p.classList.add('pulse')); setTimeout(() => ps.forEach(p => p.classList.remove('pulse')), 1500);
+      }, 1700);
+    }
+  })();
+
+  /* ambassador request: same dialog style as the investor request, sent through FormSubmit */
+  (() => {
+    const dlg = document.getElementById('ambDialog'); if (!dlg) return;
+    const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
+    const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
+    const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
+    const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+    window.ambOpen = open;
+    document.getElementById('ambOpen').addEventListener('click', () => open());
+    document.querySelectorAll('[data-amb-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
+    document.getElementById('ambClose').addEventListener('click', close);
+    document.getElementById('ambDoneClose').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); err.hidden = true;
+      const name = form.name.value.trim(), email = form.email.value.trim();
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Vyplňte, prosím, meno a platnú e-mailovú adresu.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
+      if (form._honey.value) return;
+      send.disabled = true; send.textContent = 'Odosielam…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
+          name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim(),
+          _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
+          _autoresponse: 'Ďakujeme, že chcete niesť odkaz MILUJ vo svojom jazyku. Vašu správu sme prijali a čoskoro sa vám ozveme s pozvaním na rozhovor so zakladateľmi. S láskou, tím MILUJ.'
+        }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+        form.reset(); form.hidden = true; done.hidden = false; document.getElementById('ambDoneClose').focus();
+      } catch (x) {
+        err.textContent = 'Správu sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ' + TO + '.'; err.hidden = false;
+      } finally { send.disabled = false; send.textContent = 'Odoslať'; }
     });
   })();
 })();
