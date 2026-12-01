@@ -363,9 +363,15 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .amb{position:relative;background:var(--paper);color:var(--ink);padding-block:120px}
 .amb-anchor{position:absolute;top:0}
 .amb .eyebrow{color:#8A6D2C}
-.amb-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
-.amb h2{font-size:var(--fs-h2);margin-top:14px;max-width:14ch}
-.amb h2 em.g{color:#9A7A33}
+.amb-call{text-align:center;display:grid;justify-items:center;gap:18px;padding-bottom:72px;border-bottom:1px solid rgba(27,26,21,.14)}
+.amb .amb-call h2{max-width:none;margin:0;display:grid;justify-items:center;gap:.1em;font-size:clamp(28px,3.8vw,54px)}
+.amb-call .big{font-size:clamp(46px,11.5vw,176px);line-height:.9;text-transform:uppercase;letter-spacing:.06em;margin-right:-.06em;color:var(--ink)}
+.amb-call h2 em.g{color:#9A7A33}
+.amb-call > p:not(.eyebrow){color:var(--mute-l);font-size:var(--fs-lead);max-width:40ch}
+.amb-call .ctas{margin-top:8px}
+.amb-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-top:72px}
+.amb-head h3{font-size:clamp(38px,4.4vw,64px);line-height:1.02;max-width:12ch}
+.amb-head h3 em.g{color:#9A7A33}
 .amb-lead p{color:var(--mute-l)}
 .amb-lead p + p{margin-top:14px}
 .amb-map{margin-top:56px;background:var(--night);color:var(--ivory);border-radius:24px;padding:22px 24px 24px;box-shadow:0 30px 70px rgba(27,26,21,.18)}
@@ -424,6 +430,8 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .amb-link:focus-visible{outline:2px solid #8A6D2C;outline-offset:2px}
 @media (max-width:900px){
   .amb{padding-block:88px}
+  .amb-call{padding-bottom:56px}
+  .amb-head{margin-top:56px}
   .amb-head,.amb-stone-row{grid-template-columns:1fr;gap:28px}
   .amb-map{padding:18px 14px 18px;border-radius:18px;margin-left:calc(-1 * var(--gut) + 8px);margin-right:calc(-1 * var(--gut-r) + 8px)}
   .amb-info{position:static;width:auto;margin-top:12px}
@@ -898,11 +906,19 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
 <section class="amb" id="ambassadors">
   <span id="invest" class="amb-anchor" aria-hidden="true"></span>
   <div class="wrap">
+    <div class="amb-call">
+      <p class="eyebrow">Výzva</p>
+      <h2><span class="big">Ambasádor</span> <em class="g">retreat centra MILUJ</em></h2>
+      <p>Hľadáme ľudí, ktorí prenesú odkaz MILUJ do svojho jazyka a pomôžu nám prepojiť celý svet.</p>
+      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Chcem byť ambasádorom ↗</button></div>
+    </div>
+
     <div class="amb-head">
-      <div><p class="eyebrow">Ambasádori MILUJ</p><h2>Jeden odkaz. <em class="g">Každý jazyk sveta.</em></h2></div>
+      <h3>Prepojíme celý svet. <em class="g">Jazyk nebude hranicou.</em></h3>
       <div class="amb-lead">
-        <p>Kým na Bali rastie centrum z kameňa a vody, staviame aj jeho druhý domov: online priestor pre ľudí z celého sveta. Vzdelávanie, osobný rast a liečenie. Princípy, hodnoty a technológie, na ktorých MILUJ stojí, s lektormi a špecialistami, ktorí ich žijú.</p>
-        <p>Aby tento odkaz zaznel v každom jazyku, hľadáme ambasádorov. Kto hovorí po španielsky, nesie ho do Španielska aj celej Latinskej Ameriky. Kto po francúzsky, do všetkých frankofónnych krajín.</p>
+        <p>Kým na Bali rastie centrum z kameňa a vody, staviame aj jeho druhý domov: online priestor pre ľudí z celého sveta. Vzdelávanie, osobný rast a liečenie. Princípy, hodnoty a technológie, na ktorých MILUJ stojí.</p>
+        <p>Chceme, aby jazyk nikdy nebol prekážkou vo vzdelávaní. Naši lektori a špecialisti budú učiť vo svojom rodnom jazyku a ich slová sa dostanú ku každému, kto chce počúvať. V jednej komunite sa stretnú ľudia, ktorí spolu nikdy nehovorili, a predsa si porozumejú. Búrame hranice, ktoré nás doteraz delili.</p>
+        <p>Preto hľadáme ambasádorov pre každý jazyk. Každý z nich otvára cestu celému svojmu jazyku, vo všetkých krajinách, kde ním ľudia hovoria. Mapa ukazuje prvé jazyky a ďalšie budeme postupne pridávať, kým neobsiahneme takmer všetky jazyky sveta.</p>
       </div>
     </div>
 
@@ -914,7 +930,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <div class="amb-info" id="ambInfo" aria-live="polite">
           <p class="amb-k" id="ambK">Mapa sveta</p>
           <h3 id="ambName">Každý jazyk čaká na svoj hlas</h3>
-          <p class="amb-meta" id="ambMeta">Ukážte na krajinu alebo vyberte jazyk.</p>
+          <p class="amb-meta" id="ambMeta">Ukážte na krajinu alebo vyberte jazyk. Ďalšie jazyky postupne pridávame.</p>
           <button type="button" class="amb-pick" id="ambPick" hidden>Chcem niesť tento jazyk ↗</button>
         </div>
       </div>
@@ -925,10 +941,11 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       <div><h4>Čo ambasádor robí</h4><ul>
         <li>Prenáša odkaz MILUJ do svojho jazyka a kultúry, nielen do slov.</li>
         <li>Buduje okolo neho komunitu vo svojej krajine.</li>
+        <li>Pomáha, aby vzdelávanie a online priestor boli dostupné aj v jeho jazyku.</li>
         <li>Zúčastňuje sa vybraných stretnutí so zakladateľmi a má skutočný hlas pri tom, ako bude centrum vyzerať.</li></ul></div>
       <div><h4>Čo dostáva</h4><ul>
         <li>Podiel na zisku z online priestoru.</li>
-        <li>Zľavové kódy na pobyty v centre.</li>
+        <li>Vlastné affiliate kódy na pobyty v centre.</li>
         <li>Prístup do zákulisia a miesto v dokumentárnom filme.</li>
         <li>Prístup ku všetkým projektom a produktom MILUJ.</li>
         <li>Každý rok niekoľko dní v hotovom centre.</li></ul></div>
@@ -941,7 +958,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     <div class="amb-stone-row">
       <figure class="amb-stone" aria-hidden="true">
         <p class="cv t">Spolutvorcovia MILUJ</p>
-        <div class="cv-rows"><p class="cv">Español</p><p class="cv">Français</p><p class="cv">Deutsch</p><p class="cv">日本語</p><p class="cv">Português</p><p class="cv">Slovenčina</p></div>
+        <div class="cv-rows"><p class="cv">Español</p><p class="cv">日本語</p><p class="cv">العربية</p><p class="cv">Français</p><p class="cv">हिन्दी</p><p class="cv">Slovenčina</p></div>
       </figure>
       <div class="amb-carve">
         <p class="eyebrow">Vytesané do kameňa</p>
@@ -1537,7 +1554,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     else if (!reduce && t._below) t.animate([{opacity: 0, transform: 'translateY(28px)'},{opacity: 1, transform: 'none'}], {duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)'});
   }), {threshold: .25});
   io.observe($('#chart'));
-  document.querySelectorAll('.three > div, .w-card, .steps > div:not(.fill), .amb-cols > div, .measure h2, .water h2, .plan h2, .amb h2, .practices h2').forEach(el => { el._below = el.getBoundingClientRect().top > innerHeight; io.observe(el); });
+  document.querySelectorAll('.three > div, .w-card, .steps > div:not(.fill), .amb-cols > div, .measure h2, .water h2, .plan h2, .amb-head h3, .practices h2').forEach(el => { el._below = el.getBoundingClientRect().top > innerHeight; io.observe(el); });
 
   /* film scrub */
   const film = $('#film'), vid = $('#filmVideo'), bar = $('#filmBar'), ftime = $('#filmTime');
