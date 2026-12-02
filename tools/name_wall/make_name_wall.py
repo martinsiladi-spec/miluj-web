@@ -13,14 +13,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-NAMES = ['Martin Siladi', 'Patricia Straková', 'Barbora', 'Robert', 'Simona', 'Anca Maria Toma',
-         'Zuzana Bože', 'Karol Pitner', 'Katarína Havlíková']
+NAMES = ['Martin Siladi', 'Patricia Straková', 'Barbora', 'Robert Gaso', 'Simona Anka', 'Maria Toma',
+         'Zuzana Bože', 'Karol Pitner', 'Katarína Havlíková', 'Monika Fabry']
 HEAD = 'MILUJ · BALI'
 GOLD = {'sk': 'Tu môže byť vaše meno', 'en': 'Your name could be here', 'es': 'Aquí puede estar tu nombre'}
 
 # the wall plane: vanishing point far left on the horizon; this quad is where the old symbols were
 QUAD = np.float32([[460, 335], [1290, 25], [1290, 1589], [460, 1170]])   # tl, tr, br, bl in the photo
-PW, PH = 1390, 1260                                                         # the same area, seen flat
+PW, PH = 1400, 1290                                                         # the same area, seen flat
 SS = 3                                                                      # supersampling for clean edges
 
 
@@ -42,9 +42,9 @@ def plane_layers(gold_text):
 
     y = 40
     line(dn, y, HEAD, bold(44), spacing=16); y += 112
-    f = bold(76)
+    f = bold(72)
     for n in NAMES:
-        line(dn, y, n.upper(), f, spacing=6); y += 98
+        line(dn, y, n.upper(), f, spacing=6); y += 90
     line(dn, y + 2, '·   ·   ·', bold(64)); y += 112
     line(dg, y, gold_text, ital(104))
     from PIL import ImageFilter
