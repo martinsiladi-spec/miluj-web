@@ -227,3 +227,11 @@ Kód: CSS bloky `/* step navigation */`, `/* 1 · philosophy */` … `/* 8 · su
 - Martin to vybral v slepom teste A/B (verzia so sklom) a schválil na neverejnej kópii.
 - **Neverejná kópia na kontrolu pred zverejnením:** `python3 tools/make_staging.py VÝSTUP` → `VÝSTUP/site/…` (aktuálny stav repa, noindex, odkazy na priečinky → `index.html`) a publikovať ako súkromný artefakt (rozcestník + `site/…`). Doterajšia kópia: https://claude.ai/artifact/P57c4BNTKxYBPn3QmCTcEF.
 - **Kópia na hostingu WEDOS** (`julimvision.com/miluj-web/miluj/`) je statická – nový úvod tam bude až po nahraní nového ZIPu.
+
+## 11. Ambasádori a komunita (2. 12.)
+- **Investori sú z webu preč.** Sekciu „Viac než investícia“ nahradila výzva **AMBASÁDOR retreat centra MILUJ** (obrysy publika z reálnej fotky, `assets/amb_crowd_real.webp`) s dvoma kartami tém. Hore na úvode sú odkazy **Ambasádori** a **Komunita**, tlačidlá na úvode aj v závere vedú na podstránku ambasádorov.
+- **Nové podstránky** (zdroj vždy slovenčina, EN/ES generuje `tools/build_i18n.py`, preklady v `tools/i18n_amb.py`):
+  - `sk/ambasadori/` – výzva, mapa jazykov (bodková mapa, 44 jazykov, klik na krajinu/jazyk), čo ambasádor robí/dostáva/koho hľadáme, stena s menami, formulár (FormSubmit na hello.julimvillas@gmail.com, kópia martin.siladi@gmail.com). Otvorenie s `#prihlaska` rovno otvorí formulár.
+  - `sk/komunita/` – diagram (Ambasádori → Online platforma → Retreat centrum, v strede Komunita), súbežná časová os, „jeden hlas, veľa jazykov“, online platforma a pre koho je.
+- **Stena s menami** (Martinova mramorová stena bez symbolov, mená vytesané v perspektíve): mená sú v `tools/name_wall/make_name_wall.py` (`NAMES`), spustenie vygeneruje `assets/amb_wall_sk|en|es.webp` (zlatý nápis „Tu môže byť vaše meno“ v každom jazyku). Prekladač sám vymení `amb_wall_sk` → `_en/_es` a `kom_diagram_sk` → `_en/_es`.
+- Záverečná veta úvodnej stránky: „Ak vás tento projekt volá, už to cítite.“ Banner „Čo robí vodu živou?“ vedie na podstránku o vode.

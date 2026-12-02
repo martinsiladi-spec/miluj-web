@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comunidad · MILUJ Sanctuary</title>
+<meta name="description" content="Embajadores, una plataforma online y un centro de retiro en Bali: una comunidad de todo el mundo que crece a la par que se construye el centro.">
+<meta name="theme-color" content="#0B0E0C">
+<link rel="alternate" hreflang="en" href="https://miluj.julimvision.com/komunita/">
+<link rel="alternate" hreflang="sk" href="https://miluj.julimvision.com/sk/komunita/">
+<link rel="alternate" hreflang="es" href="https://miluj.julimvision.com/es/komunita/">
+<link rel="alternate" hreflang="x-default" href="https://miluj.julimvision.com/komunita/">
+<link rel="icon" href="../../assets/x_logo_hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Community page: ambassadors, online platform and the retreat centre around one community. Same tokens as the homepage. */
+:root{
+  --night:#0B0E0C; --forest:#151E17; --ivory:#F5EFE2; --paper:#FBF8F1; --gold:#C2A25E; --gold-2:#E3CC94; --gold-d:#8A6D2C; --sage:#A9C4AA;
+  --ink:#1B1A15; --mute-l:#5F5A4C; --mute-d:rgba(245,239,226,.74); --line-l:rgba(27,26,21,.14); --line-d:rgba(194,162,94,.30);
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --fs-h2:clamp(40px,5vw,72px); --fs-h3:clamp(26px,2.4vw,34px); --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font:300 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.eyebrow{font:500 15px var(--body);color:var(--gold)}
+em.g{font-style:italic;color:var(--gold-2)}
+.light em.g{color:#9A7A33}
+.btn{display:inline-flex;align-items:center;gap:.6em;border-radius:999px;padding:.95em 1.6em;font:500 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ivory);color:var(--night)}
+.btn.ghost{border-color:rgba(245,239,226,.45);color:var(--ivory)}
+.btn.dark{background:var(--night);color:var(--ivory)}
+.light .btn.ghost{border-color:rgba(27,26,21,.35);color:var(--ink)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:40px}
+.top img{width:clamp(110px,11vw,160px)}
+.back{font-size:15px;text-decoration:none;color:var(--mute-d)}
+.back:hover{color:var(--ivory)}
+.plang{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(245,239,226,.22)}
+.plang a{padding:.45em .7em;border-radius:999px;font:500 12px/1 var(--body);letter-spacing:.06em;color:rgba(245,239,226,.75);text-decoration:none}
+.plang a[aria-current="true"]{background:var(--ivory);color:var(--night)}
+.pnav{display:flex;align-items:center;gap:14px}
+.pnav a:not(.back){font:500 13px/1 var(--body);letter-spacing:.06em;color:var(--night);background:var(--gold);text-decoration:none;padding:.6em 1.1em;border-radius:999px}
+@media (max-width:520px){.pnav .back{display:none}}
+
+/* sections */
+.sec{padding-block:120px}
+.sec.light{background:var(--paper);color:var(--ink)}
+.sec.light .eyebrow{color:var(--gold-d)}
+.sec.forest{background:var(--forest)}
+.sec h2{font-size:var(--fs-h2)}
+.sec .lead{font-size:20px;color:var(--mute-d);max-width:56ch;margin-top:22px}
+.sec.light .lead,.sec.light p{color:var(--mute-l)}
+.sec p{max-width:62ch}
+.hero{padding-bottom:110px}
+.hero-k{margin-top:clamp(56px,9vh,110px)}
+.hero h1{font-size:clamp(50px,7.2vw,112px);margin-top:14px;max-width:15ch}
+.hero .lead{font-size:clamp(19px,1.6vw,22px)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.split h2{max-width:13ch}
+.prose{display:grid;gap:16px}
+.prose p{color:inherit}
+.sec:not(.light) .prose p{color:var(--mute-d)}
+
+/* two worlds */
+.worlds{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:56px}
+.world{border:1px solid var(--line-l);border-radius:22px;padding:30px 28px;background:#fff}
+.world .k{font:500 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.world h3{font-size:var(--fs-h3);margin:10px 0 12px}
+.world ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.world li{position:relative;padding-left:18px;font-size:16px;color:var(--mute-l)}
+.world li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.bridge{display:grid;place-items:center;padding:0 18px;position:relative;min-width:150px}
+.bridge svg{width:100%;height:100%;position:absolute;inset:0}
+.bridge .bk{position:relative;text-align:center;background:var(--paper);padding:10px 6px;border-radius:12px}
+.bridge .bk b{display:block;font:400 26px/1 var(--display);color:var(--ink)}
+.bridge .bk span{font-size:13px;color:var(--mute-l)}
+.bridge path{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:3 6;animation:flow 1.6s linear infinite}
+.bridge path.r{animation-direction:reverse;stroke:#9A7A33}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.worlds-cap{margin-top:22px;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(22px,2vw,28px);color:#7A5F1F;max-width:none!important}
+
+/* parallel timeline */
+.tl-wrap{margin-top:56px;position:relative}
+.tl{position:relative;display:grid;grid-template-columns:190px repeat(4,1fr);border-radius:22px;background:rgba(255,255,255,.025);border:1px solid var(--line-d);padding:8px 10px 18px}
+.tl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tl .ph{padding:16px 12px 14px;font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute-d);border-bottom:1px solid var(--line-d);position:relative}
+.tl .ph.now{color:var(--gold-2)}
+.tl .ph.now::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold-2);margin-left:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(227,204,148,.2)}
+.tl .ln{padding:26px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tl .ln b{font:400 24px/1.05 var(--display);color:var(--ivory)}
+.tl .ln span{font-size:13px;color:var(--mute-d)}
+.tl .ln i{display:block;width:26px;height:2px;border-radius:2px;margin-bottom:6px;background:var(--c)}
+.tl .ms{position:relative;padding:26px 12px 26px 34px;opacity:.28;transition:opacity .6s var(--ease)}
+.tl .ms.on{opacity:1}
+.tl .ms .dot{position:absolute;left:12px;top:31px;width:12px;height:12px;border-radius:50%;border:1px solid var(--c);background:var(--night);transition:background .6s var(--ease),box-shadow .6s var(--ease)}
+.tl .ms.on .dot{background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.tl .ms h4{font:500 15px/1.3 var(--body);color:var(--ivory)}
+.tl .ms p{font-size:14px;line-height:1.45;color:var(--mute-d);margin-top:4px}
+.tl .sweep{position:absolute;top:8px;bottom:18px;width:1px;background:linear-gradient(var(--gold-2),transparent);left:var(--x,0);opacity:.7;pointer-events:none}
+.tl-cap{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute-d)}
+.tl-cap span{display:inline-flex;align-items:center;gap:8px}
+.tl-cap i{width:18px;height:2px;border-radius:2px;background:var(--c)}
+
+
+/* how it works: white section, static diagram, bold steps */
+.sec.white{background:#fff;color:var(--ink)}
+.sec.white .eyebrow{color:var(--gold-d)}
+.sec.white em.g{color:#9A7A33}
+.how-head{text-align:center;display:grid;justify-items:center;gap:12px}
+.how-head h2{font-size:clamp(44px,5.6vw,84px);font-weight:500}
+.eco{position:relative;width:min(1000px,100%);margin:36px auto 0}
+.eco svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco .spoke{stroke:#C2A25E;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.eco .arrow{fill:none;stroke:#9A7A33;stroke-width:3.2;stroke-linecap:round}
+.eco .lng{font:600 17px var(--body);letter-spacing:.12em;fill:#8A6D2C;text-anchor:middle}
+.eco .node{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;background:var(--night);color:var(--ivory);display:grid;place-content:center;justify-items:center;text-align:center;gap:2px;padding:8%;box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(194,162,94,.55),0 24px 50px rgba(27,26,21,.22)}
+.eco .node i{font:600 12px var(--body);font-style:normal;letter-spacing:.2em;color:var(--gold)}
+.eco .node b{font:600 clamp(16px,2.6vw,31px)/1.02 var(--display)}
+.eco .node span{font:500 clamp(11px,1.3vw,15px) var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-top:4px}
+.eco .core{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9D5A0,#C2A25E 62%,#A8873F);display:grid;place-content:center;text-align:center;gap:4px;box-shadow:0 0 0 10px rgba(194,162,94,.14),0 0 0 22px rgba(194,162,94,.07)}
+.eco .core b{font:italic 600 clamp(26px,5vw,62px)/1 var(--display);color:var(--night)}
+.eco .core span{font:500 clamp(10px,1.3vw,15px) var(--body);color:#2A2414}
+.eco .edge{position:absolute;transform:translate(-50%,-50%);font:500 clamp(12px,1.3vw,15px)/1.3 var(--body);color:#6E5520;text-align:center;width:max-content;max-width:22ch;background:#fff;padding:2px 8px;border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.steps > div{border-top:2px solid var(--ink);padding-top:22px}
+.steps .n{font:600 13px var(--body);letter-spacing:.2em;color:var(--gold-d)}
+.steps h3{font:600 clamp(30px,3vw,42px)/1.02 var(--display);margin:8px 0 12px;color:var(--ink)}
+.steps p{font-size:17px;color:var(--mute-l)}
+.who-h{font-size:clamp(30px,3vw,44px);margin-top:72px;max-width:24ch}
+.who .more{display:inline-block;margin-top:16px;font:500 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(138,109,44,.4)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.who > div{background:#fff;border:1px solid var(--line-l);border-radius:20px;padding:26px 24px}
+.who h3{font-size:var(--fs-h3);margin-bottom:12px}
+.who ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.who li{position:relative;padding-left:18px;font-size:16px;color:var(--mute-l);line-height:1.5}
+.who li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* one voice, many languages */
+.dub{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line-d);margin-top:48px;background:var(--night)}
+.dub .src{padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:18px;border-right:1px solid var(--line-d);background:radial-gradient(90% 80% at 20% 30%,rgba(194,162,94,.14),transparent 70%)}
+.dub .tag{align-self:flex-start;font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--night);background:var(--gold);padding:.55em .9em;border-radius:999px}
+.dub .say{font:italic 400 clamp(30px,3.4vw,46px)/1.08 var(--display);color:var(--ivory)}
+.dub .who2{font-size:14px;color:var(--mute-d)}
+.wave{display:flex;align-items:center;gap:4px;height:44px}
+.wave i{width:4px;border-radius:2px;background:var(--gold);height:20%;animation:wv 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * -.09s)}
+@keyframes wv{0%,100%{height:18%}50%{height:var(--h,80%)}}
+.dub ol{list-style:none;margin:0;padding:20px 28px;display:grid;align-content:center}
+.dub li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(194,162,94,.12);opacity:.3;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.dub li:last-child{border-bottom:0}
+.dub li.on{opacity:1;transform:translateX(6px)}
+.dub li b{font:500 11px var(--body);letter-spacing:.16em;color:var(--gold)}
+.dub li span{font:400 21px/1.2 var(--display);color:var(--ivory)}
+.dub-cap{margin-top:16px;font-size:14px;color:var(--mute-d)}
+.light .dub-cap{color:var(--mute-l)}
+
+/* ambassadors block + rewards */
+.rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.rewards > div{border:1px solid var(--line-d);border-radius:18px;padding:22px 20px}
+.light .rewards > div{border-color:var(--line-l);background:#fff}
+.rewards h4{font:500 15px var(--body);color:var(--gold)}
+.light .rewards h4{color:var(--gold-d)}
+.rewards p{font-size:15px;line-height:1.5;margin-top:8px;color:var(--mute-d)}
+.light .rewards p{color:var(--mute-l)}
+.quote{font:italic 400 clamp(30px,3.6vw,52px)/1.1 var(--display);color:var(--gold-2);max-width:22ch}
+.light .quote{color:#7A5F1F}
+.manifest{display:grid;gap:18px}
+.manifest p{font:400 clamp(24px,2.3vw,32px)/1.2 var(--display);color:var(--ivory);max-width:none}
+.manifest p em{color:var(--gold-2)}
+
+/* closing */
+.closing{text-align:center}
+.closing h2{max-width:20ch;margin:0 auto}
+.closing .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.closing p{margin:18px auto 0;color:var(--mute-d)}
+.closing img{width:150px;margin:0 auto 28px}
+
+@media (max-width:900px){
+  .sec{padding-block:88px}
+  .split,.dub{grid-template-columns:1fr;gap:28px}
+  .dub{gap:0}.dub .src{border-right:0;border-bottom:1px solid var(--line-d);padding:26px 22px}.dub ol{padding:12px 20px}
+  .worlds{grid-template-columns:1fr}
+  .bridge{min-height:130px}
+  .steps,.who{grid-template-columns:1fr}
+  .rewards{grid-template-columns:1fr 1fr}
+  /* timeline turns: lanes become columns, phases become rows */
+  .tl{grid-template-columns:64px repeat(3,1fr);grid-auto-flow:row;padding:6px 6px 10px}
+  .tl .ph{padding:22px 6px;border-bottom:0;border-top:1px solid var(--line-d);font-size:10px;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center}
+  .tl .ph.now::after{margin:0 0 8px 0}
+  .tl .ln{padding:12px 6px 14px;justify-content:flex-start}
+  .tl .ln b{font-size:18px}
+  .tl .ln span{display:none}
+  .tl .ms{padding:44px 6px 18px;border-top:1px solid rgba(194,162,94,.12)}
+  .tl .ms .dot{left:6px;top:20px}
+  .tl .ms h4{font-size:14px}
+  .tl .ms p{font-size:13px}
+  .tl .sweep{display:none}
+  .tl .corner{border:0}
+}
+@media (max-width:640px){.eco .node{padding:6%;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(194,162,94,.55)}.eco .node i,.eco .node span,.eco .edge,.eco .lng{display:none}.eco .node{width:30%!important}.eco .core{width:36%!important}}
+@media (prefers-reduced-motion: reduce){
+  .bridge path,.wave i{animation:none}
+  .tl .ms,.dub li{transition:none}
+}
+</style>
+</head>
+<body>
+
+<section class="sec hero">
+  <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><nav class="pnav"><a href="../ambasadori/">Embajadores ↗</a><a class="back" href="../">← Volver a MILUJ</a><nav class="plang" aria-label="Idioma"><a href="../../komunita/" hreflang="en" lang="en">EN</a><a href="../../sk/komunita/" hreflang="sk" lang="sk">SK</a><a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav></nav></div>
+  <div class="wrap">
+    <p class="eyebrow hero-k">Comunidad MILUJ</p>
+    <h1>Una comunidad que une el mundo <em class="g">con un solo lugar.</em></h1>
+    <p class="lead">Los embajadores, la plataforma online y el centro de retiro en Bali forman un todo. En su centro hay una comunidad de personas de todo el mundo que aprenden, sanan y se encuentran, hablen el idioma que hablen.</p>
+    <div class="ctas"><a class="btn solid" href="../ambasadori/">Ser embajador ↗</a><a class="btn ghost" href="#how">Cómo funciona</a></div>
+  </div>
+</section>
+
+<section class="sec white" id="how">
+  <div class="wrap">
+    <div class="how-head"><p class="eyebrow">Cómo funciona</p><h2>Tres caminos. <em class="g">En el centro, la comunidad.</em></h2></div>
+    <div data-eco></div>
+    <div class="steps">
+      <div><p class="n">01</p><h3>Los embajadores abren la puerta</h3><p>En cada país y en cada idioma hablan de los valores, la visión y el proyecto, ya durante la construcción. Traen personas a la comunidad online y las cuidan.</p></div>
+      <div><p class="n">02</p><h3>La plataforma enseña</h3><p>Con una membresía mensual, las personas aprenden de los mejores creadores del mundo: trabajo energético, sanación, coaching, constelaciones, yoga. Cada uno en su idioma.</p></div>
+      <div><p class="n">03</p><h3>El centro transforma</h3><p>La comunidad viene a Bali a aprender y a sanar. Los mejores creadores de la plataforma enseñan aquí en persona. Los embajadores llevan la experiencia del centro más allá.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">A la vez, no uno tras otro</p><h2 style="margin-top:12px">Todo empieza <em class="g">a la vez.</em></h2></div>
+      <div class="prose"><p>No esperamos a que el centro esté terminado. Mientras se levantan los muros, contactamos con embajadores de cada vez más países y construimos la comunidad y la formación online.</p><p>Cada uno de estos caminos fortalece a los demás. Los embajadores traen personas a la comunidad online. La comunidad aprende y viene a Bali. El centro da un hogar a toda la comunidad.</p></div>
+    </div>
+    <div class="tl-wrap" data-tl></div>
+  </div>
+</section>
+
+<section class="sec forest">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">El idioma no es un obstáculo</p><h2 style="margin-top:12px">Enseña en su idioma. <em class="g">El mundo entero le entiende.</em></h2></div>
+      <div class="manifest">
+        <p>Los mejores maestros del mundo a menudo no hablan inglés. <em>No les hace falta.</em></p>
+        <p>Crearán en su lengua materna. Nosotros nos encargamos de la traducción y el doblaje profesionales.</p>
+        <p>Empezaremos con cinco idiomas. <em>Más adelante, en cualquiera.</em></p>
+      </div>
+    </div>
+    <div data-dub></div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">Plataforma online MILUJ</p><h2 style="margin-top:12px">Miles de personas. <em class="g">Una comunidad.</em></h2></div>
+      <div class="prose"><p>En una sola plataforma reuniremos a las mejores personas que se dedican al trabajo energético, la sanación, el coaching, las constelaciones, el yoga y todo aquello a lo que nos dedicamos en el centro. Aquí pueden enseñar a miles, incluso a cientos de miles de personas de todo el mundo.</p><p>Con una membresía mensual, cualquiera puede formarse en los mismos temas con los que trabajaremos en Bali. La plataforma está estrechamente unida al centro: de ella viene la comunidad a Bali y sus mejores creadores enseñan allí en persona.</p></div>
+    </div>
+    <h3 class="who-h">Un espacio, <em class="g">tres formas de formar parte de él.</em></h3>
+    <div class="who">
+      <div><h3>Para miembros</h3><ul><li>Membresía mensual en la comunidad online</li><li>Aprender de los mejores creadores del mundo</li><li>Todo en tu lengua materna</li><li>Un camino hasta una estancia en el centro de Bali</li></ul></div>
+      <div><h3>Para creadores</h3><ul><li>Profesores, sanadores, coaches y profesores de yoga</li><li>Creas en tu lengua materna</li><li>Nosotros nos encargamos de la traducción y el doblaje profesionales</li><li>Los mejores enseñarán también en el centro</li></ul></div>
+      <div><h3>Para embajadores</h3><ul><li>La voz de MILUJ en tu país y tu idioma</li><li>Una parte de los beneficios de la comunidad que cuidas</li><li>Enlaces de afiliado a la plataforma, estancias, servicios y productos</li><li>Reuniones con los fundadores y tu nombre en la piedra del centro</li></ul><a class="more" href="../ambasadori/">Más sobre los embajadores ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec closing">
+  <div class="wrap">
+    <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
+    <h2>El idioma ya no será una frontera. <em class="g">Será un puente.</em></h2>
+    <p>Buscamos embajadores para cada idioma del mundo.</p>
+    <div class="ctas"><a class="btn solid" href="../ambasadori/">Ser embajador ↗</a></div>
+  </div>
+</section>
+
+<script>
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* parallel timeline: three lanes over four phases; scrolling moves time forward */
+  const PH = ['Ahora', 'Durante la construcción', 'Apertura del centro', 'Después'];
+  const LANES = [
+    { c: '#E3CC94', n: 'Embajadores', s: 'la voz de MILUJ en cada idioma', m: [['Primeros embajadores', 'Primeros países e idiomas'], ['Nuevos países', 'La comunidad crece en más idiomas'], ['Un embajador para cada idioma', 'Nombres tallados en piedra'], ['La voz del mundo entero', 'Cocreadores de más santuarios']] },
+    { c: '#A9C4AA', n: 'Comunidad online', s: 'plataforma y formación', m: [['Primeros creadores', 'La comunidad empieza a reunirse'], ['Membresía y formación', 'Formación en cinco idiomas principales'], ['La comunidad viene a Bali', 'Los mejores creadores enseñan en el centro'], ['En cualquier idioma', 'Sin fronteras de idioma']] },
+    { c: '#C2A25E', n: 'Centro de retiro', s: 'Bali, Karangasem', m: [['Terreno y diseño', 'Arquitectura y metodología'], ['Construcción', 'Templos, agua y caminos de sanación'], ['Apertura', 'Primeros huéspedes de la comunidad'], ['Una red de santuarios', 'Más lugares para la comunidad']] }
+  ];
+  const CAP = [['#E3CC94', 'Los embajadores traen personas a la comunidad'], ['#A9C4AA', 'La comunidad aprende y viene a Bali'], ['#C2A25E', 'El centro da un hogar a la comunidad']];
+  const timelines = [];
+  document.querySelectorAll('[data-tl]').forEach(host => {
+    const tl = document.createElement('div'); tl.className = 'tl';
+    const narrow = () => matchMedia('(max-width:900px)').matches;
+    const build = () => {
+      tl.innerHTML = ''; const cells = [];
+      const add = (cls, html, style) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; if (style) d.style.cssText = style; tl.append(d); return d; };
+      if (!narrow()) {
+        add('ph corner');
+        PH.forEach((p, i) => add('ph' + (i === 0 ? ' now' : ''), p));
+        LANES.forEach((l, li) => { add('ln', `<i></i><b>${l.n}</b><span>${l.s}</span>`, `--c:${l.c}`); l.m.forEach((m, pi) => cells.push({ el: add('ms', `<span class="dot"></span><h4>${m[0]}</h4><p>${m[1]}</p>`, `--c:${l.c}`), li, pi })); });
+      } else {
+        add('ph corner');
+        LANES.forEach(l => add('ln', `<i></i><b>${l.n}</b>`, `--c:${l.c}`));
+        PH.forEach((p, pi) => { add('ph' + (pi === 0 ? ' now' : ''), p); LANES.forEach((l, li) => cells.push({ el: add('ms', `<span class="dot"></span><h4>${l.m[pi][0]}</h4><p>${l.m[pi][1]}</p>`, `--c:${l.c}`), li, pi })); });
+      }
+      const sweep = document.createElement('span'); sweep.className = 'sweep'; tl.append(sweep);
+      const cv = document.createElement('canvas'); tl.append(cv);
+      return { cells, sweep, cv };
+    };
+    host.append(tl);
+    const cap = document.createElement('div'); cap.className = 'tl-cap'; cap.innerHTML = CAP.map(c => `<span><i style="--c:${c[0]}"></i>${c[1]}</span>`).join(''); host.append(cap);
+    const T = { host, tl, narrow, build, mode: null, parts: null, p: reduce ? 1 : 0, dots: [] };
+    timelines.push(T);
+  });
+  const layout = T => {
+    const m = T.narrow() ? 'n' : 'w';
+    if (T.mode !== m) { T.mode = m; T.parts = T.build(); }
+    const r = T.tl.getBoundingClientRect(), dpr = devicePixelRatio || 1, cv = T.parts.cv;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; T.ctx = cv.getContext('2d'); T.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    T.pos = T.parts.cells.map(c => { const d = c.el.querySelector('.dot').getBoundingClientRect(); return { x: d.left + d.width / 2 - r.left, y: d.top + d.height / 2 - r.top, li: c.li, pi: c.pi, el: c.el }; });
+    const phEls = [...T.tl.querySelectorAll('.ph:not(.corner)')];
+    T.phX = phEls.map(e => e.getBoundingClientRect().left - r.left);
+    T.w = r.width;
+  };
+  const progress = T => {
+    if (reduce) return 1;
+    const r = T.tl.getBoundingClientRect(), vh = innerHeight;
+    return Math.max(0, Math.min(1, (vh * .92 - r.top) / (vh * .62)));
+  };
+  const frame = () => {
+    timelines.forEach(T => {
+      if (!T.host.offsetParent) return;
+      if (!T.pos) layout(T);
+      const p = progress(T), reached = Math.min(4, Math.floor(p * 4 + .0001)) + (p > 0 ? 0 : 0);
+      const upto = p >= 1 ? 3 : Math.floor(p * 4);
+      T.pos.forEach(c => c.el.classList.toggle('on', p > 0 && c.pi <= upto));
+      if (T.mode === 'w') { const x = T.phX[0] + (T.w - T.phX[0] - 12) * p; T.parts.sweep.style.setProperty('--x', x + 'px'); T.parts.sweep.style.opacity = p > 0 && p < 1 ? .7 : 0; }
+      const ctx = T.ctx; ctx.clearRect(0, 0, T.w, 4000);
+      if (p <= 0) return;
+      // flows inside every reached phase: ambassadors → online → centre (gold), centre → online (sage, back)
+      for (let pi = 0; pi <= upto; pi++) {
+        const a = T.pos.find(c => c.li === 0 && c.pi === pi), o = T.pos.find(c => c.li === 1 && c.pi === pi), z = T.pos.find(c => c.li === 2 && c.pi === pi);
+        [[a, o, '#E3CC94'], [o, z, '#A9C4AA'], [z, o, 'rgba(194,162,94,.9)']].forEach(([s, e, col], k) => {
+          ctx.strokeStyle = 'rgba(194,162,94,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(e.x, e.y); ctx.stroke();
+          if (reduce) return;
+          const t0 = performance.now() / (k === 2 ? 2600 : 1700) + pi * .27 + k * .41;
+          for (let j = 0; j < (k === 2 ? 1 : 3); j++) {
+            const t = (t0 + j / 3) % 1, off = k === 2 ? 5 : -5, nx = T.mode === 'w' ? off : 0, ny = T.mode === 'w' ? 0 : off;
+            const x = s.x + (e.x - s.x) * t + nx, y = s.y + (e.y - s.y) * t + ny;
+            ctx.fillStyle = col; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+          }
+        });
+      }
+    });
+    requestAnimationFrame(frame);
+  };
+  addEventListener('resize', () => timelines.forEach(T => { T.pos = null; }));
+  addEventListener('scroll', () => timelines.forEach(T => { if (T.pos && T.host.offsetParent) { const r = T.tl.getBoundingClientRect(); /* positions are relative, nothing to redo */ } }), { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => timelines.forEach(T => { T.pos = null; }));
+  requestAnimationFrame(frame);
+
+  /* one voice, many languages */
+  const SAY = [['SK', 'Nadýchnite sa do srdca.'], ['EN', 'Breathe into your heart.'], ['ES', 'Respira hacia tu corazón.'], ['DE', 'Atme in dein Herz.'], ['FR', 'Respire dans ton cœur.'], ['PT', 'Respire para o seu coração.'], ['JA', '心に息を吸い込んで。'], ['HI', 'अपने हृदय में सांस लें।'], ['AR', 'تنفّس إلى قلبك.'], ['ID', 'Tarik napas ke dalam hatimu.']];
+  document.querySelectorAll('[data-dub]').forEach(host => {
+    const bars = Array.from({ length: 28 }, (_, i) => `<i style="--i:${i};--h:${30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join('');
+    host.innerHTML = `<div class="dub"><div class="src"><span class="tag">Original · eslovaco</span><p class="say">„${SAY[0][1]}“</p><div class="wave" aria-hidden="true">${bars}</div><p class="who2">Una profesora enseña en su lengua materna. La plataforma la lleva a otros idiomas con traducción y doblaje profesionales.</p></div><ol>${SAY.slice(1).map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div><p class="dub-cap">Empezamos con cinco idiomas principales. Más adelante, cada persona podrá escuchar las enseñanzas en cualquier idioma.</p>`;
+    const lis = [...host.querySelectorAll('li')]; let i = 1; lis[0].classList.add('on');
+    if (reduce) { lis.forEach(l => l.classList.add('on')); return; }
+    setInterval(() => { lis.forEach((l, k) => l.classList.toggle('on', k === i)); i = (i + 1) % lis.length; }, 1300);
+  });
+
+  /* how it works: three paths around the community (static) */
+  document.querySelectorAll('[data-eco]').forEach(host => {
+    const W = 1000, H = 900, C = [500, 520], RN = 118, RC = 160, HALO = 205;
+    const NODES = [
+      { x: 500, y: 140, n: 'Embajadores', s: 'abren la puerta', k: '01' },
+      { x: 840, y: 730, n: 'Plataforma online', s: 'enseña', k: '02' },
+      { x: 160, y: 730, n: 'Centro de retiro', s: 'transforma', k: '03' }
+    ];
+    const EDGE = ['traen personas a la comunidad', 'personas y creadores vienen a Bali', 'llevan la experiencia del centro más allá'];
+    const LANG = ['SK', 'EN', 'ES', 'FR', 'DE', 'PT', 'IT', 'JA', 'ZH', 'HI', 'AR', 'ID', 'RU', 'KO', 'TR', 'PL'];
+    const v = (a, b) => [b[0] - a[0], b[1] - a[1]], len = p => Math.hypot(p[0], p[1]), unit = p => { const l = len(p); return [p[0] / l, p[1] / l]; };
+    let svg = '<defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 z" fill="#9A7A33"/></marker></defs>';
+    // spokes: every path leads into the community
+    NODES.forEach(n => { const u = unit(v(C, [n.x, n.y])); svg += `<line class="spoke" x1="${C[0] + u[0] * (HALO + 14)}" y1="${C[1] + u[1] * (HALO + 14)}" x2="${n.x - u[0] * (RN + 10)}" y2="${n.y - u[1] * (RN + 10)}"/>`; });
+    // halo: people from the whole world around the community
+    let dots = '';
+    for (let i = 0; i < 132; i++) {
+      const a = i / 132 * Math.PI * 2, r = HALO - 22 + ((i * 37) % 5) * 8, col = ['#C2A25E', '#A9C4AA', '#1B1A15', '#E3CC94'][(i * 7) % 4];
+      dots += `<circle cx="${(C[0] + Math.cos(a) * r).toFixed(1)}" cy="${(C[1] + Math.sin(a) * r).toFixed(1)}" r="${3 + (i % 3)}" fill="${col}" opacity=".85"/>`;
+    }
+    svg += `<g class="halo">${dots}</g>`;
+    const nodeAng = NODES.map(n => Math.atan2(n.y - C[1], n.x - C[0]));
+    LANG.forEach((l, i) => {
+      let a = -Math.PI / 2 + (i + .5) / LANG.length * Math.PI * 2;
+      if (nodeAng.some(b => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < .2)) return;
+      svg += `<text class="lng" x="${(C[0] + Math.cos(a) * (HALO + 30)).toFixed(1)}" y="${(C[1] + Math.sin(a) * (HALO + 30) + 6).toFixed(1)}">${l}</text>`;
+    });
+    // arrows around the circle: ambassadors → platform → centre → ambassadors, bent outward
+    const labels = [];
+    NODES.forEach((a, i) => {
+      const b = NODES[(i + 1) % 3], mid = [(a.x + b.x) / 2, (a.y + b.y) / 2], out = unit(v(C, mid)), bend = Math.max(70, 300 - len(v(C, mid)));
+      const ctl = [mid[0] + out[0] * bend * 2, mid[1] + out[1] * bend * 2];
+      const s = unit(v([a.x, a.y], ctl)), e = unit(v([b.x, b.y], ctl));
+      const p0 = [a.x + s[0] * (RN + 16), a.y + s[1] * (RN + 16)], p1 = [b.x + e[0] * (RN + 22), b.y + e[1] * (RN + 22)];
+      svg += `<path class="arrow" d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q${ctl[0].toFixed(1)} ${ctl[1].toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" marker-end="url(#ah)"/>`;
+      const top = [mid[0] + out[0] * (bend + 44), mid[1] + out[1] * (bend + 44)];
+      labels.push(`<span class="edge e${i}" style="left:${top[0] / W * 100}%;top:${top[1] / H * 100}%">${EDGE[i]}</span>`);
+    });
+    host.innerHTML = `<div class="eco" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`
+      + `<div class="core" style="left:${C[0] / W * 100}%;top:${C[1] / H * 100}%;width:${RC * 2 / W * 100}%"><b>Comunidad</b><span>personas de todo el mundo</span></div>`
+      + NODES.map(n => `<div class="node" style="left:${n.x / W * 100}%;top:${n.y / H * 100}%;width:${RN * 2 / W * 100}%"><i>${n.k}</i><b>${n.n}</b><span>${n.s}</span></div>`).join('')
+      + labels.join('') + '</div>';
+  });
+})();
+</script>
+</body>
+</html>

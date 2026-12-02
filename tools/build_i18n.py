@@ -2,9 +2,9 @@
 
     python3 tools/build_i18n.py
 
-The Slovak pages are the only source:  sk/index.html  and  sk/water/index.html  (edit only these).
-This script writes  index.html, water/index.html  (English, the site root)  and  es/index.html, es/water/index.html:
-it translates every text listed in tools/i18n_strings.py and tools/i18n_water.py, fixes the asset paths for the
+The Slovak pages are the only source: sk/index.html, sk/water/, sk/ambasadori/ and sk/komunita/ (edit only these).
+This script writes the English pages (site root: index.html, water/, ambasadori/, komunita/) and the Spanish ones under es/:
+it translates every text listed in tools/i18n_strings.py, tools/i18n_water.py and tools/i18n_amb.py, fixes the asset paths for the
 folder depth, and sets the language switcher and <html lang>. Each row there is (English, Slovak, Spanish);
 the Slovak text is the key and must match the Slovak page exactly. It lists anything it could not translate
 (and exits with an error), so new Slovak text is never silently left behind: add a row and run it again.
@@ -13,19 +13,21 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from i18n_strings import T as T_HOME
 from i18n_water import T as T_WATER
+from i18n_amb import T as T_AMB
 from jsstrings import scan, human
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, KEY = 'sk', 1                       # source language and its column in the rows
 TARGETS = {'en': 0, 'es': 2}
-PAGES = ['', 'water/']                       # page folders, relative to the site root
+PAGES = ['', 'water/', 'ambasadori/', 'komunita/']   # page folders, relative to the site root
 ATTRS = r'(alt|aria-label|content|title|placeholder)'
 SUBSTRINGS = []
 SUBSTRINGS_EN = ["p[2] + ' at MILUJ'", '} of 08: ${', 'alt="${c[1]} at MILUJ"']   # text inside longer JS templates
 IGNORE = {'(prefers-reduced-motion: reduce)', '(hover: hover) and (pointer: fine)', 'POST', 'Content-Type', 'Accept', 'send failed',
           '"Noto Serif Armenian", Sylfaen, "Arial Unicode MS", serif', '500 22px Jost, sans-serif', 'MILUJ Sanctuary · new investor request',
           '0110 MILUJ 1001 ✦ 0101 LOVE 1100 ◇ 0011 LIGHT 1010 △ 0111 HEART 1001 ○ 1101 TRUTH 0100 ', 'Vinyasa', 'Breathwork', 'Gene Keys',
-          'IntersectionObserver', 'Nature Medicine', 'Nanomedicine', 'EZ', 'arXiv ↗', '-45% 0px -50% 0px', '0px 0px -8% 0px', '150% 0px', '200% 0px', '100% 0px', '50% 0px', 'Pill'}
+          'IntersectionObserver', 'Nature Medicine', 'Nanomedicine', 'EZ', 'arXiv ↗', '-45% 0px -50% 0px', '0px 0px -8% 0px', '150% 0px', '200% 0px', '100% 0px', '50% 0px', 'Pill',
+          'MILUJ Sanctuary · new ambassador request', 'ph corner', 'AR', 'DE', 'FR', 'HI', 'ID', 'IT', 'JA', 'KO', 'PL', 'PT', 'RU', 'TR', 'ZH'}
 SKIP_TEXT = re.compile(r'^@@NOTE[\d\s@NOTE]*@@$|^\d+ (min|h)$|^[\d\s.,:%·€→↗×–+-]*$|^MILUJ( Sanctuary| Bali)?$|^(EN|SK|ES)$'
                        r'|^(H|O|H₂|H₂O|EZ|C)$|^H₂ \+ 2 •OH → 2 H₂O$|^≈ 20 min$|^[A-Z][\w .,/]*↗$|^Nature Medicine, 2007 ↗$')
 
@@ -95,7 +97,8 @@ def build(lang, page, d):
     for i, n in enumerate(notes): s = s.replace(f'@@NOTE{i}@@', n)
     if lang == 'en': s = re.sub(r'(["\'`(])\.\./((?:\.\./)*)assets/', r'\1\2assets/', s)   # English sits one folder higher
     s = s.replace(f'<html lang="{SRC}">', f'<html lang="{lang}">', 1)
-    s = s.replace(f'amb_wall_{SRC}.webp', f'amb_wall_{lang}.webp')   # the name wall has the gold line baked in, one image per language
+    for base in ('amb_wall_', 'kom_diagram_'):   # pictures with words baked in: one image per language
+        s = s.replace(f'{base}{SRC}.webp', f'{base}{lang}.webp')
     s = switcher(s, lang, page)
     out = os.path.join(ROOT, '' if lang == 'en' else lang, page, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -107,7 +110,7 @@ if __name__ == '__main__':
     for lang, col in TARGETS.items():
         for page in PAGES:
             # the page's own rows win over the other file's, so the same Slovak text may read differently on each page
-            rows = (T_WATER + T_HOME) if page == '' else (T_HOME + T_WATER)
+            rows = {'': T_WATER + T_AMB + T_HOME, 'water/': T_HOME + T_AMB + T_WATER}.get(page, T_WATER + T_HOME + T_AMB)
             d = {r[KEY]: r[col] for r in rows}
             en2sk = {r[0]: r[KEY] for r in rows}
             for k in SUBSTRINGS_EN: d[en2sk.get(k, k)] = {r[0]: r[col] for r in rows}.get(k, k)
@@ -116,6 +119,6 @@ if __name__ == '__main__':
             print(os.path.relpath(out, ROOT), 'written')
             for m in missing: print(f'  not translated: {m[:110]}'); ok = False
     sources = ''.join(open(os.path.join(ROOT, SRC, p, 'index.html'), encoding='utf-8').read() for p in PAGES).replace("\\'", "'")
-    for r in T_HOME + T_WATER:
+    for r in T_HOME + T_WATER + T_AMB:
         if r[KEY] not in sources: print(f'unused row (no longer on any page): {r[KEY][:100]}')
     sys.exit(0 if ok else 1)
