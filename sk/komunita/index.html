@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Komunita · MILUJ Sanctuary</title>
+<meta name="description" content="Ambasádori, online platforma a retreat centrum na Bali: komunita z celého sveta, ktorá rastie súbežne so stavbou centra.">
+<meta name="theme-color" content="#0B0E0C">
+<link rel="icon" href="../../assets/x_logo_hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Proposal page: the MILUJ community in three versions (A/B/C), switched at the top. Same tokens as the homepage. */
+:root{
+  --night:#0B0E0C; --forest:#151E17; --ivory:#F5EFE2; --paper:#FBF8F1; --gold:#C2A25E; --gold-2:#E3CC94; --gold-d:#8A6D2C; --sage:#A9C4AA;
+  --ink:#1B1A15; --mute-l:#5F5A4C; --mute-d:rgba(245,239,226,.74); --line-l:rgba(27,26,21,.14); --line-d:rgba(194,162,94,.30);
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --fs-h2:clamp(40px,5vw,72px); --fs-h3:clamp(26px,2.4vw,34px); --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font:300 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.eyebrow{font:500 15px var(--body);color:var(--gold)}
+em.g{font-style:italic;color:var(--gold-2)}
+.light em.g{color:#9A7A33}
+.btn{display:inline-flex;align-items:center;gap:.6em;border-radius:999px;padding:.95em 1.6em;font:500 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ivory);color:var(--night)}
+.btn.ghost{border-color:rgba(245,239,226,.45);color:var(--ivory)}
+.btn.dark{background:var(--night);color:var(--ivory)}
+.light .btn.ghost{border-color:rgba(27,26,21,.35);color:var(--ink)}
+
+/* preview bar: version switcher (removed once a version is chosen) */
+.pv{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(11,14,12,.78);border:1px solid var(--line-d);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100% - 24px)}
+.pv button{all:unset;cursor:pointer;font:500 12px/1 var(--body);letter-spacing:.08em;padding:.8em 1.05em;border-radius:999px;color:var(--mute-d);white-space:nowrap}
+.pv button[aria-pressed="true"]{background:var(--gold);color:var(--night)}
+.pv button:focus-visible{outline:2px solid var(--gold-2)}
+.pv b{font-weight:500}
+@media (max-width:560px){.pv .t{display:none}}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:76px}
+.top img{width:clamp(110px,11vw,160px)}
+.back{font-size:15px;text-decoration:none;color:var(--mute-d)}
+.back:hover{color:var(--ivory)}
+
+/* sections */
+.v{display:none}
+body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:block}
+.sec{padding-block:120px}
+.sec.light{background:var(--paper);color:var(--ink)}
+.sec.light .eyebrow{color:var(--gold-d)}
+.sec.forest{background:var(--forest)}
+.sec h2{font-size:var(--fs-h2)}
+.sec .lead{font-size:20px;color:var(--mute-d);max-width:56ch;margin-top:22px}
+.sec.light .lead,.sec.light p{color:var(--mute-l)}
+.sec p{max-width:62ch}
+.hero{padding-bottom:110px}
+.hero h1{font-size:clamp(52px,7.6vw,118px);margin-top:clamp(56px,9vh,110px);max-width:14ch}
+.hero .lead{font-size:clamp(19px,1.6vw,22px)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.split h2{max-width:13ch}
+.prose{display:grid;gap:16px}
+.prose p{color:inherit}
+.sec:not(.light) .prose p{color:var(--mute-d)}
+
+/* two worlds */
+.worlds{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:56px}
+.world{border:1px solid var(--line-l);border-radius:22px;padding:30px 28px;background:#fff}
+.world .k{font:500 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.world h3{font-size:var(--fs-h3);margin:10px 0 12px}
+.world ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.world li{position:relative;padding-left:18px;font-size:16px;color:var(--mute-l)}
+.world li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.bridge{display:grid;place-items:center;padding:0 18px;position:relative;min-width:150px}
+.bridge svg{width:100%;height:100%;position:absolute;inset:0}
+.bridge .bk{position:relative;text-align:center;background:var(--paper);padding:10px 6px;border-radius:12px}
+.bridge .bk b{display:block;font:400 26px/1 var(--display);color:var(--ink)}
+.bridge .bk span{font-size:13px;color:var(--mute-l)}
+.bridge path{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:3 6;animation:flow 1.6s linear infinite}
+.bridge path.r{animation-direction:reverse;stroke:#9A7A33}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.worlds-cap{margin-top:22px;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(22px,2vw,28px);color:#7A5F1F;max-width:none!important}
+
+/* parallel timeline */
+.tl-wrap{margin-top:56px;position:relative}
+.tl{position:relative;display:grid;grid-template-columns:190px repeat(4,1fr);border-radius:22px;background:rgba(255,255,255,.025);border:1px solid var(--line-d);padding:8px 10px 18px}
+.tl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tl .ph{padding:16px 12px 14px;font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute-d);border-bottom:1px solid var(--line-d);position:relative}
+.tl .ph.now{color:var(--gold-2)}
+.tl .ph.now::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold-2);margin-left:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(227,204,148,.2)}
+.tl .ln{padding:26px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tl .ln b{font:400 24px/1.05 var(--display);color:var(--ivory)}
+.tl .ln span{font-size:13px;color:var(--mute-d)}
+.tl .ln i{display:block;width:26px;height:2px;border-radius:2px;margin-bottom:6px;background:var(--c)}
+.tl .ms{position:relative;padding:26px 12px 26px 34px;opacity:.28;transition:opacity .6s var(--ease)}
+.tl .ms.on{opacity:1}
+.tl .ms .dot{position:absolute;left:12px;top:31px;width:12px;height:12px;border-radius:50%;border:1px solid var(--c);background:var(--night);transition:background .6s var(--ease),box-shadow .6s var(--ease)}
+.tl .ms.on .dot{background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.tl .ms h4{font:500 15px/1.3 var(--body);color:var(--ivory)}
+.tl .ms p{font-size:14px;line-height:1.45;color:var(--mute-d);margin-top:4px}
+.tl .sweep{position:absolute;top:8px;bottom:18px;width:1px;background:linear-gradient(var(--gold-2),transparent);left:var(--x,0);opacity:.7;pointer-events:none}
+.tl-cap{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute-d)}
+.tl-cap span{display:inline-flex;align-items:center;gap:8px}
+.tl-cap i{width:18px;height:2px;border-radius:2px;background:var(--c)}
+
+/* cycle (version B) */
+.cycle{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cycle .ring{fill:none;stroke:var(--line-d);stroke-width:1}
+.cycle .arc{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:2 7;animation:flow 1.4s linear infinite}
+.cycle .node{position:absolute;transform:translate(-50%,-8px);width:min(190px,34%);text-align:center;display:grid;gap:4px;justify-items:center}
+.cycle .node .o{width:16px;height:16px;border-radius:50%;background:var(--night);border:1px solid var(--gold);transition:background .5s,box-shadow .5s}
+.cycle .node.on .o{background:var(--gold-2);box-shadow:0 0 0 8px rgba(227,204,148,.18)}
+.cycle .node b,.cycle .node > span:not(.o){background:var(--forest);padding:0 8px;border-radius:6px}
+.cycle .node b{font:400 clamp(20px,2.2vw,26px)/1.05 var(--display)}
+.cycle .node span{font-size:13px;line-height:1.35;color:var(--mute-d)}
+.cycle .core{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;width:40%}
+.cycle .core b{display:block;font:italic 400 clamp(30px,3.6vw,46px)/1 var(--display);color:var(--gold-2)}
+.cycle .core span{font-size:13px;color:var(--mute-d)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.steps > div{border-top:1px solid var(--line-d);padding-top:20px}
+.steps .n{font:500 12px var(--body);letter-spacing:.2em;color:var(--gold)}
+.steps h3{font-size:var(--fs-h3);margin:8px 0 10px}
+.steps p{font-size:16px;color:var(--mute-d)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.who > div{background:#fff;border:1px solid var(--line-l);border-radius:20px;padding:26px 24px}
+.who h3{font-size:var(--fs-h3);margin-bottom:12px}
+.who ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.who li{position:relative;padding-left:18px;font-size:16px;color:var(--mute-l);line-height:1.5}
+.who li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* one voice, many languages */
+.dub{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line-d);margin-top:48px;background:var(--night)}
+.dub .src{padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:18px;border-right:1px solid var(--line-d);background:radial-gradient(90% 80% at 20% 30%,rgba(194,162,94,.14),transparent 70%)}
+.dub .tag{align-self:flex-start;font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--night);background:var(--gold);padding:.55em .9em;border-radius:999px}
+.dub .say{font:italic 400 clamp(30px,3.4vw,46px)/1.08 var(--display);color:var(--ivory)}
+.dub .who2{font-size:14px;color:var(--mute-d)}
+.wave{display:flex;align-items:center;gap:4px;height:44px}
+.wave i{width:4px;border-radius:2px;background:var(--gold);height:20%;animation:wv 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * -.09s)}
+@keyframes wv{0%,100%{height:18%}50%{height:var(--h,80%)}}
+.dub ol{list-style:none;margin:0;padding:20px 28px;display:grid;align-content:center}
+.dub li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(194,162,94,.12);opacity:.3;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.dub li:last-child{border-bottom:0}
+.dub li.on{opacity:1;transform:translateX(6px)}
+.dub li b{font:500 11px var(--body);letter-spacing:.16em;color:var(--gold)}
+.dub li span{font:400 21px/1.2 var(--display);color:var(--ivory)}
+.dub-cap{margin-top:16px;font-size:14px;color:var(--mute-d)}
+.light .dub-cap{color:var(--mute-l)}
+
+/* ambassadors block + rewards */
+.rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.rewards > div{border:1px solid var(--line-d);border-radius:18px;padding:22px 20px}
+.light .rewards > div{border-color:var(--line-l);background:#fff}
+.rewards h4{font:500 15px var(--body);color:var(--gold)}
+.light .rewards h4{color:var(--gold-d)}
+.rewards p{font-size:15px;line-height:1.5;margin-top:8px;color:var(--mute-d)}
+.light .rewards p{color:var(--mute-l)}
+.quote{font:italic 400 clamp(30px,3.6vw,52px)/1.1 var(--display);color:var(--gold-2);max-width:22ch}
+.light .quote{color:#7A5F1F}
+.manifest{display:grid;gap:22px;max-width:880px}
+.manifest p{font:400 clamp(26px,2.8vw,40px)/1.18 var(--display);color:var(--ivory);max-width:none}
+.manifest p em{color:var(--gold-2)}
+
+/* closing */
+.closing{text-align:center}
+.closing h2{max-width:20ch;margin:0 auto}
+.closing .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.closing p{margin:18px auto 0;color:var(--mute-d)}
+.closing img{width:150px;margin:0 auto 28px}
+
+@media (max-width:900px){
+  .sec{padding-block:88px}
+  .split,.dub{grid-template-columns:1fr;gap:28px}
+  .dub{gap:0}.dub .src{border-right:0;border-bottom:1px solid var(--line-d);padding:26px 22px}.dub ol{padding:12px 20px}
+  .worlds{grid-template-columns:1fr}
+  .bridge{min-height:130px}
+  .steps,.who{grid-template-columns:1fr}
+  .rewards{grid-template-columns:1fr 1fr}
+  /* timeline turns: lanes become columns, phases become rows */
+  .tl{grid-template-columns:64px repeat(3,1fr);grid-auto-flow:row;padding:6px 6px 10px}
+  .tl .ph{padding:22px 6px;border-bottom:0;border-top:1px solid var(--line-d);font-size:10px;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center}
+  .tl .ph.now::after{margin:0 0 8px 0}
+  .tl .ln{padding:12px 6px 14px;justify-content:flex-start}
+  .tl .ln b{font-size:18px}
+  .tl .ln span{display:none}
+  .tl .ms{padding:44px 6px 18px;border-top:1px solid rgba(194,162,94,.12)}
+  .tl .ms .dot{left:6px;top:20px}
+  .tl .ms h4{font-size:14px}
+  .tl .ms p{font-size:13px}
+  .tl .sweep{display:none}
+  .tl .corner{border:0}
+}
+@media (max-width:560px){.rewards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){
+  .bridge path,.cycle .arc,.wave i{animation:none}
+  .tl .ms,.dub li{transition:none}
+}
+</style>
+</head>
+<body data-v="a">
+
+<div class="pv" role="group" aria-label="Verzia návrhu">
+  <button type="button" data-set="a" aria-pressed="true"><b>A</b><span class="t"> · Dva svety</span></button>
+  <button type="button" data-set="b" aria-pressed="false"><b>B</b><span class="t"> · Ako to funguje</span></button>
+  <button type="button" data-set="c" aria-pressed="false"><b>C</b><span class="t"> · Prepojíme svet</span></button>
+</div>
+
+<!-- ======================= VERSION A · Two worlds, one home ======================= -->
+<div class="v a">
+  <section class="sec hero">
+    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
+    <div class="wrap">
+      <h1>Dva svety. <em class="g">Jedna komunita.</em></h1>
+      <p class="lead">Na Bali staviame centrum z kameňa a vody. V tom istom čase tvoríme online priestor, ktorý spojí ľudí z celého sveta. Oba svety rastú naraz a navzájom sa podporujú.</p>
+      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a><a class="btn ghost" href="#a-time">Ako to rastie spolu</a></div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <p class="eyebrow">Online a na Bali</p>
+      <h2 style="max-width:16ch;margin-top:12px">Čo sa naučíte online, <em class="g">zažijete na Bali.</em></h2>
+      <div class="worlds">
+        <div class="world">
+          <p class="k">Online platforma MILUJ</p>
+          <h3>Vzdelávanie bez hraníc</h3>
+          <p>Priestor, kde sa ľudia z celého sveta vzdelávajú v tom, čomu sa venujeme v centre. Učia tu najlepší tvorcovia zo sveta, každý vo svojom rodnom jazyku.</p>
+          <ul><li>Energetická práca, liečenie, koučing, konštelácie, joga a ďalšie</li><li>Mesačné členstvo s prístupom ku všetkému učeniu</li><li>Odborný preklad a dabing do ďalších jazykov</li></ul>
+        </div>
+        <div class="bridge" aria-hidden="true">
+          <svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 70 C40 70 60 70 100 70"/><path class="r" d="M0 130 C40 130 60 130 100 130"/></svg>
+          <div class="bk"><b>Komunita</b><span>prúdi oboma smermi</span></div>
+        </div>
+        <div class="world">
+          <p class="k">Retreat centrum na Bali</p>
+          <h3>Miesto premeny</h3>
+          <p>Fyzické útočisko, kam komunita prichádza zažiť to, čo sa online učí: liečenie, živú vodu, chrámy a ticho.</p>
+          <ul><li>Pobyty, liečenie a vzdelávanie na mieste</li><li>Najlepší tvorcovia z platformy tu učia osobne</li><li>Kto odíde z Bali, pokračuje v komunite online</li></ul>
+        </div>
+      </div>
+      <p class="worlds-cap">Ľudia, ktorí sa stretli online, prichádzajú na Bali. Tí, ktorí boli na Bali, zostávajú spolu online.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="a-time">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Súbežne, nie postupne</p><h2 style="margin-top:12px">Všetko začína <em class="g">naraz.</em></h2></div>
+        <div class="prose"><p>Nečakáme, kým bude centrum dostavané. Kým rastú múry, oslovujeme ambasádorov z ďalších a ďalších krajín a budujeme online komunitu a vzdelávanie.</p><p>Každá z týchto ciest posilňuje tie ďalšie. Ambasádori privádzajú ľudí do online komunity. Komunita sa vzdeláva a prichádza na Bali. Centrum dáva celej komunite domov.</p></div>
+      </div>
+      <div class="tl-wrap" data-tl></div>
+    </div>
+  </section>
+
+  <section class="sec forest">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Jazyk nie je prekážka</p><h2 style="margin-top:12px">Každý učí vo svojom jazyku. <em class="g">Každý počúva vo svojom.</em></h2></div>
+        <div class="prose"><p>Na platforme chceme mať najlepších ľudí zo sveta, aj tých, ktorí nehovoria po anglicky. Stačí, že sú výborní vo svojom odbore. Tvoria vo svojom rodnom jazyku a my zabezpečíme odborný preklad a dabing.</p><p>Začneme piatimi hlavnými jazykmi. Postupne chceme dôjsť tam, kde si každý pustí učenie v akomkoľvek jazyku, vo svojej materčine.</p></div>
+      </div>
+      <div data-dub></div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Ambasádori</p><h2 style="margin-top:12px">Hlas MILUJ <em class="g">v každej krajine.</em></h2></div>
+        <div class="prose"><p>Ambasádori prinášajú komunitu. Vo svojej krajine a vo svojom jazyku hovoria o hodnotách, vízii a celom projekte už počas výstavby. Privádzajú ľudí do online komunity a starajú sa o nich.</p><p>Sú spolutvorcami: zúčastňujú sa stretnutí o podobe centra a ich mená budú vytesané do jeho kameňa. Zároveň si takto spolu overíme, ako sa nám spolu tvorí.</p></div>
+      </div>
+      <div class="rewards">
+        <div><h4>Podiel z komunity</h4><p>Podiel zo zisku komunity, ktorú ambasádor priviedol a o ktorú sa stará.</p></div>
+        <div><h4>Affiliate odkazy</h4><p>Na online platformu, pobyty v centre, služby a produkty MILUJ.</p></div>
+        <div><h4>Hlas pri tvorbe</h4><p>Účasť na stretnutiach so zakladateľmi a meno vytesané do kameňa centra.</p></div>
+        <div><h4>Miesto v príbehu</h4><p>Zákulisie, dokumentárny film a každý rok niekoľko dní v hotovom centre.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec closing">
+    <div class="wrap">
+      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
+      <h2>Staviame centrum na Bali. <em class="g">A komunitu z celého sveta.</em></h2>
+      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= VERSION B · How it works ======================= -->
+<div class="v b">
+  <section class="sec hero">
+    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
+    <div class="wrap">
+      <h1>Komunita, ktorá spája svet <em class="g">s jedným miestom.</em></h1>
+      <p class="lead">Ambasádori, online platforma a retreat centrum na Bali tvoria jeden kruh. V jeho strede je komunita ľudí z celého sveta.</p>
+    </div>
+  </section>
+
+  <section class="sec forest">
+    <div class="wrap">
+      <div data-cycle></div>
+      <div class="steps">
+        <div><p class="n">01</p><h3>Ambasádori otvárajú dvere</h3><p>V každej krajine a v každom jazyku hovoria o hodnotách, vízii a projekte, už počas výstavby. Privádzajú ľudí do online komunity.</p></div>
+        <div><p class="n">02</p><h3>Platforma vzdeláva</h3><p>S mesačným členstvom sa ľudia učia od najlepších tvorcov sveta: energetická práca, liečenie, koučing, konštelácie, joga. Vo svojom jazyku.</p></div>
+        <div><p class="n">03</p><h3>Centrum premieňa</h3><p>Komunita prichádza na Bali vzdelávať sa a liečiť. Najlepší tvorcovia z platformy tu učia osobne. Zážitky z centra nesú ambasádori ďalej.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Časová os</p><h2 style="margin-top:12px">Tri cesty. <em class="g">Jeden čas.</em></h2></div>
+        <div class="prose"><p>Stavba centra, hľadanie ambasádorov a online komunita bežia súbežne. Kým centrum rastie, komunita okolo neho už žije, učí sa a čaká na deň, keď príde na Bali.</p></div>
+      </div>
+      <div class="tl-wrap" data-tl></div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <p class="eyebrow">Pre koho</p>
+      <h2 style="margin-top:12px;max-width:18ch">Jeden priestor, <em class="g">tri spôsoby, ako byť jeho súčasťou.</em></h2>
+      <div class="who">
+        <div><h3>Pre členov</h3><ul><li>Mesačné členstvo v online komunite</li><li>Učenie od najlepších tvorcov sveta</li><li>Všetko vo vašom rodnom jazyku</li><li>Cesta až na pobyt v centre na Bali</li></ul></div>
+        <div><h3>Pre tvorcov</h3><ul><li>Lektori, liečitelia, kouči a učitelia jogy</li><li>Tvoríte vo svojom rodnom jazyku</li><li>Odborný preklad a dabing zabezpečíme my</li><li>Najlepší budú učiť aj v centre</li></ul></div>
+        <div><h3>Pre ambasádorov</h3><ul><li>Hlas MILUJ vo vašej krajine a jazyku</li><li>Podiel zo zisku komunity, o ktorú sa staráte</li><li>Affiliate odkazy na platformu, pobyty, služby a produkty</li><li>Stretnutia so zakladateľmi a meno v kameni centra</li></ul></div>
+      </div>
+      <p style="margin-top:28px">Jazyky pribúdajú postupne: začíname piatimi hlavnými a smerujeme k tomu, aby si každý pustil učenie v akomkoľvek jazyku.</p>
+    </div>
+  </section>
+
+  <section class="sec closing">
+    <div class="wrap">
+      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
+      <h2>Kruh sa začína <em class="g">jedným hlasom.</em></h2>
+      <p>Hľadáme ambasádorov pre každý jazyk sveta.</p>
+      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= VERSION C · We connect the world ======================= -->
+<div class="v c">
+  <section class="sec hero">
+    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
+    <div class="wrap">
+      <h1>Prepojíme svet, <em class="g">aby sme si porozumeli.</em></h1>
+      <p class="lead">Liečiteľka učí vo svojom jazyku. Počúva ju celý svet, každý vo svojom. Takú komunitu tvoríme okolo MILUJ.</p>
+      <div data-dub></div>
+    </div>
+  </section>
+
+  <section class="sec forest">
+    <div class="wrap">
+      <div class="manifest">
+        <p>Najlepší učitelia sveta často nehovoria po anglicky. <em>Nemusia.</em></p>
+        <p>Budú tvoriť vo svojom rodnom jazyku. My sa postaráme o odborný preklad a dabing.</p>
+        <p>Začneme piatimi jazykmi. <em>Neskôr v akomkoľvek.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Online platforma MILUJ</p><h2 style="margin-top:12px">Tisíce ľudí. <em class="g">Jedna komunita.</em></h2></div>
+        <div class="prose"><p>Na jednej platforme spojíme najlepších ľudí, ktorí robia energetickú prácu, liečenie, koučing, konštelácie, jogu a všetko, čomu sa venujeme v centre. Môžu tu učiť tisíce až státisíce ľudí z celého sveta.</p><p>S mesačným členstvom sa ktokoľvek môže vzdelávať v tých istých témach, s ktorými budeme pracovať na Bali. Platforma je pevne spojená s centrom: komunita z nej prichádza na Bali a najlepší tvorcovia z nej tam učia osobne.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Súbežne</p><h2 style="margin-top:12px">Kým rastú múry, <em class="g">rastie komunita.</em></h2></div>
+        <div class="prose"><p>Stavba centra, ambasádori a online platforma začínajú v tom istom čase a podporujú sa navzájom.</p></div>
+      </div>
+      <div class="tl-wrap" data-tl></div>
+    </div>
+  </section>
+
+  <section class="sec forest">
+    <div class="wrap">
+      <div class="split">
+        <div><p class="eyebrow">Ambasádori</p><p class="quote" style="margin-top:14px">Hlas MILUJ vo vašom jazyku.</p></div>
+        <div class="prose"><p>Ambasádori nesú hodnoty, víziu a celý projekt do svojej krajiny a svojho jazyka. Privádzajú ľudí do online komunity a starajú sa o nich. Sú spolutvorcami centra: zúčastňujú sa stretnutí so zakladateľmi a ich mená budú vytesané do kameňa.</p><p>Za komunitu, ktorú vybudujú, dostávajú podiel zo zisku tejto komunity a vlastné affiliate odkazy na platformu, pobyty, služby a produkty MILUJ. Spoluprácu si tak spolu overíme v praxi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec closing">
+    <div class="wrap">
+      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
+      <h2>Jazyk už nebude hranicou. <em class="g">Bude mostom.</em></h2>
+      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* version switcher (#a, #b, #c) */
+  const set = v => { if (!'abc'.includes(v) || !v) v = 'a'; document.body.dataset.v = v; document.querySelectorAll('.pv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === v))); window.dispatchEvent(new Event('resize')); };
+  document.querySelectorAll('.pv button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.set); set(b.dataset.set); scrollTo({ top: 0, behavior: 'instant' }); }));
+  set(location.hash.slice(1));
+
+  /* parallel timeline: three lanes over four phases; scrolling moves time forward */
+  const PH = ['Teraz', 'Počas výstavby', 'Otvorenie centra', 'Ďalej'];
+  const LANES = [
+    { c: '#E3CC94', n: 'Ambasádori', s: 'hlas MILUJ v každom jazyku', m: [['Prví ambasádori', 'Prvé krajiny a jazyky'], ['Nové krajiny', 'Komunita rastie v ďalších jazykoch'], ['Ambasádor pre každý jazyk', 'Mená vytesané do kameňa'], ['Hlas celého sveta', 'Spolutvorcovia ďalších útočísk']] },
+    { c: '#A9C4AA', n: 'Online komunita', s: 'platforma a vzdelávanie', m: [['Prví tvorcovia', 'Komunita sa začína stretávať'], ['Členstvo a vzdelávanie', 'Učenie v piatich hlavných jazykoch'], ['Komunita prichádza na Bali', 'Najlepší tvorcovia učia v centre'], ['V akomkoľvek jazyku', 'Bez jazykových hraníc']] },
+    { c: '#C2A25E', n: 'Retreat centrum', s: 'Bali, Karangasem', m: [['Pozemky a návrh', 'Architektúra a metodika'], ['Výstavba', 'Chrámy, voda a liečivé cesty'], ['Otvorenie', 'Prví hostia z komunity'], ['Sieť útočísk', 'Ďalšie miesta pre komunitu']] }
+  ];
+  const CAP = [['#E3CC94', 'Ambasádori privádzajú ľudí do komunity'], ['#A9C4AA', 'Komunita sa vzdeláva a prichádza na Bali'], ['#C2A25E', 'Centrum dáva komunite domov']];
+  const timelines = [];
+  document.querySelectorAll('[data-tl]').forEach(host => {
+    const tl = document.createElement('div'); tl.className = 'tl';
+    const narrow = () => matchMedia('(max-width:900px)').matches;
+    const build = () => {
+      tl.innerHTML = ''; const cells = [];
+      const add = (cls, html, style) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; if (style) d.style.cssText = style; tl.append(d); return d; };
+      if (!narrow()) {
+        add('ph corner');
+        PH.forEach((p, i) => add('ph' + (i === 0 ? ' now' : ''), p));
+        LANES.forEach((l, li) => { add('ln', `<i></i><b>${l.n}</b><span>${l.s}</span>`, `--c:${l.c}`); l.m.forEach((m, pi) => cells.push({ el: add('ms', `<span class="dot"></span><h4>${m[0]}</h4><p>${m[1]}</p>`, `--c:${l.c}`), li, pi })); });
+      } else {
+        add('ph corner');
+        LANES.forEach(l => add('ln', `<i></i><b>${l.n}</b>`, `--c:${l.c}`));
+        PH.forEach((p, pi) => { add('ph' + (pi === 0 ? ' now' : ''), p); LANES.forEach((l, li) => cells.push({ el: add('ms', `<span class="dot"></span><h4>${l.m[pi][0]}</h4><p>${l.m[pi][1]}</p>`, `--c:${l.c}`), li, pi })); });
+      }
+      const sweep = document.createElement('span'); sweep.className = 'sweep'; tl.append(sweep);
+      const cv = document.createElement('canvas'); tl.append(cv);
+      return { cells, sweep, cv };
+    };
+    host.append(tl);
+    const cap = document.createElement('div'); cap.className = 'tl-cap'; cap.innerHTML = CAP.map(c => `<span><i style="--c:${c[0]}"></i>${c[1]}</span>`).join(''); host.append(cap);
+    const T = { host, tl, narrow, build, mode: null, parts: null, p: reduce ? 1 : 0, dots: [] };
+    timelines.push(T);
+  });
+  const layout = T => {
+    const m = T.narrow() ? 'n' : 'w';
+    if (T.mode !== m) { T.mode = m; T.parts = T.build(); }
+    const r = T.tl.getBoundingClientRect(), dpr = devicePixelRatio || 1, cv = T.parts.cv;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; T.ctx = cv.getContext('2d'); T.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    T.pos = T.parts.cells.map(c => { const d = c.el.querySelector('.dot').getBoundingClientRect(); return { x: d.left + d.width / 2 - r.left, y: d.top + d.height / 2 - r.top, li: c.li, pi: c.pi, el: c.el }; });
+    const phEls = [...T.tl.querySelectorAll('.ph:not(.corner)')];
+    T.phX = phEls.map(e => e.getBoundingClientRect().left - r.left);
+    T.w = r.width;
+  };
+  const progress = T => {
+    if (reduce) return 1;
+    const r = T.tl.getBoundingClientRect(), vh = innerHeight;
+    return Math.max(0, Math.min(1, (vh * .92 - r.top) / (vh * .62)));
+  };
+  const frame = () => {
+    timelines.forEach(T => {
+      if (!T.host.offsetParent) return;
+      if (!T.pos) layout(T);
+      const p = progress(T), reached = Math.min(4, Math.floor(p * 4 + .0001)) + (p > 0 ? 0 : 0);
+      const upto = p >= 1 ? 3 : Math.floor(p * 4);
+      T.pos.forEach(c => c.el.classList.toggle('on', p > 0 && c.pi <= upto));
+      if (T.mode === 'w') { const x = T.phX[0] + (T.w - T.phX[0] - 12) * p; T.parts.sweep.style.setProperty('--x', x + 'px'); T.parts.sweep.style.opacity = p > 0 && p < 1 ? .7 : 0; }
+      const ctx = T.ctx; ctx.clearRect(0, 0, T.w, 4000);
+      if (p <= 0) return;
+      // flows inside every reached phase: ambassadors → online → centre (gold), centre → online (sage, back)
+      for (let pi = 0; pi <= upto; pi++) {
+        const a = T.pos.find(c => c.li === 0 && c.pi === pi), o = T.pos.find(c => c.li === 1 && c.pi === pi), z = T.pos.find(c => c.li === 2 && c.pi === pi);
+        [[a, o, '#E3CC94'], [o, z, '#A9C4AA'], [z, o, 'rgba(194,162,94,.9)']].forEach(([s, e, col], k) => {
+          ctx.strokeStyle = 'rgba(194,162,94,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(e.x, e.y); ctx.stroke();
+          if (reduce) return;
+          const t0 = performance.now() / (k === 2 ? 2600 : 1700) + pi * .27 + k * .41;
+          for (let j = 0; j < (k === 2 ? 1 : 3); j++) {
+            const t = (t0 + j / 3) % 1, off = k === 2 ? 5 : -5, nx = T.mode === 'w' ? off : 0, ny = T.mode === 'w' ? 0 : off;
+            const x = s.x + (e.x - s.x) * t + nx, y = s.y + (e.y - s.y) * t + ny;
+            ctx.fillStyle = col; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+          }
+        });
+      }
+    });
+    requestAnimationFrame(frame);
+  };
+  addEventListener('resize', () => timelines.forEach(T => { T.pos = null; }));
+  addEventListener('scroll', () => timelines.forEach(T => { if (T.pos && T.host.offsetParent) { const r = T.tl.getBoundingClientRect(); /* positions are relative, nothing to redo */ } }), { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => timelines.forEach(T => { T.pos = null; }));
+  requestAnimationFrame(frame);
+
+  /* one voice, many languages */
+  const SAY = [['SK', 'Nadýchnite sa do srdca.'], ['EN', 'Breathe into your heart.'], ['ES', 'Respira hacia tu corazón.'], ['DE', 'Atme in dein Herz.'], ['FR', 'Respire dans ton cœur.'], ['PT', 'Respire para o seu coração.'], ['JA', '心に息を吸い込んで。'], ['HI', 'अपने हृदय में सांस लें।'], ['AR', 'تنفّس إلى قلبك.'], ['ID', 'Tarik napas ke dalam hatimu.']];
+  document.querySelectorAll('[data-dub]').forEach(host => {
+    const bars = Array.from({ length: 28 }, (_, i) => `<i style="--i:${i};--h:${30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join('');
+    host.innerHTML = `<div class="dub"><div class="src"><span class="tag">Originál · slovenčina</span><p class="say">„${SAY[0][1]}“</p><div class="wave" aria-hidden="true">${bars}</div><p class="who2">Lektorka učí vo svojom rodnom jazyku. Platforma ju prenesie do ďalších jazykov odborným prekladom a dabingom.</p></div><ol>${SAY.slice(1).map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div><p class="dub-cap">Začíname piatimi hlavnými jazykmi. Neskôr si každý pustí učenie v akomkoľvek jazyku.</p>`;
+    const lis = [...host.querySelectorAll('li')]; let i = 1; lis[0].classList.add('on');
+    if (reduce) { lis.forEach(l => l.classList.add('on')); return; }
+    setInterval(() => { lis.forEach((l, k) => l.classList.toggle('on', k === i)); i = (i + 1) % lis.length; }, 1300);
+  });
+
+  /* cycle: ambassadors → online platform → retreat centre → ambassadors, community in the middle */
+  document.querySelectorAll('[data-cycle]').forEach(host => {
+    const R = 34, ang = [-90, 30, 150], P = a => [50 + R * Math.cos(a * Math.PI / 180), 50 + R * Math.sin(a * Math.PI / 180)];
+    const N = [['Ambasádori', 'privádzajú ľudí z celého sveta'], ['Online platforma', 'vzdeláva vo vašom jazyku'], ['Retreat centrum', 'premieňa a lieči na Bali']].map((n, k) => n.concat(P(ang[k])));
+    host.innerHTML = `<div class="cycle"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="${R}"/><circle class="arc" cx="50" cy="50" r="${R}" transform="rotate(-90 50 50)"/><circle class="run" r="1.6" fill="#E3CC94"/></svg>${N.map(n => `<div class="node" style="left:${n[2]}%;top:${n[3]}%"><span class="o"></span><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}<div class="core"><b>Komunita</b><span>ľudia z celého sveta</span></div></div>`;
+    const run = host.querySelector('.run'), nodes = [...host.querySelectorAll('.node')];
+    const tick = () => {
+      const a = reduce ? -90 : (performance.now() / 22) % 360 - 90, rad = a * Math.PI / 180;
+      run.setAttribute('cx', 50 + R * Math.cos(rad)); run.setAttribute('cy', 50 + R * Math.sin(rad));
+      nodes.forEach((n, k) => { const d = Math.abs(((a - ang[k]) % 360 + 540) % 360 - 180); n.classList.toggle('on', d < 26); });
+      if (!reduce) requestAnimationFrame(tick);
+    };
+    tick();
+  });
+})();
+</script>
+</body>
+</html>

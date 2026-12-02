@@ -10,6 +10,7 @@ import os, re, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['index.html', 'sk/index.html', 'es/index.html', 'water/index.html', 'sk/water/index.html', 'es/water/index.html']
+PAGES += [p for p in ['sk/komunita/index.html'] if os.path.exists(os.path.join(ROOT, p))]   # pages still in review
 
 def explicit_index(s):
     # href="sk/" → "sk/index.html", "../" → "../index.html", "./" → "index.html"; anchors and absolute URLs stay
