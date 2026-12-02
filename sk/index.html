@@ -359,7 +359,28 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .inv-form[hidden],.inv-done[hidden],.inv-error[hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){.inv-dialog[open]{animation:none}}
 
-/* ambassadors (replaces the investor section; the investor request stays as a quiet link) */
+
+/* top bar: the two topics next to the language switch */
+.hbar{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 22px);left:var(--gut,16px);right:var(--gut-r,16px);display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.hbar .lang{position:static}
+.tlinks{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(11,14,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(245,239,226,.18)}
+.tlinks a{padding:.5em 1em;border-radius:999px;font:500 13px/1 var(--body);letter-spacing:.06em;color:var(--ivory);text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.tlinks a:hover{background:rgba(245,239,226,.14)}
+.tlinks a:first-child{background:var(--gold);color:var(--night)}
+@media (max-width:520px){.hbar{justify-content:space-between}.tlinks a{padding:.5em .75em;font-size:12px}}
+.btn.btn-lg{padding:1.2em 2.4em;font-size:18px;letter-spacing:.02em}
+/* the two topic cards under the ambassador invitation */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:64px}
+.topic{display:grid;grid-template-rows:auto 1fr;border-radius:22px;overflow:hidden;background:var(--night);color:var(--ivory);text-decoration:none;box-shadow:0 24px 50px rgba(27,26,21,.16);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.topic:hover{transform:translateY(-4px);box-shadow:0 32px 60px rgba(27,26,21,.22)}
+.topic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.topic .tx{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px}
+.topic .k{font:500 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.topic h3{font-size:var(--fs-h3);color:var(--ivory)}
+.topic p:not(.k){color:var(--mute-d);font-size:var(--fs-body)}
+.topic .go{margin-top:auto;padding-top:10px;font:500 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+@media (max-width:900px){.topics{grid-template-columns:1fr;margin-top:44px}}
+/* ambassadors: the invitation on the homepage (the full story is on the ambassador page) */
 .amb{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);padding-block:120px}
 .amb-anchor{position:absolute;top:0}
 .amb .eyebrow{color:#8A6D2C}
@@ -688,13 +709,13 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
 
 <!-- ================= PROTOTYP ================= -->
 <section class="hero">
-  <nav class="lang" aria-label="Jazyk"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="../es/" hreflang="es" lang="es">ES</a></nav>
+  <div class="hbar"><nav class="tlinks" aria-label="Témy"><a href="ambasadori/">Ambasádori</a><a href="komunita/">Komunita</a></nav><nav class="lang" aria-label="Jazyk"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="../es/" hreflang="es" lang="es">ES</a></nav></div>
   <div class="bg"><img src="../assets/x_hero.webp" alt="Ascension Pyramid v noci, z jej vrcholu stúpa lúč svetla" fetchpriority="high"></div>
   <div class="wrap">
     <img class="hero-logo" src="../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum">
     <h1>Vitajte doma na <em class="g">Novej Zemi</em></h1>
     <p class="lead">Liečivé a retreatové útočisko na Bali: chrám premeny, kde sa stretáva uzemnená spiritualita, zámerná architektúra a nová veda.</p>
-    <div class="ctas"><a class="btn solid" href="#ambassadors">Stať sa ambasádorom ↗</a></div>
+    <div class="ctas"><a class="btn solid" href="ambasadori/">Stať sa ambasádorom ↗</a><a class="btn ghost" href="komunita/">Komunita MILUJ</a></div>
     <div class="cue">Posúvajte a vstúpte</div>
   </div>
 </section>
@@ -905,112 +926,19 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       <p class="eyebrow">Výzva</p>
       <h2><span class="big">Ambasádor</span> <em class="g">retreat centra MILUJ</em></h2>
       <p>Hľadáme ľudí, ktorí prenesú odkaz MILUJ do svojho jazyka a pomôžu nám prepojiť celý svet.</p>
-      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Chcem byť ambasádorom ↗</button></div>
+      <div class="ctas"><a class="btn dark btn-lg" href="ambasadori/">Stať sa ambasádorom ↗</a></div>
     </div>
 
-    <div class="amb-head">
-      <h3>Prepojíme celý svet. <em class="g">Jazyk nebude hranicou.</em></h3>
-      <div class="amb-lead">
-        <p>Kým na Bali rastie centrum z kameňa a vody, staviame aj jeho druhý domov: online priestor pre ľudí z celého sveta. Vzdelávanie, osobný rast a liečenie. Princípy, hodnoty a technológie, na ktorých MILUJ stojí.</p>
-        <p>Chceme, aby jazyk nikdy nebol prekážkou vo vzdelávaní. Naši lektori a špecialisti budú učiť vo svojom rodnom jazyku a ich slová sa dostanú ku každému, kto chce počúvať. V jednej komunite sa stretnú ľudia, ktorí spolu nikdy nehovorili, a predsa si porozumejú. Búrame hranice, ktoré nás doteraz delili.</p>
-        <p>Preto hľadáme ambasádorov pre každý jazyk. Každý z nich otvára cestu celému svojmu jazyku, vo všetkých krajinách, kde ním ľudia hovoria. Mapa ukazuje prvé jazyky a ďalšie budeme postupne pridávať, kým neobsiahneme takmer všetky jazyky sveta.</p>
-      </div>
+    <div class="topics">
+      <a class="topic" href="ambasadori/">
+        <img src="../assets/amb_wall_sk.webp" alt="Biela mramorová stena centra s vytesanými menami ambasádorov" loading="lazy" decoding="async" style="object-position:62% 38%">
+        <div class="tx"><p class="k">Ambasádori</p><h3>Hlas MILUJ v každom jazyku</h3><p>Hľadáme ľudí, ktorí prenesú odkaz MILUJ do svojho jazyka a krajiny. Majú hlas pri tvorbe centra a ich mená budú vytesané do jeho kameňa.</p><span class="go">Všetko o ambasádoroch ↗</span></div>
+      </a>
+      <a class="topic" href="komunita/">
+        <img src="../assets/kom_diagram.webp" alt="Ambasádori, online platforma a retreat centrum okolo jednej komunity" loading="lazy" decoding="async" style="object-fit:contain;background:#fff">
+        <div class="tx"><p class="k">Komunita a online platforma</p><h3>Komunita, ktorá spája svet s jedným miestom</h3><p>Online vzdelávanie s najlepšími tvorcami sveta, každý vo svojom jazyku. Rastie súbežne so stavbou centra na Bali.</p><span class="go">Ako to funguje ↗</span></div>
+      </a>
     </div>
-
-    <div class="amb-map" id="ambMap">
-      <div class="amb-top"><p class="eyebrow">Mapa jazykov</p><p class="amb-legend"><span class="d"></span>Hľadáme ambasádora <span class="d b"></span>MILUJ Bali</p></div>
-      <div class="amb-stage">
-        <div class="amb-plot"><svg class="amb-svg" viewBox="-1 -1 202 90" role="img" aria-label="Mapa sveta s jazykmi, pre ktoré hľadáme ambasádorov"><path class="base" d="M129 22h1M129 23h4M124 24h1M128 24h6M136 24h0M166 24h0M124 25h1M128 25h7M165 25h1M129 26h6M166 26h0M132 27h1M149 33h0M153 33h0M152 34h1M152 35h1M152 36h2M151 37h5M152 38h2M156 38h1M153 39h0M156 39h2M121 40h0M153 40h1M121 41h1M159 41h0M123 42h0M155 42h0M158 42h1M155 43h0M158 43h1M118 44h0M124 44h0M126 44h1M158 44h0M114 45h5M125 45h2M145 45h0M115 46h3M145 46h0M115 47h4M116 48h3M117 68h0M115 70h0"/><g class="langs"><path data-l="en fr" d="M65 1h0M67 1h8M60 2h0M64 2h2M68 2h2M53 3h1M62 3h0M65 3h4M55 4h1M60 4h0M62 4h5M49 5h2M53 5h0M56 5h0M59 5h0M61 5h1M64 5h4M49 6h0M52 6h4M60 6h1M63 6h7M40 7h0M43 7h5M51 7h5M58 7h3M64 7h1M68 7h3M39 8h13M54 8h7M63 8h1M67 8h0M69 8h3M39 9h23M68 9h2M72 9h0M38 10h22M62 10h1M68 10h2M37 11h21M64 11h1M69 11h0M36 12h20M65 12h3M38 13h18M64 13h3M70 13h0M38 14h18M64 14h7M39 15h20M64 15h7M36 16h0M38 16h22M63 16h9M36 17h0M38 17h22M62 17h10M38 18h32M72 18h0M38 19h14M54 19h12M69 19h0M72 19h1M57 20h7M66 20h1M71 20h1M58 21h6M66 21h1M59 22h2M67 22h0M58 23h1"/><path data-l="da" d="M77 1h18M74 2h18M72 3h20M77 4h14M78 5h12M78 6h12M79 7h10M77 8h8M77 9h6M77 10h4M78 11h2M79 12h1"/><path data-l="no" d="M105 2h3M108 7h3M107 8h0M106 9h0M105 10h0M103 11h2M103 12h2M103 13h1"/><path data-l="ru" d="M137 2h3M140 3h2M123 4h1M136 4h9M156 4h2M160 4h0M122 5h1M134 5h15M151 5h1M25 6h0M123 6h0M129 6h25M156 6h7M175 6h1M21 7h1M113 7h1M126 7h1M129 7h1M132 7h39M173 7h3M21 8h2M113 8h4M119 8h0M121 8h10M133 8h46M22 9h3M114 9h1M118 9h63M114 10h65M115 11h58M175 11h4M181 11h0M113 12h58M175 12h3M113 13h52M171 13h0M175 13h0M114 14h51M174 14h2M115 15h49M174 15h2M116 16h13M136 16h29M167 16h0M175 16h2M116 17h13M139 17h19M162 17h7M176 17h0M118 18h6M129 18h0M142 18h6M151 18h7M163 18h5M170 18h0M120 19h3M165 19h4M120 20h4M168 20h1M171 20h0M117 21h0M120 21h4M168 21h1M120 22h3M167 22h2M123 23h1M168 23h0"/><path data-l="en" d="M31 7h8M29 8h9M27 9h11M29 10h8M26 11h10M25 12h10M25 13h3M36 13h1M26 14h0M28 14h0M23 15h1M38 15h0M53 19h0M38 20h18M38 21h19M65 21h0M38 22h20M62 22h3M37 23h20M60 23h3M36 24h27M36 25h25M36 26h24M36 27h24M37 28h22M38 29h20M40 30h16M44 31h12M46 32h2M56 32h0M47 33h0M56 33h0M47 34h0M56 34h0M13 37h0M14 38h0"/><path data-l="fi" d="M112 7h0M111 8h1M111 9h2M111 10h2M110 11h4M110 12h2"/><path data-l="sv" d="M108 8h2M107 9h2M106 10h3M106 11h1M106 12h2M106 13h2M106 14h1"/><path data-l="is" d="M90 9h0M92 9h1M90 10h2"/><path data-l="et" d="M111 13h1"/><path data-l="en" d="M98 14h1M98 15h1M97 16h0M99 16h0M98 17h2M98 18h2"/><path data-l="lv" d="M112 14h1"/><path data-l="da" d="M104 15h0M106 15h0"/><path data-l="lt" d="M111 15h1"/><path data-l="ru" d="M113 15h1M112 16h3M112 17h3"/><path data-l="en" d="M96 16h0M96 17h0"/><path data-l="de" d="M105 16h1M104 17h3M104 18h2M104 19h2M105 20h0"/><path data-l="pl" d="M108 16h3M108 17h3M108 18h3"/><path data-l="ru" d="M130 16h5M130 17h8M125 18h3M130 18h11M124 19h19M125 20h17M127 21h14M126 22h2M131 22h9M127 23h1M134 23h3M140 23h1M135 24h0"/><path data-l="nl" d="M103 17h0"/><path data-l="zh" d="M159 17h2M159 18h3M158 19h6M143 20h2M160 20h7M142 21h3M159 21h8M141 22h6M157 22h9M142 23h7M157 23h10M141 24h24M139 25h23M164 25h0M140 26h21M140 27h24M142 28h21M142 29h22M142 30h22M144 31h21M146 32h4M153 32h12M154 33h11M154 34h11M154 35h10M155 36h8M161 37h0M161 38h0"/><path data-l="fr" d="M101 18h0M100 19h3M99 20h4M100 21h3M100 22h3M100 23h1M70 48h0M70 49h0"/><path data-l="fr nl" d="M102 18h1"/><path data-l="cs" d="M107 18h0M107 19h1"/><path data-l="uk" d="M112 18h5M112 19h7M115 20h4M115 21h0"/><path data-l="mn" d="M149 18h1M144 19h13M146 20h13M146 21h12M148 22h8M150 23h6"/><path data-l="sk" d="M109 19h2"/><path data-l="fr de it" d="M104 20h0M104 21h0"/><path data-l="de" d="M106 20h2"/><path data-l="hu" d="M109 20h2M109 21h0"/><path data-l="ro" d="M112 20h1M111 21h3M112 22h2"/><path data-l="ro" d="M114 20h0"/><path data-l="it" d="M105 21h1M104 22h2M106 23h1M107 24h1M105 25h0"/><path data-l="sl" d="M107 21h0"/><path data-l="sh" d="M108 21h0M108 22h0M109 23h0"/><path data-l="sh" d="M110 21h0M110 22h1M111 23h0"/><path data-l="sh" d="M109 22h0"/><path data-l="ja" d="M172 22h0M172 23h1M173 25h0M173 26h0M172 27h2M171 28h3M171 29h1M170 30h0"/><path data-l="es" d="M96 23h3M97 24h4M97 25h2M97 26h2M97 27h1"/><path data-l="sh" d="M110 23h0"/><path data-l="bg" d="M112 23h2M112 24h1"/><path data-l="ka" d="M121 23h1M123 24h0"/><path data-l="ru" d="M138 23h1M137 24h3M137 25h1"/><path data-l="pt" d="M96 24h0M96 25h0M96 26h0"/><path data-l="bg" d="M111 24h0"/><path data-l="tr" d="M114 24h0M117 24h1M122 24h0M114 25h9M114 26h9M115 27h4"/><path data-l="el" d="M111 25h0M112 26h0M112 27h0M113 28h0"/><path data-l="fa" d="M136 25h0M136 26h0M138 26h1"/><path data-l="fa" d="M124 26h1M124 27h7M125 28h7M125 29h7M126 30h6M126 31h7M128 32h5M129 33h5M132 34h1"/><path data-l="fa" d="M137 26h0M134 27h4M133 28h4M133 29h4M133 30h4M134 31h1"/><path data-l="ko" d="M167 26h0M167 27h1M167 28h1"/><path data-l="fr ar" d="M102 27h2M99 28h5M100 29h4M100 30h4M98 31h7M96 32h9M96 33h9M97 34h8M98 35h7M99 36h7M101 37h3M102 38h1"/><path data-l="fr ar" d="M105 27h0M105 28h0M105 29h0M105 30h0"/><path data-l="ar" d="M120 27h2M119 28h2M120 29h1"/><path data-l="ar" d="M123 27h0M122 28h2M122 29h2M121 30h4M123 31h2M125 32h0"/><path data-l="en ur" d="M139 27h0M138 28h3M138 29h1M138 30h2M136 31h3M134 32h5M135 33h3M134 34h4M137 35h1"/><path data-l="fr ar" d="M97 28h1M96 29h3M95 30h4M95 31h2M95 32h0M93 33h2M93 34h0M92 35h1M92 36h0M91 37h0"/><path data-l="ar" d="M119 29h0"/><path data-l="en hi" d="M140 29h1M141 30h0M140 31h3M140 32h3M151 32h1M139 33h5M148 33h0M150 33h2M139 34h12M139 35h9M151 35h0M138 36h10M151 36h0M139 37h8M141 38h6M141 39h5M141 40h4M142 41h2M142 42h2M142 43h2M143 44h1M143 45h1"/><path data-l="es" d="M38 30h1M38 31h0M40 31h3M40 32h5M38 33h0M41 33h5M39 34h0M41 34h5M39 35h0M42 35h4M42 36h4M43 37h3M52 37h0M42 38h4M51 38h0M43 39h4M49 39h2M45 40h4"/><path data-l="ar" d="M106 30h2M111 30h1M106 31h3M111 31h2M106 32h7M106 33h7M106 34h7M106 35h7M108 36h0M110 36h3M111 37h2M113 38h0"/><path data-l="ar" d="M119 30h1M119 31h1"/><path data-l="ar" d="M114 31h4M114 32h4M114 33h4M114 34h4M114 35h5M114 36h5"/><path data-l="ar" d="M121 31h1M119 32h5M120 33h6M120 34h7M121 35h7M122 36h6M122 37h8M123 38h7M123 39h3"/><path data-l="ne" d="M144 32h1M145 33h2"/><path data-l="en" d="M58 34h0"/><path data-l="ar" d="M94 34h1M92 37h0"/><path data-l="ar" d="M96 34h0M94 35h2M93 36h3M93 37h3M92 38h4M92 39h4M91 40h5M93 41h1"/><path data-l="fr" d="M97 35h0M97 36h1M97 37h3M97 38h4M97 39h5M97 40h5M95 41h6M94 42h4M94 43h3M96 44h0"/><path data-l="ar" d="M130 35h0M129 36h1"/><path data-l="bn" d="M149 35h1M149 36h1"/><path data-l="zh" d="M166 35h0M166 36h0"/><path data-l="es" d="M55 36h0M57 37h0M58 38h0"/><path data-l="fr" d="M107 36h0M105 37h3M104 38h4M103 39h5M103 40h5M102 41h5M101 42h1M104 42h3M102 43h0"/><path data-l="fr ar" d="M109 36h0M109 37h1M109 38h3M109 39h4M109 40h4M108 41h4M108 42h4M109 43h3M109 44h3M108 45h3M109 46h0"/><path data-l="ar" d="M131 36h1M131 37h1M131 38h0M129 39h2"/><path data-l="ar" d="M114 37h6M114 38h6M114 39h6M114 40h6M113 41h7M113 42h7M113 43h6M113 44h4M119 44h0"/><path data-l="vi" d="M157 37h2M158 38h0M159 40h0M160 41h0M160 42h0M160 43h1M159 44h1M159 45h0"/><path data-l="th" d="M155 38h0M154 39h1M155 40h3M155 41h3M156 42h1M156 46h0M157 47h0"/><path data-l="en" d="M57 39h0"/><path data-l="fr" d="M59 39h1"/><path data-l="es" d="M61 39h1"/><path data-l="es" d="M63 39h0"/><path data-l="ar" d="M127 39h1M124 40h5M124 41h4M125 42h1"/><path data-l="en" d="M167 39h0M167 40h0M167 41h0M168 42h0M170 43h0M169 44h0M169 45h0M169 46h1M170 47h0"/><path data-l="es" d="M50 40h0M49 41h1"/><path data-l="en" d="M51 40h0"/><path data-l="es" d="M51 41h2"/><path data-l="fr" d="M91 41h1M91 42h2"/><path data-l="es" d="M50 42h1"/><path data-l="es" d="M52 42h1M52 43h1M53 44h0"/><path data-l="fr" d="M99 42h1M98 43h3M97 44h1"/><path data-l="en" d="M103 42h0M103 43h5M103 44h4M102 45h5M102 46h4M103 47h2M104 48h0"/><path data-l="am" d="M121 42h1M120 43h3M120 44h3M120 45h4M119 46h7M120 47h5M121 48h3"/><path data-l="es" d="M60 43h0M58 44h1M58 45h0M57 46h2M57 47h5M57 48h4M57 49h5M56 50h4M58 51h2M59 52h1"/><path data-l="pt" d="M91 43h1"/><path data-l="fr" d="M93 43h0M92 44h3M95 45h0M95 46h0"/><path data-l="fr ar" d="M124 43h0"/><path data-l="es" d="M61 44h0M59 45h0M61 45h4M60 46h6M63 47h2M62 48h3M63 49h0M63 50h0"/><path data-l="en" d="M99 44h0M99 45h1M99 46h1M99 47h1"/><path data-l="fr" d="M100 44h0M101 47h0"/><path data-l="fr" d="M101 44h1M101 45h0M101 46h0"/><path data-l="fr" d="M108 44h0M107 46h1M106 47h2M105 48h3M106 49h2"/><path data-l="ar" d="M128 44h0M128 45h0M127 46h0M126 47h1M125 48h1M124 49h2M124 50h1M124 51h0"/><path data-l="es" d="M56 45h0M55 46h0"/><path data-l="en" d="M93 45h1M93 46h0"/><path data-l="fr" d="M96 45h2M96 46h2M96 47h2M96 48h0"/><path data-l="fr" d="M112 45h1M110 46h4M109 47h5M109 48h1M112 48h0M109 49h0"/><path data-l="en" d="M67 46h0M66 47h1M67 48h0M67 49h0M67 50h0"/><path data-l="en" d="M94 46h0M94 47h1"/><path data-l="id" d="M166 47h0M157 48h1M165 48h1M157 49h1M164 49h0M158 50h0M162 50h2"/><path data-l="pt" d="M66 48h0M64 49h2M71 49h0M61 50h1M64 50h2M68 50h3M61 51h10M61 52h13M61 53h16M60 54h18M59 55h21M59 56h21M60 57h20M61 58h0M64 58h15M64 59h14M67 60h11M67 61h11M68 62h10M69 63h9M69 64h8M69 65h8M70 66h6M71 67h3M71 68h2M71 69h2M70 70h3M70 71h2M72 72h0"/><path data-l="nl" d="M68 48h1M68 49h1"/><path data-l="fr" d="M111 48h0M113 48h2M111 49h6M111 50h6M110 51h6M110 52h6M109 53h7M109 54h7M110 55h6M110 56h0M113 56h4M113 57h2M113 58h2M116 59h0"/><path data-l="en sw" d="M120 48h0M120 49h3M120 50h3M120 51h3M120 52h3M122 53h0M122 54h0"/><path data-l="id" d="M154 48h1M155 49h1M165 49h0M156 50h1M165 50h1M172 50h0M156 51h2M162 51h4M157 52h1M162 52h3M168 52h0M174 52h1M158 53h1M163 53h2M167 53h1M172 53h1M175 53h0M177 53h2M158 54h1M169 54h0M177 54h2M160 55h0M178 55h1M162 56h1M178 56h1M170 57h0"/><path data-l="fr" d="M110 49h0M108 50h2M108 51h1M109 52h0M107 53h1M108 54h0"/><path data-l="en sw" d="M118 49h1M118 50h1M117 51h2"/><path data-l="es" d="M106 50h0"/><path data-l="fr" d="M107 50h0M106 51h1M106 52h2M106 53h0"/><path data-l="es" d="M55 51h2M55 52h2M56 53h0"/><path data-l="es" d="M58 52h0M57 53h3M55 54h4M55 55h3M56 56h2M56 57h3M57 58h3M57 59h4M58 60h3M59 61h2M60 62h1"/><path data-l="fr" d="M117 52h0"/><path data-l="sw" d="M118 52h1M118 53h3M117 54h4M117 55h4M118 56h3M119 57h3M120 58h2"/><path data-l="fr" d="M117 53h0"/><path data-l="pt" d="M107 54h0M107 55h2M108 56h1M111 56h1M108 57h4M108 58h4M108 59h5M107 60h5M107 61h5M107 62h5"/><path data-l="en" d="M180 54h1M180 55h2M184 55h0M187 55h0M180 56h2M180 57h0M183 57h0"/><path data-l="en" d="M189 56h0"/><path data-l="en" d="M116 57h2M116 58h2M114 59h1M117 59h1M113 60h5M113 61h3M113 62h2"/><path data-l="es" d="M62 58h1M62 59h1M62 60h4M62 61h4M62 62h5M62 63h6M63 64h2M68 64h0M63 65h2"/><path data-l="en" d="M119 58h0M119 59h0M119 60h0"/><path data-l="pt" d="M120 59h2M120 60h2M117 61h5M119 62h2M119 63h1M119 64h0M118 65h1M118 66h1M118 67h1"/><path data-l="en" d="M174 59h2M173 60h2M179 60h1M170 61h5M179 61h1M169 62h7M179 62h1M168 63h12M167 64h14M164 65h18M163 66h19M163 67h20M162 68h21M162 69h21M162 70h20M162 71h20M162 72h6M172 72h9M162 73h3M172 73h0M174 73h6M174 74h5M174 75h4M174 76h2M175 78h1M175 79h0"/><path data-l="fr" d="M127 60h0M127 61h1M125 62h2M125 63h2M125 64h1M124 65h2M124 66h2M124 67h1"/><path data-l="en" d="M116 62h2M115 63h3M115 64h3M116 65h1"/><path data-l="en" d="M107 63h4M108 64h3M108 65h3M108 66h2M108 67h2M109 68h1M109 69h1"/><path data-l="en" d="M112 63h2M112 64h2M112 65h3M111 66h4M111 67h3M112 68h0"/><path data-l="es" d="M62 64h0M62 65h0M62 66h1M62 67h0M62 68h0M62 69h0M62 70h0M62 71h0M62 72h0M62 73h0M62 74h0M62 75h0M62 76h0M62 77h0M62 78h0M62 79h1M63 80h0M63 81h0M63 82h0M63 83h0M64 84h0M64 85h2M65 86h2"/><path data-l="es" d="M66 64h1M66 65h2M67 66h2M68 67h2M69 68h1"/><path data-l="fr" d="M191 65h0"/><path data-l="es" d="M64 66h2M63 67h4M63 68h5M63 69h7M63 70h6M63 71h5M63 72h5M63 73h5M63 74h6M63 75h7M63 76h6M63 77h4M63 78h3M64 79h3M64 80h2M64 81h2M64 82h3M64 83h2M65 84h1"/><path data-l="en" d="M116 66h1M115 67h2M111 68h0M113 68h3M111 69h6M109 70h5M116 70h1M110 71h6M110 72h5M110 73h3"/><path data-l="es" d="M69 71h0M69 72h2M69 73h2"/><path data-l="en" d="M192 74h0M192 75h0M192 76h1M191 77h0M189 78h0M188 79h0M186 80h1M184 81h1"/><path data-l="en" d="M66 44h0"/><path data-l="en" d="M91 42h0"/><path data-l="en" d="M199 62h0"/><path data-l="en fr" d="M193 61h0"/><path data-l="en" d="M71 85h0"/><path data-l="es" d="M53 45h0"/><path data-l="pt" d="M171 57h0"/><path data-l="fr de" d="M103 19h0"/><path data-l="sh sq" d="M111 23h0"/><path data-l="el" d="M117 28h0"/><path data-l="sq" d="M110 24h0"/><path data-l="tr" d="M118 28h0"/><path data-l="hy" d="M123 25h0"/><path data-l="ar" d="M128 35h0"/><path data-l="ar" d="M126 32h0"/><path data-l="ar" d="M119 30h0"/><path data-l="he" d="M119 30h0"/><path data-l="id" d="M165 48h0"/></g><g class="bali" transform="translate(164.7 56.5)"><circle class="ring" r="2.2"/><circle r=".75"/></g></svg>
-        <span class="amb-bali" style="left:82.03%;top:63.89%">MILUJ Bali</span></div>
-        <div class="amb-info" id="ambInfo" aria-live="polite">
-          <p class="amb-k" id="ambK">Mapa sveta</p>
-          <h3 id="ambName">Každý jazyk čaká na svoj hlas</h3>
-          <p class="amb-meta" id="ambMeta">Ukážte na krajinu alebo vyberte jazyk. Ďalšie jazyky postupne pridávame.</p>
-          <button type="button" class="amb-pick" id="ambPick" hidden>Chcem niesť tento jazyk ↗</button>
-        </div>
-      </div>
-      <div class="amb-keys" id="ambKeys" role="group" aria-label="Jazyky"></div>
-    </div>
-
-    <div class="amb-cols">
-      <div><h4>Čo ambasádor robí</h4><ul>
-        <li>Prenáša odkaz MILUJ do svojho jazyka a kultúry, nielen do slov.</li>
-        <li>Buduje okolo neho komunitu vo svojej krajine.</li>
-        <li>Pomáha, aby vzdelávanie a online priestor boli dostupné aj v jeho jazyku.</li>
-        <li>Zúčastňuje sa vybraných stretnutí so zakladateľmi a má skutočný hlas pri tom, ako bude centrum vyzerať.</li></ul></div>
-      <div><h4>Čo dostáva</h4><ul>
-        <li>Podiel zo zisku komunity, ktorú priviedol a o ktorú sa stará.</li>
-        <li>Vlastné affiliate odkazy na online platformu, pobyty, služby a produkty MILUJ.</li>
-        <li>Prístup do zákulisia a miesto v dokumentárnom filme.</li>
-        <li>Prístup ku všetkým projektom a produktom MILUJ.</li>
-        <li>Každý rok niekoľko dní v hotovom centre.</li></ul></div>
-      <div><h4>Koho hľadáme</h4><ul>
-        <li>Človeka, ktorý hodnoty MILUJ žije, nielen o nich hovorí.</li>
-        <li>Vedomie a rebríček hodnôt, v ktorom láska a pravda stoja vyššie než zisk.</li>
-        <li>Spoznáme sa v rozhovore. Energia ukáže, či sme sa našli.</li></ul></div>
-    </div>
-
-    <div class="amb-stone-row">
-      <figure class="amb-stone"><img src="../assets/amb_wall_sk.webp" alt="Biela mramorová stena centra s vytesanými menami ambasádorov a zlatým nápisom Tu môže byť vaše meno" width="1412" height="1600" loading="lazy" decoding="async"></figure>
-      <div class="amb-carve">
-        <p class="eyebrow">Vytesané do kameňa</p>
-        <h3>Mená ambasádorov budú vytesané do kameňa centra.</h3>
-        <p>Ako podpis ľudí, ktorí MILUJ spolutvorili. Nie je to práca. Je to životné poslanie.</p>
-        <div class="ctas"><button type="button" class="btn dark" id="ambOpen">Chcem byť ambasádorom ↗</button></div>
-        <p class="wa-note">Napíšte nám, aký jazyk nesiete. Ozveme sa a pozveme vás na rozhovor.</p>
-        <p class="amb-inv">Zaujíma vás investícia do projektu? <button type="button" class="amb-link" id="invOpen">Požiadajte o prehľad pre investorov ↗</button></p>
-      </div>
-    </div>
-
-    <dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
-      <form class="inv-form" id="ambForm" novalidate>
-        <button type="button" class="inv-close" id="ambClose" aria-label="Zavrieť">×</button>
-        <h3 id="ambTitle">Chcem byť ambasádorom</h3>
-        <p class="inv-intro">Povedzte nám o sebe. Ozveme sa e-mailom a pozveme vás na rozhovor so zakladateľmi.</p>
-        <label for="ambNameIn">Meno</label>
-        <input id="ambNameIn" name="name" type="text" autocomplete="name" required>
-        <label for="ambEmail">E-mail</label>
-        <input id="ambEmail" name="email" type="email" autocomplete="email" required>
-        <label for="ambLang">Jazyk, ktorý nesiete</label>
-        <input id="ambLang" name="language" type="text" list="ambLangList" autocomplete="off">
-        <datalist id="ambLangList"></datalist>
-        <label for="ambCountry">Krajina</label>
-        <input id="ambCountry" name="country" type="text" autocomplete="country-name">
-        <label for="ambMsg">Čo vás k MILUJ privádza? <span>(nepovinné)</span></label>
-        <textarea id="ambMsg" name="message" rows="4"></textarea>
-        <input type="text" name="_honey" class="inv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="inv-error" id="ambError" hidden></p>
-        <button type="submit" class="btn dark inv-send" id="ambSend">Odoslať</button>
-      </form>
-      <div class="inv-done" id="ambDone" hidden>
-        <h3>Ďakujeme</h3>
-        <p>Vaša správa k nám dorazila. Čoskoro sa vám ozveme a pozveme vás na rozhovor.</p>
-        <button type="button" class="btn dark" id="ambDoneClose">Zavrieť</button>
-      </div>
-    </dialog>
-    <dialog class="inv-dialog" id="invDialog" aria-labelledby="invTitle">
-      <form class="inv-form" id="invForm" novalidate>
-        <button type="button" class="inv-close" id="invClose" aria-label="Zavrieť">×</button>
-        <h3 id="invTitle">Požiadať o prehľad pre investorov</h3>
-        <p class="inv-intro">Zanechajte nám svoje údaje. Privítame vás e-mailom a potom pozveme na krátky hovor.</p>
-        <label for="invName">Meno</label>
-        <input id="invName" name="name" type="text" autocomplete="name" required>
-        <label for="invEmail">E-mail</label>
-        <input id="invEmail" name="email" type="email" autocomplete="email" required>
-        <label for="invCountry">Krajina</label>
-        <input id="invCountry" name="country" type="text" autocomplete="country-name">
-        <label for="invMsg">Správa <span>(nepovinné)</span></label>
-        <textarea id="invMsg" name="message" rows="3"></textarea>
-        <input type="text" name="_honey" class="inv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="inv-error" id="invError" hidden></p>
-        <button type="submit" class="btn dark inv-send" id="invSend">Odoslať žiadosť</button>
-      </form>
-      <div class="inv-done" id="invDone" hidden>
-        <h3>Ďakujeme</h3>
-        <p>Vaša žiadosť k nám dorazila. Uvítací e-mail je na ceste a čoskoro vás pozveme na krátky hovor.</p>
-        <button type="button" class="btn dark" id="invDoneClose">Zavrieť</button>
-      </div>
-    </dialog>
   </div>
 </section>
 
@@ -1018,7 +946,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
   <div class="wrap">
     <img src="../assets/x_logo.webp" alt="MILUJ Sanctuary">
     <h2 style="margin-top:28px">Tento projekt si vás nevyberá, pozýva vás.</h2>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px"><a class="btn solid" href="#ambassadors" data-amb-open>Chcem byť ambasádorom ↗</a></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px"><a class="btn solid btn-lg" href="ambasadori/">Chcem byť ambasádorom ↗</a></div>
   </div>
 </section>
 
@@ -1646,40 +1574,6 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
   };
   requestAnimationFrame(loop);
 
-
-  /* investor request: dialog form sent through FormSubmit (main address visible, copy to a second address) */
-  (() => {
-    const dlg = document.getElementById('invDialog'); if (!dlg) return;
-    const form = document.getElementById('invForm'), done = document.getElementById('invDone'), err = document.getElementById('invError'), send = document.getElementById('invSend');
-    const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
-    const open = () => { form.hidden = false; done.hidden = true; err.hidden = true; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('invName').focus(), 50); };
-    const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
-    document.getElementById('invOpen').addEventListener('click', open);
-    // every "Investor overview" button opens the same request form (the link to #invest stays as a fallback without script)
-    document.querySelectorAll('[data-inv-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
-    document.getElementById('invClose').addEventListener('click', close);
-    document.getElementById('invDoneClose').addEventListener('click', close);
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    form.addEventListener('submit', async e => {
-      e.preventDefault(); err.hidden = true;
-      const name = form.name.value.trim(), email = form.email.value.trim();
-      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Vyplňte, prosím, meno a platnú e-mailovú adresu.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
-      if (form._honey.value) return;
-      send.disabled = true; send.textContent = 'Odosielam…';
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
-          name, email, country: form.country.value.trim(), message: form.message.value.trim(),
-          _subject: 'MILUJ Sanctuary · new investor request', _cc: CC, _template: 'table', _captcha: 'false',
-          _autoresponse: 'Vitajte v MILUJ Sanctuary a ďakujeme za váš záujem. Vašu žiadosť sme prijali a čoskoro vás pozveme na krátky hovor, kde vám predstavíme prehľad pre investorov a odpovieme na vaše otázky. S láskou, tím MILUJ.'
-        }) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
-        form.reset(); form.hidden = true; done.hidden = false; document.getElementById('invDoneClose').focus();
-      } catch (x) {
-        err.textContent = 'Žiadosť sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ' + TO + '.'; err.hidden = false;
-      } finally { send.disabled = false; send.textContent = 'Odoslať žiadosť'; }
-    });
-  })();
 
   /* ambassadors: language map (dot map: one path per country, data-l = its languages) */
   (() => {

@@ -679,11 +679,14 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
 .pbar img{width:clamp(110px,11vw,150px);display:block}
 .pbar a.back{font-size:15px;text-decoration:none;color:rgba(245,239,226,.74)}
 .pbar a.back:hover{color:var(--ivory)}
+.pnav{display:flex;align-items:center;gap:18px}
+.pnav a:not(.back){font:500 13px/1 var(--body);letter-spacing:.06em;color:var(--ivory);text-decoration:none;padding:.6em 1.1em;border-radius:999px;border:1px solid rgba(245,239,226,.3)}
+@media (max-width:520px){.pnav a.back{display:none}}
 .amb{padding-top:96px}
 </style>
 </head>
 <body>
-<header class="pbar"><div class="wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div></header>
+<header class="pbar"><div class="wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><nav class="pnav"><a href="../komunita/">Komunita ↗</a><a class="back" href="../">← Späť na MILUJ</a></nav></div></header>
 <section class="amb" id="ambassadors">
     <div class="wrap">
     <div class="amb-call">
@@ -745,7 +748,6 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <p>Ako podpis ľudí, ktorí MILUJ spolutvorili. Nie je to práca. Je to životné poslanie.</p>
         <div class="ctas"><button type="button" class="btn dark" id="ambOpen">Chcem byť ambasádorom ↗</button></div>
         <p class="wa-note">Napíšte nám, aký jazyk nesiete. Ozveme sa a pozveme vás na rozhovor.</p>
-        <p class="amb-inv">Zaujíma vás investícia do projektu? <button type="button" class="amb-link" id="invOpen">Požiadajte o prehľad pre investorov ↗</button></p>
       </div>
     </div>
 
@@ -775,68 +777,12 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <button type="button" class="btn dark" id="ambDoneClose">Zavrieť</button>
       </div>
     </dialog>
-    <dialog class="inv-dialog" id="invDialog" aria-labelledby="invTitle">
-      <form class="inv-form" id="invForm" novalidate>
-        <button type="button" class="inv-close" id="invClose" aria-label="Zavrieť">×</button>
-        <h3 id="invTitle">Požiadať o prehľad pre investorov</h3>
-        <p class="inv-intro">Zanechajte nám svoje údaje. Privítame vás e-mailom a potom pozveme na krátky hovor.</p>
-        <label for="invName">Meno</label>
-        <input id="invName" name="name" type="text" autocomplete="name" required>
-        <label for="invEmail">E-mail</label>
-        <input id="invEmail" name="email" type="email" autocomplete="email" required>
-        <label for="invCountry">Krajina</label>
-        <input id="invCountry" name="country" type="text" autocomplete="country-name">
-        <label for="invMsg">Správa <span>(nepovinné)</span></label>
-        <textarea id="invMsg" name="message" rows="3"></textarea>
-        <input type="text" name="_honey" class="inv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="inv-error" id="invError" hidden></p>
-        <button type="submit" class="btn dark inv-send" id="invSend">Odoslať žiadosť</button>
-      </form>
-      <div class="inv-done" id="invDone" hidden>
-        <h3>Ďakujeme</h3>
-        <p>Vaša žiadosť k nám dorazila. Uvítací e-mail je na ceste a čoskoro vás pozveme na krátky hovor.</p>
-        <button type="button" class="btn dark" id="invDoneClose">Zavrieť</button>
-      </div>
-    </dialog>
+
   </div>
 </section>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* investor request: dialog form sent through FormSubmit (main address visible, copy to a second address) */
-  (() => {
-    const dlg = document.getElementById('invDialog'); if (!dlg) return;
-    const form = document.getElementById('invForm'), done = document.getElementById('invDone'), err = document.getElementById('invError'), send = document.getElementById('invSend');
-    const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
-    const open = () => { form.hidden = false; done.hidden = true; err.hidden = true; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('invName').focus(), 50); };
-    const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
-    document.getElementById('invOpen').addEventListener('click', open);
-    // every "Investor overview" button opens the same request form (the link to #invest stays as a fallback without script)
-    document.querySelectorAll('[data-inv-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
-    document.getElementById('invClose').addEventListener('click', close);
-    document.getElementById('invDoneClose').addEventListener('click', close);
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    form.addEventListener('submit', async e => {
-      e.preventDefault(); err.hidden = true;
-      const name = form.name.value.trim(), email = form.email.value.trim();
-      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Vyplňte, prosím, meno a platnú e-mailovú adresu.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
-      if (form._honey.value) return;
-      send.disabled = true; send.textContent = 'Odosielam…';
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
-          name, email, country: form.country.value.trim(), message: form.message.value.trim(),
-          _subject: 'MILUJ Sanctuary · new investor request', _cc: CC, _template: 'table', _captcha: 'false',
-          _autoresponse: 'Vitajte v MILUJ Sanctuary a ďakujeme za váš záujem. Vašu žiadosť sme prijali a čoskoro vás pozveme na krátky hovor, kde vám predstavíme prehľad pre investorov a odpovieme na vaše otázky. S láskou, tím MILUJ.'
-        }) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
-        form.reset(); form.hidden = true; done.hidden = false; document.getElementById('invDoneClose').focus();
-      } catch (x) {
-        err.textContent = 'Žiadosť sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ' + TO + '.'; err.hidden = false;
-      } finally { send.disabled = false; send.textContent = 'Odoslať žiadosť'; }
-    });
-  })();
-
   /* ambassadors: language map (dot map: one path per country, data-l = its languages) */
   (() => {
     const map = document.getElementById('ambMap'); if (!map) return;
@@ -950,6 +896,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
     const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     window.ambOpen = open;
+    if (location.hash === '#prihlaska') setTimeout(() => open(), 300);
     document.getElementById('ambOpen').addEventListener('click', () => open());
     document.querySelectorAll('[data-amb-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
     document.getElementById('ambClose').addEventListener('click', close);

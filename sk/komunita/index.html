@@ -44,6 +44,9 @@ em.g{font-style:italic;color:var(--gold-2)}
 .top img{width:clamp(110px,11vw,160px)}
 .back{font-size:15px;text-decoration:none;color:var(--mute-d)}
 .back:hover{color:var(--ivory)}
+.pnav{display:flex;align-items:center;gap:18px}
+.pnav a:not(.back){font:500 13px/1 var(--body);letter-spacing:.06em;color:var(--night);background:var(--gold);text-decoration:none;padding:.6em 1.1em;border-radius:999px}
+@media (max-width:520px){.pnav .back{display:none}}
 
 /* sections */
 .sec{padding-block:120px}
@@ -210,7 +213,7 @@ em.g{font-style:italic;color:var(--gold-2)}
 <body>
 
 <section class="sec hero">
-  <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
+  <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><nav class="pnav"><a href="../ambasadori/">Ambasádori ↗</a><a class="back" href="../">← Späť na MILUJ</a></nav></div>
   <div class="wrap">
     <p class="eyebrow hero-k">Komunita MILUJ</p>
     <h1>Komunita, ktorá spája svet <em class="g">s jedným miestom.</em></h1>
