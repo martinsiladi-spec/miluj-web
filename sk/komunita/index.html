@@ -10,9 +10,9 @@
 <link rel="icon" href="../../assets/x_logo_hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
 <style>
-/* Proposal page: the MILUJ community in three versions (A/B/C), switched at the top. Same tokens as the homepage. */
+/* Community page: ambassadors, online platform and the retreat centre around one community. Same tokens as the homepage. */
 :root{
   --night:#0B0E0C; --forest:#151E17; --ivory:#F5EFE2; --paper:#FBF8F1; --gold:#C2A25E; --gold-2:#E3CC94; --gold-d:#8A6D2C; --sage:#A9C4AA;
   --ink:#1B1A15; --mute-l:#5F5A4C; --mute-d:rgba(245,239,226,.74); --line-l:rgba(27,26,21,.14); --line-d:rgba(194,162,94,.30);
@@ -39,23 +39,13 @@ em.g{font-style:italic;color:var(--gold-2)}
 .btn.dark{background:var(--night);color:var(--ivory)}
 .light .btn.ghost{border-color:rgba(27,26,21,.35);color:var(--ink)}
 
-/* preview bar: version switcher (removed once a version is chosen) */
-.pv{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(11,14,12,.78);border:1px solid var(--line-d);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100% - 24px)}
-.pv button{all:unset;cursor:pointer;font:500 12px/1 var(--body);letter-spacing:.08em;padding:.8em 1.05em;border-radius:999px;color:var(--mute-d);white-space:nowrap}
-.pv button[aria-pressed="true"]{background:var(--gold);color:var(--night)}
-.pv button:focus-visible{outline:2px solid var(--gold-2)}
-.pv b{font-weight:500}
-@media (max-width:560px){.pv .t{display:none}}
-
 /* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;padding-top:76px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:40px}
 .top img{width:clamp(110px,11vw,160px)}
 .back{font-size:15px;text-decoration:none;color:var(--mute-d)}
 .back:hover{color:var(--ivory)}
 
 /* sections */
-.v{display:none}
-body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:block}
 .sec{padding-block:120px}
 .sec.light{background:var(--paper);color:var(--ink)}
 .sec.light .eyebrow{color:var(--gold-d)}
@@ -65,7 +55,8 @@ body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:bloc
 .sec.light .lead,.sec.light p{color:var(--mute-l)}
 .sec p{max-width:62ch}
 .hero{padding-bottom:110px}
-.hero h1{font-size:clamp(52px,7.6vw,118px);margin-top:clamp(56px,9vh,110px);max-width:14ch}
+.hero-k{margin-top:clamp(56px,9vh,110px)}
+.hero h1{font-size:clamp(50px,7.2vw,112px);margin-top:14px;max-width:15ch}
 .hero .lead{font-size:clamp(19px,1.6vw,22px)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
@@ -114,25 +105,33 @@ body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:bloc
 .tl-cap span{display:inline-flex;align-items:center;gap:8px}
 .tl-cap i{width:18px;height:2px;border-radius:2px;background:var(--c)}
 
-/* cycle (version B) */
-.cycle{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
-.cycle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cycle .ring{fill:none;stroke:var(--line-d);stroke-width:1}
-.cycle .arc{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:2 7;animation:flow 1.4s linear infinite}
-.cycle .node{position:absolute;transform:translate(-50%,-8px);width:min(190px,34%);text-align:center;display:grid;gap:4px;justify-items:center}
-.cycle .node .o{width:16px;height:16px;border-radius:50%;background:var(--night);border:1px solid var(--gold);transition:background .5s,box-shadow .5s}
-.cycle .node.on .o{background:var(--gold-2);box-shadow:0 0 0 8px rgba(227,204,148,.18)}
-.cycle .node b,.cycle .node > span:not(.o){background:var(--forest);padding:0 8px;border-radius:6px}
-.cycle .node b{font:400 clamp(20px,2.2vw,26px)/1.05 var(--display)}
-.cycle .node span{font-size:13px;line-height:1.35;color:var(--mute-d)}
-.cycle .core{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;width:40%}
-.cycle .core b{display:block;font:italic 400 clamp(30px,3.6vw,46px)/1 var(--display);color:var(--gold-2)}
-.cycle .core span{font-size:13px;color:var(--mute-d)}
+
+/* how it works: white section, static diagram, bold steps */
+.sec.white{background:#fff;color:var(--ink)}
+.sec.white .eyebrow{color:var(--gold-d)}
+.sec.white em.g{color:#9A7A33}
+.how-head{text-align:center;display:grid;justify-items:center;gap:12px}
+.how-head h2{font-size:clamp(44px,5.6vw,84px);font-weight:500}
+.eco{position:relative;width:min(1000px,100%);margin:36px auto 0}
+.eco svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco .spoke{stroke:#C2A25E;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.eco .arrow{fill:none;stroke:#9A7A33;stroke-width:3.2;stroke-linecap:round}
+.eco .lng{font:600 17px var(--body);letter-spacing:.12em;fill:#8A6D2C;text-anchor:middle}
+.eco .node{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;background:var(--night);color:var(--ivory);display:grid;place-content:center;justify-items:center;text-align:center;gap:2px;padding:8%;box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(194,162,94,.55),0 24px 50px rgba(27,26,21,.22)}
+.eco .node i{font:600 12px var(--body);font-style:normal;letter-spacing:.2em;color:var(--gold)}
+.eco .node b{font:600 clamp(16px,2.6vw,31px)/1.02 var(--display)}
+.eco .node span{font:500 clamp(11px,1.3vw,15px) var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-top:4px}
+.eco .core{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9D5A0,#C2A25E 62%,#A8873F);display:grid;place-content:center;text-align:center;gap:4px;box-shadow:0 0 0 10px rgba(194,162,94,.14),0 0 0 22px rgba(194,162,94,.07)}
+.eco .core b{font:italic 600 clamp(26px,5vw,62px)/1 var(--display);color:var(--night)}
+.eco .core span{font:500 clamp(10px,1.3vw,15px) var(--body);color:#2A2414}
+.eco .edge{position:absolute;transform:translate(-50%,-50%);font:500 clamp(12px,1.3vw,15px)/1.3 var(--body);color:#6E5520;text-align:center;width:max-content;max-width:22ch;background:#fff;padding:2px 8px;border-radius:6px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-.steps > div{border-top:1px solid var(--line-d);padding-top:20px}
-.steps .n{font:500 12px var(--body);letter-spacing:.2em;color:var(--gold)}
-.steps h3{font-size:var(--fs-h3);margin:8px 0 10px}
-.steps p{font-size:16px;color:var(--mute-d)}
+.steps > div{border-top:2px solid var(--ink);padding-top:22px}
+.steps .n{font:600 13px var(--body);letter-spacing:.2em;color:var(--gold-d)}
+.steps h3{font:600 clamp(30px,3vw,42px)/1.02 var(--display);margin:8px 0 12px;color:var(--ink)}
+.steps p{font-size:17px;color:var(--mute-l)}
+.who-h{font-size:clamp(30px,3vw,44px);margin-top:72px;max-width:24ch}
+.who .more{display:inline-block;margin-top:16px;font:500 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(138,109,44,.4)}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
 .who > div{background:#fff;border:1px solid var(--line-l);border-radius:20px;padding:26px 24px}
 .who h3{font-size:var(--fs-h3);margin-bottom:12px}
@@ -168,8 +167,8 @@ body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:bloc
 .light .rewards p{color:var(--mute-l)}
 .quote{font:italic 400 clamp(30px,3.6vw,52px)/1.1 var(--display);color:var(--gold-2);max-width:22ch}
 .light .quote{color:#7A5F1F}
-.manifest{display:grid;gap:22px;max-width:880px}
-.manifest p{font:400 clamp(26px,2.8vw,40px)/1.18 var(--display);color:var(--ivory);max-width:none}
+.manifest{display:grid;gap:18px}
+.manifest p{font:400 clamp(24px,2.3vw,32px)/1.2 var(--display);color:var(--ivory);max-width:none}
 .manifest p em{color:var(--gold-2)}
 
 /* closing */
@@ -201,222 +200,89 @@ body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:bloc
   .tl .sweep{display:none}
   .tl .corner{border:0}
 }
-@media (max-width:560px){.rewards{grid-template-columns:1fr}}
+@media (max-width:640px){.eco .node{padding:6%;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(194,162,94,.55)}.eco .node i,.eco .node span,.eco .edge,.eco .lng{display:none}.eco .node{width:30%!important}.eco .core{width:36%!important}}
 @media (prefers-reduced-motion: reduce){
-  .bridge path,.cycle .arc,.wave i{animation:none}
+  .bridge path,.wave i{animation:none}
   .tl .ms,.dub li{transition:none}
 }
 </style>
 </head>
-<body data-v="a">
+<body>
 
-<div class="pv" role="group" aria-label="Verzia návrhu">
-  <button type="button" data-set="a" aria-pressed="true"><b>A</b><span class="t"> · Dva svety</span></button>
-  <button type="button" data-set="b" aria-pressed="false"><b>B</b><span class="t"> · Ako to funguje</span></button>
-  <button type="button" data-set="c" aria-pressed="false"><b>C</b><span class="t"> · Prepojíme svet</span></button>
-</div>
+<section class="sec hero">
+  <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
+  <div class="wrap">
+    <p class="eyebrow hero-k">Komunita MILUJ</p>
+    <h1>Komunita, ktorá spája svet <em class="g">s jedným miestom.</em></h1>
+    <p class="lead">Ambasádori, online platforma a retreat centrum na Bali tvoria jeden celok. V jeho strede je komunita ľudí z celého sveta, ktorí sa spolu učia, liečia a stretávajú, nech hovoria akýmkoľvek jazykom.</p>
+    <div class="ctas"><a class="btn solid" href="../ambasadori/">Stať sa ambasádorom ↗</a><a class="btn ghost" href="#how">Ako to funguje</a></div>
+  </div>
+</section>
 
-<!-- ======================= VERSION A · Two worlds, one home ======================= -->
-<div class="v a">
-  <section class="sec hero">
-    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
-    <div class="wrap">
-      <h1>Dva svety. <em class="g">Jedna komunita.</em></h1>
-      <p class="lead">Na Bali staviame centrum z kameňa a vody. V tom istom čase tvoríme online priestor, ktorý spojí ľudí z celého sveta. Oba svety rastú naraz a navzájom sa podporujú.</p>
-      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a><a class="btn ghost" href="#a-time">Ako to rastie spolu</a></div>
+<section class="sec white" id="how">
+  <div class="wrap">
+    <div class="how-head"><p class="eyebrow">Ako to funguje</p><h2>Tri cesty. <em class="g">V strede komunita.</em></h2></div>
+    <div data-eco></div>
+    <div class="steps">
+      <div><p class="n">01</p><h3>Ambasádori otvárajú dvere</h3><p>V každej krajine a v každom jazyku hovoria o hodnotách, vízii a projekte, už počas výstavby. Privádzajú ľudí do online komunity a starajú sa o nich.</p></div>
+      <div><p class="n">02</p><h3>Platforma vzdeláva</h3><p>S mesačným členstvom sa ľudia učia od najlepších tvorcov sveta: energetická práca, liečenie, koučing, konštelácie, joga. Každý vo svojom jazyku.</p></div>
+      <div><p class="n">03</p><h3>Centrum premieňa</h3><p>Komunita prichádza na Bali vzdelávať sa a liečiť. Najlepší tvorcovia z platformy tu učia osobne. Zážitky z centra nesú ambasádori ďalej.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec light">
-    <div class="wrap">
-      <p class="eyebrow">Online a na Bali</p>
-      <h2 style="max-width:16ch;margin-top:12px">Čo sa naučíte online, <em class="g">zažijete na Bali.</em></h2>
-      <div class="worlds">
-        <div class="world">
-          <p class="k">Online platforma MILUJ</p>
-          <h3>Vzdelávanie bez hraníc</h3>
-          <p>Priestor, kde sa ľudia z celého sveta vzdelávajú v tom, čomu sa venujeme v centre. Učia tu najlepší tvorcovia zo sveta, každý vo svojom rodnom jazyku.</p>
-          <ul><li>Energetická práca, liečenie, koučing, konštelácie, joga a ďalšie</li><li>Mesačné členstvo s prístupom ku všetkému učeniu</li><li>Odborný preklad a dabing do ďalších jazykov</li></ul>
-        </div>
-        <div class="bridge" aria-hidden="true">
-          <svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 70 C40 70 60 70 100 70"/><path class="r" d="M0 130 C40 130 60 130 100 130"/></svg>
-          <div class="bk"><b>Komunita</b><span>prúdi oboma smermi</span></div>
-        </div>
-        <div class="world">
-          <p class="k">Retreat centrum na Bali</p>
-          <h3>Miesto premeny</h3>
-          <p>Fyzické útočisko, kam komunita prichádza zažiť to, čo sa online učí: liečenie, živú vodu, chrámy a ticho.</p>
-          <ul><li>Pobyty, liečenie a vzdelávanie na mieste</li><li>Najlepší tvorcovia z platformy tu učia osobne</li><li>Kto odíde z Bali, pokračuje v komunite online</li></ul>
-        </div>
-      </div>
-      <p class="worlds-cap">Ľudia, ktorí sa stretli online, prichádzajú na Bali. Tí, ktorí boli na Bali, zostávajú spolu online.</p>
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">Súbežne, nie postupne</p><h2 style="margin-top:12px">Všetko začína <em class="g">naraz.</em></h2></div>
+      <div class="prose"><p>Nečakáme, kým bude centrum dostavané. Kým rastú múry, oslovujeme ambasádorov z ďalších a ďalších krajín a budujeme online komunitu a vzdelávanie.</p><p>Každá z týchto ciest posilňuje tie ďalšie. Ambasádori privádzajú ľudí do online komunity. Komunita sa vzdeláva a prichádza na Bali. Centrum dáva celej komunite domov.</p></div>
     </div>
-  </section>
+    <div class="tl-wrap" data-tl></div>
+  </div>
+</section>
 
-  <section class="sec" id="a-time">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Súbežne, nie postupne</p><h2 style="margin-top:12px">Všetko začína <em class="g">naraz.</em></h2></div>
-        <div class="prose"><p>Nečakáme, kým bude centrum dostavané. Kým rastú múry, oslovujeme ambasádorov z ďalších a ďalších krajín a budujeme online komunitu a vzdelávanie.</p><p>Každá z týchto ciest posilňuje tie ďalšie. Ambasádori privádzajú ľudí do online komunity. Komunita sa vzdeláva a prichádza na Bali. Centrum dáva celej komunite domov.</p></div>
-      </div>
-      <div class="tl-wrap" data-tl></div>
-    </div>
-  </section>
-
-  <section class="sec forest">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Jazyk nie je prekážka</p><h2 style="margin-top:12px">Každý učí vo svojom jazyku. <em class="g">Každý počúva vo svojom.</em></h2></div>
-        <div class="prose"><p>Na platforme chceme mať najlepších ľudí zo sveta, aj tých, ktorí nehovoria po anglicky. Stačí, že sú výborní vo svojom odbore. Tvoria vo svojom rodnom jazyku a my zabezpečíme odborný preklad a dabing.</p><p>Začneme piatimi hlavnými jazykmi. Postupne chceme dôjsť tam, kde si každý pustí učenie v akomkoľvek jazyku, vo svojej materčine.</p></div>
-      </div>
-      <div data-dub></div>
-    </div>
-  </section>
-
-  <section class="sec light">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Ambasádori</p><h2 style="margin-top:12px">Hlas MILUJ <em class="g">v každej krajine.</em></h2></div>
-        <div class="prose"><p>Ambasádori prinášajú komunitu. Vo svojej krajine a vo svojom jazyku hovoria o hodnotách, vízii a celom projekte už počas výstavby. Privádzajú ľudí do online komunity a starajú sa o nich.</p><p>Sú spolutvorcami: zúčastňujú sa stretnutí o podobe centra a ich mená budú vytesané do jeho kameňa. Zároveň si takto spolu overíme, ako sa nám spolu tvorí.</p></div>
-      </div>
-      <div class="rewards">
-        <div><h4>Podiel z komunity</h4><p>Podiel zo zisku komunity, ktorú ambasádor priviedol a o ktorú sa stará.</p></div>
-        <div><h4>Affiliate odkazy</h4><p>Na online platformu, pobyty v centre, služby a produkty MILUJ.</p></div>
-        <div><h4>Hlas pri tvorbe</h4><p>Účasť na stretnutiach so zakladateľmi a meno vytesané do kameňa centra.</p></div>
-        <div><h4>Miesto v príbehu</h4><p>Zákulisie, dokumentárny film a každý rok niekoľko dní v hotovom centre.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec closing">
-    <div class="wrap">
-      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
-      <h2>Staviame centrum na Bali. <em class="g">A komunitu z celého sveta.</em></h2>
-      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
-    </div>
-  </section>
-</div>
-
-<!-- ======================= VERSION B · How it works ======================= -->
-<div class="v b">
-  <section class="sec hero">
-    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
-    <div class="wrap">
-      <h1>Komunita, ktorá spája svet <em class="g">s jedným miestom.</em></h1>
-      <p class="lead">Ambasádori, online platforma a retreat centrum na Bali tvoria jeden kruh. V jeho strede je komunita ľudí z celého sveta.</p>
-    </div>
-  </section>
-
-  <section class="sec forest">
-    <div class="wrap">
-      <div data-cycle></div>
-      <div class="steps">
-        <div><p class="n">01</p><h3>Ambasádori otvárajú dvere</h3><p>V každej krajine a v každom jazyku hovoria o hodnotách, vízii a projekte, už počas výstavby. Privádzajú ľudí do online komunity.</p></div>
-        <div><p class="n">02</p><h3>Platforma vzdeláva</h3><p>S mesačným členstvom sa ľudia učia od najlepších tvorcov sveta: energetická práca, liečenie, koučing, konštelácie, joga. Vo svojom jazyku.</p></div>
-        <div><p class="n">03</p><h3>Centrum premieňa</h3><p>Komunita prichádza na Bali vzdelávať sa a liečiť. Najlepší tvorcovia z platformy tu učia osobne. Zážitky z centra nesú ambasádori ďalej.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Časová os</p><h2 style="margin-top:12px">Tri cesty. <em class="g">Jeden čas.</em></h2></div>
-        <div class="prose"><p>Stavba centra, hľadanie ambasádorov a online komunita bežia súbežne. Kým centrum rastie, komunita okolo neho už žije, učí sa a čaká na deň, keď príde na Bali.</p></div>
-      </div>
-      <div class="tl-wrap" data-tl></div>
-    </div>
-  </section>
-
-  <section class="sec light">
-    <div class="wrap">
-      <p class="eyebrow">Pre koho</p>
-      <h2 style="margin-top:12px;max-width:18ch">Jeden priestor, <em class="g">tri spôsoby, ako byť jeho súčasťou.</em></h2>
-      <div class="who">
-        <div><h3>Pre členov</h3><ul><li>Mesačné členstvo v online komunite</li><li>Učenie od najlepších tvorcov sveta</li><li>Všetko vo vašom rodnom jazyku</li><li>Cesta až na pobyt v centre na Bali</li></ul></div>
-        <div><h3>Pre tvorcov</h3><ul><li>Lektori, liečitelia, kouči a učitelia jogy</li><li>Tvoríte vo svojom rodnom jazyku</li><li>Odborný preklad a dabing zabezpečíme my</li><li>Najlepší budú učiť aj v centre</li></ul></div>
-        <div><h3>Pre ambasádorov</h3><ul><li>Hlas MILUJ vo vašej krajine a jazyku</li><li>Podiel zo zisku komunity, o ktorú sa staráte</li><li>Affiliate odkazy na platformu, pobyty, služby a produkty</li><li>Stretnutia so zakladateľmi a meno v kameni centra</li></ul></div>
-      </div>
-      <p style="margin-top:28px">Jazyky pribúdajú postupne: začíname piatimi hlavnými a smerujeme k tomu, aby si každý pustil učenie v akomkoľvek jazyku.</p>
-    </div>
-  </section>
-
-  <section class="sec closing">
-    <div class="wrap">
-      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
-      <h2>Kruh sa začína <em class="g">jedným hlasom.</em></h2>
-      <p>Hľadáme ambasádorov pre každý jazyk sveta.</p>
-      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
-    </div>
-  </section>
-</div>
-
-<!-- ======================= VERSION C · We connect the world ======================= -->
-<div class="v c">
-  <section class="sec hero">
-    <div class="top wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><a class="back" href="../">← Späť na MILUJ</a></div>
-    <div class="wrap">
-      <h1>Prepojíme svet, <em class="g">aby sme si porozumeli.</em></h1>
-      <p class="lead">Liečiteľka učí vo svojom jazyku. Počúva ju celý svet, každý vo svojom. Takú komunitu tvoríme okolo MILUJ.</p>
-      <div data-dub></div>
-    </div>
-  </section>
-
-  <section class="sec forest">
-    <div class="wrap">
+<section class="sec forest">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">Jazyk nie je prekážka</p><h2 style="margin-top:12px">Učí vo svojom jazyku. <em class="g">Rozumie mu celý svet.</em></h2></div>
       <div class="manifest">
         <p>Najlepší učitelia sveta často nehovoria po anglicky. <em>Nemusia.</em></p>
-        <p>Budú tvoriť vo svojom rodnom jazyku. My sa postaráme o odborný preklad a dabing.</p>
+        <p>Budú tvoriť vo svojom rodnom jazyku. My zabezpečíme odborný preklad a dabing.</p>
         <p>Začneme piatimi jazykmi. <em>Neskôr v akomkoľvek.</em></p>
       </div>
     </div>
-  </section>
+    <div data-dub></div>
+  </div>
+</section>
 
-  <section class="sec light">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Online platforma MILUJ</p><h2 style="margin-top:12px">Tisíce ľudí. <em class="g">Jedna komunita.</em></h2></div>
-        <div class="prose"><p>Na jednej platforme spojíme najlepších ľudí, ktorí robia energetickú prácu, liečenie, koučing, konštelácie, jogu a všetko, čomu sa venujeme v centre. Môžu tu učiť tisíce až státisíce ľudí z celého sveta.</p><p>S mesačným členstvom sa ktokoľvek môže vzdelávať v tých istých témach, s ktorými budeme pracovať na Bali. Platforma je pevne spojená s centrom: komunita z nej prichádza na Bali a najlepší tvorcovia z nej tam učia osobne.</p></div>
-      </div>
+<section class="sec light">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="eyebrow">Online platforma MILUJ</p><h2 style="margin-top:12px">Tisíce ľudí. <em class="g">Jedna komunita.</em></h2></div>
+      <div class="prose"><p>Na jednej platforme spojíme najlepších ľudí, ktorí robia energetickú prácu, liečenie, koučing, konštelácie, jogu a všetko, čomu sa venujeme v centre. Môžu tu učiť tisíce až státisíce ľudí z celého sveta.</p><p>S mesačným členstvom sa ktokoľvek môže vzdelávať v tých istých témach, s ktorými budeme pracovať na Bali. Platforma je pevne spojená s centrom: komunita z nej prichádza na Bali a najlepší tvorcovia z nej tam učia osobne.</p></div>
     </div>
-  </section>
+    <h3 class="who-h">Jeden priestor, <em class="g">tri spôsoby, ako byť jeho súčasťou.</em></h3>
+    <div class="who">
+      <div><h3>Pre členov</h3><ul><li>Mesačné členstvo v online komunite</li><li>Učenie od najlepších tvorcov sveta</li><li>Všetko vo vašom rodnom jazyku</li><li>Cesta až na pobyt v centre na Bali</li></ul></div>
+      <div><h3>Pre tvorcov</h3><ul><li>Lektori, liečitelia, kouči a učitelia jogy</li><li>Tvoríte vo svojom rodnom jazyku</li><li>Odborný preklad a dabing zabezpečíme my</li><li>Najlepší budú učiť aj v centre</li></ul></div>
+      <div><h3>Pre ambasádorov</h3><ul><li>Hlas MILUJ vo vašej krajine a jazyku</li><li>Podiel zo zisku komunity, o ktorú sa staráte</li><li>Affiliate odkazy na platformu, pobyty, služby a produkty</li><li>Stretnutia so zakladateľmi a meno v kameni centra</li></ul><a class="more" href="../ambasadori/">Viac o ambasádoroch ↗</a></div>
+    </div>
+  </div>
+</section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Súbežne</p><h2 style="margin-top:12px">Kým rastú múry, <em class="g">rastie komunita.</em></h2></div>
-        <div class="prose"><p>Stavba centra, ambasádori a online platforma začínajú v tom istom čase a podporujú sa navzájom.</p></div>
-      </div>
-      <div class="tl-wrap" data-tl></div>
-    </div>
-  </section>
-
-  <section class="sec forest">
-    <div class="wrap">
-      <div class="split">
-        <div><p class="eyebrow">Ambasádori</p><p class="quote" style="margin-top:14px">Hlas MILUJ vo vašom jazyku.</p></div>
-        <div class="prose"><p>Ambasádori nesú hodnoty, víziu a celý projekt do svojej krajiny a svojho jazyka. Privádzajú ľudí do online komunity a starajú sa o nich. Sú spolutvorcami centra: zúčastňujú sa stretnutí so zakladateľmi a ich mená budú vytesané do kameňa.</p><p>Za komunitu, ktorú vybudujú, dostávajú podiel zo zisku tejto komunity a vlastné affiliate odkazy na platformu, pobyty, služby a produkty MILUJ. Spoluprácu si tak spolu overíme v praxi.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec closing">
-    <div class="wrap">
-      <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
-      <h2>Jazyk už nebude hranicou. <em class="g">Bude mostom.</em></h2>
-      <div class="ctas"><a class="btn solid" href="../#ambassadors">Stať sa ambasádorom ↗</a></div>
-    </div>
-  </section>
-</div>
+<section class="sec closing">
+  <div class="wrap">
+    <img src="../../assets/x_logo.webp" alt="MILUJ Sanctuary">
+    <h2>Jazyk už nebude hranicou. <em class="g">Bude mostom.</em></h2>
+    <p>Hľadáme ambasádorov pre každý jazyk sveta.</p>
+    <div class="ctas"><a class="btn solid" href="../ambasadori/">Stať sa ambasádorom ↗</a></div>
+  </div>
+</section>
 
 <script>
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* version switcher (#a, #b, #c) */
-  const set = v => { if (!'abc'.includes(v) || !v) v = 'a'; document.body.dataset.v = v; document.querySelectorAll('.pv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === v))); window.dispatchEvent(new Event('resize')); };
-  document.querySelectorAll('.pv button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.set); set(b.dataset.set); scrollTo({ top: 0, behavior: 'instant' }); }));
-  set(location.hash.slice(1));
 
   /* parallel timeline: three lanes over four phases; scrolling moves time forward */
   const PH = ['Teraz', 'Počas výstavby', 'Otvorenie centra', 'Ďalej'];
@@ -508,19 +374,48 @@ body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c{display:bloc
     setInterval(() => { lis.forEach((l, k) => l.classList.toggle('on', k === i)); i = (i + 1) % lis.length; }, 1300);
   });
 
-  /* cycle: ambassadors → online platform → retreat centre → ambassadors, community in the middle */
-  document.querySelectorAll('[data-cycle]').forEach(host => {
-    const R = 34, ang = [-90, 30, 150], P = a => [50 + R * Math.cos(a * Math.PI / 180), 50 + R * Math.sin(a * Math.PI / 180)];
-    const N = [['Ambasádori', 'privádzajú ľudí z celého sveta'], ['Online platforma', 'vzdeláva vo vašom jazyku'], ['Retreat centrum', 'premieňa a lieči na Bali']].map((n, k) => n.concat(P(ang[k])));
-    host.innerHTML = `<div class="cycle"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="${R}"/><circle class="arc" cx="50" cy="50" r="${R}" transform="rotate(-90 50 50)"/><circle class="run" r="1.6" fill="#E3CC94"/></svg>${N.map(n => `<div class="node" style="left:${n[2]}%;top:${n[3]}%"><span class="o"></span><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}<div class="core"><b>Komunita</b><span>ľudia z celého sveta</span></div></div>`;
-    const run = host.querySelector('.run'), nodes = [...host.querySelectorAll('.node')];
-    const tick = () => {
-      const a = reduce ? -90 : (performance.now() / 22) % 360 - 90, rad = a * Math.PI / 180;
-      run.setAttribute('cx', 50 + R * Math.cos(rad)); run.setAttribute('cy', 50 + R * Math.sin(rad));
-      nodes.forEach((n, k) => { const d = Math.abs(((a - ang[k]) % 360 + 540) % 360 - 180); n.classList.toggle('on', d < 26); });
-      if (!reduce) requestAnimationFrame(tick);
-    };
-    tick();
+  /* how it works: three paths around the community (static) */
+  document.querySelectorAll('[data-eco]').forEach(host => {
+    const W = 1000, H = 900, C = [500, 520], RN = 118, RC = 160, HALO = 205;
+    const NODES = [
+      { x: 500, y: 140, n: 'Ambasádori', s: 'otvárajú dvere', k: '01' },
+      { x: 840, y: 730, n: 'Online platforma', s: 'vzdeláva', k: '02' },
+      { x: 160, y: 730, n: 'Retreat centrum', s: 'premieňa', k: '03' }
+    ];
+    const EDGE = ['privádzajú ľudí do komunity', 'ľudia a tvorcovia prichádzajú na Bali', 'zážitky z centra nesú ďalej'];
+    const LANG = ['SK', 'EN', 'ES', 'FR', 'DE', 'PT', 'IT', 'JA', 'ZH', 'HI', 'AR', 'ID', 'RU', 'KO', 'TR', 'PL'];
+    const v = (a, b) => [b[0] - a[0], b[1] - a[1]], len = p => Math.hypot(p[0], p[1]), unit = p => { const l = len(p); return [p[0] / l, p[1] / l]; };
+    let svg = '<defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 z" fill="#9A7A33"/></marker></defs>';
+    // spokes: every path leads into the community
+    NODES.forEach(n => { const u = unit(v(C, [n.x, n.y])); svg += `<line class="spoke" x1="${C[0] + u[0] * (HALO + 14)}" y1="${C[1] + u[1] * (HALO + 14)}" x2="${n.x - u[0] * (RN + 10)}" y2="${n.y - u[1] * (RN + 10)}"/>`; });
+    // halo: people from the whole world around the community
+    let dots = '';
+    for (let i = 0; i < 132; i++) {
+      const a = i / 132 * Math.PI * 2, r = HALO - 22 + ((i * 37) % 5) * 8, col = ['#C2A25E', '#A9C4AA', '#1B1A15', '#E3CC94'][(i * 7) % 4];
+      dots += `<circle cx="${(C[0] + Math.cos(a) * r).toFixed(1)}" cy="${(C[1] + Math.sin(a) * r).toFixed(1)}" r="${3 + (i % 3)}" fill="${col}" opacity=".85"/>`;
+    }
+    svg += `<g class="halo">${dots}</g>`;
+    const nodeAng = NODES.map(n => Math.atan2(n.y - C[1], n.x - C[0]));
+    LANG.forEach((l, i) => {
+      let a = -Math.PI / 2 + (i + .5) / LANG.length * Math.PI * 2;
+      if (nodeAng.some(b => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < .2)) return;
+      svg += `<text class="lng" x="${(C[0] + Math.cos(a) * (HALO + 30)).toFixed(1)}" y="${(C[1] + Math.sin(a) * (HALO + 30) + 6).toFixed(1)}">${l}</text>`;
+    });
+    // arrows around the circle: ambassadors → platform → centre → ambassadors, bent outward
+    const labels = [];
+    NODES.forEach((a, i) => {
+      const b = NODES[(i + 1) % 3], mid = [(a.x + b.x) / 2, (a.y + b.y) / 2], out = unit(v(C, mid)), bend = Math.max(70, 300 - len(v(C, mid)));
+      const ctl = [mid[0] + out[0] * bend * 2, mid[1] + out[1] * bend * 2];
+      const s = unit(v([a.x, a.y], ctl)), e = unit(v([b.x, b.y], ctl));
+      const p0 = [a.x + s[0] * (RN + 16), a.y + s[1] * (RN + 16)], p1 = [b.x + e[0] * (RN + 22), b.y + e[1] * (RN + 22)];
+      svg += `<path class="arrow" d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q${ctl[0].toFixed(1)} ${ctl[1].toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" marker-end="url(#ah)"/>`;
+      const top = [mid[0] + out[0] * (bend + 44), mid[1] + out[1] * (bend + 44)];
+      labels.push(`<span class="edge e${i}" style="left:${top[0] / W * 100}%;top:${top[1] / H * 100}%">${EDGE[i]}</span>`);
+    });
+    host.innerHTML = `<div class="eco" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`
+      + `<div class="core" style="left:${C[0] / W * 100}%;top:${C[1] / H * 100}%;width:${RC * 2 / W * 100}%"><b>Komunita</b><span>ľudia z celého sveta</span></div>`
+      + NODES.map(n => `<div class="node" style="left:${n.x / W * 100}%;top:${n.y / H * 100}%;width:${RN * 2 / W * 100}%"><i>${n.k}</i><b>${n.n}</b><span>${n.s}</span></div>`).join('')
+      + labels.join('') + '</div>';
   });
 })();
 </script>
