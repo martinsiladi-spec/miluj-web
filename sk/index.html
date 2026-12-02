@@ -360,10 +360,13 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 @media (prefers-reduced-motion: reduce){.inv-dialog[open]{animation:none}}
 
 /* ambassadors (replaces the investor section; the investor request stays as a quiet link) */
-.amb{position:relative;background:var(--paper);color:var(--ink);padding-block:120px}
+.amb{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);padding-block:120px}
 .amb-anchor{position:absolute;top:0}
 .amb .eyebrow{color:#8A6D2C}
-.amb-call{text-align:center;display:grid;justify-items:center;gap:18px;padding-bottom:72px;border-bottom:1px solid rgba(27,26,21,.14)}
+.amb-call{position:relative;isolation:isolate;text-align:center;display:grid;justify-items:center;gap:18px;padding-bottom:clamp(170px,22vw,300px);border-bottom:1px solid rgba(27,26,21,.14)}
+.amb-call > :not(.amb-crowd){position:relative;z-index:1}
+.amb-crowd{position:absolute;z-index:0;left:50%;bottom:0;transform:translateX(-50%);width:min(1500px,128%);max-width:none;height:auto;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%)}
+.amb-call::before{content:"";position:absolute;z-index:0;left:50%;top:44%;width:min(900px,96%);height:46%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(251,248,241,.92),rgba(251,248,241,0));pointer-events:none}
 .amb .amb-call h2{max-width:none;margin:0;display:grid;justify-items:center;gap:.1em;font-size:clamp(28px,3.8vw,54px)}
 .amb-call .big{font-size:clamp(46px,11.5vw,176px);line-height:.9;text-transform:uppercase;letter-spacing:.06em;margin-right:-.06em;color:var(--ink)}
 .amb-call h2 em.g{color:#9A7A33}
@@ -409,19 +412,17 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .amb-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .amb-cols li{position:relative;padding-left:20px;color:var(--mute-l);font-size:var(--fs-body);line-height:1.5}
 .amb-cols li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#C2A25E}
-.amb-stone-row{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:80px}
-.amb-stone{margin:0;position:relative;aspect-ratio:5/4;border-radius:10px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vw,26px);
-  background:
-    radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.10),transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E"),
-    #4A4A43;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -30px 60px rgba(0,0,0,.35),0 30px 60px rgba(27,26,21,.25)}
-.cv{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:rgba(30,30,26,.72);text-shadow:0 1px 0 rgba(255,255,255,.16),0 -1px 0 rgba(0,0,0,.55);font-size:clamp(14px,1.5vw,19px);margin:0}
-.cv.t{font-size:clamp(17px,2vw,26px);letter-spacing:.3em;text-align:center;color:rgba(214,186,120,.78);text-shadow:0 1px 0 rgba(255,255,255,.1),0 -1px 0 rgba(0,0,0,.6)}
-.cv-rows{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px) clamp(18px,3vw,36px)}
-.cv-rows .cv{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,12px)}
-.cv-rows .cv::after{content:"";height:2px;border-radius:2px;background:rgba(0,0,0,.42);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.amb-stone-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center;margin-top:80px}
+.amb-stone{margin:0;position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#3E3B35;box-shadow:0 30px 60px rgba(27,26,21,.25)}
+.amb-stone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amb-names{position:absolute;left:14%;right:14%;top:25%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,18px);text-align:center}
+.cv{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:rgba(28,26,22,.66);text-shadow:0 1px 0 rgba(255,236,200,.22),0 -1px 0 rgba(0,0,0,.5);margin:0;line-height:1.2}
+.cv.t{font-size:clamp(12px,1.2vw,15px);letter-spacing:.34em}
+.cv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,11px) clamp(14px,2.4vw,30px)}
+.cv-list .cv{font-size:clamp(10px,1.15vw,15px);letter-spacing:.1em;white-space:nowrap}
+@media (max-width:600px){.cv-list .cv{letter-spacing:.05em}.amb-names{left:11%;right:11%}}
+.cv.dots{font-size:clamp(16px,1.8vw,22px);letter-spacing:.5em}
+.amb-stone .gold{position:absolute;left:10%;right:10%;bottom:20.5%;text-align:center;font:italic 600 clamp(20px,2.5vw,34px)/1.1 var(--display);background:linear-gradient(180deg,#F3E2B0 0%,#D9B96A 45%,#A9822F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(227,204,148,.28))}
 .amb-carve h3{font-size:var(--fs-h3);margin-top:12px;max-width:20ch}
 .amb-carve > p:not(.eyebrow):not(.wa-note):not(.amb-inv){color:var(--mute-l);margin-top:14px}
 .amb-carve .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -430,7 +431,8 @@ h2.g-h{font-size:clamp(40px,4.4vw,68px);margin-top:12px}
 .amb-link:focus-visible{outline:2px solid #8A6D2C;outline-offset:2px}
 @media (max-width:900px){
   .amb{padding-block:88px}
-  .amb-call{padding-bottom:56px}
+  .amb-call{padding-bottom:150px}
+  .amb-crowd{width:180%}
   .amb-head{margin-top:56px}
   .amb-head,.amb-stone-row{grid-template-columns:1fr;gap:28px}
   .amb-map{padding:18px 14px 18px;border-radius:18px;margin-left:calc(-1 * var(--gut) + 8px);margin-right:calc(-1 * var(--gut-r) + 8px)}
@@ -907,6 +909,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
   <span id="invest" class="amb-anchor" aria-hidden="true"></span>
   <div class="wrap">
     <div class="amb-call">
+      <img class="amb-crowd" src="../assets/amb_crowd.webp" alt="" aria-hidden="true" decoding="async">
       <p class="eyebrow">Výzva</p>
       <h2><span class="big">Ambasádor</span> <em class="g">retreat centra MILUJ</em></h2>
       <p>Hľadáme ľudí, ktorí prenesú odkaz MILUJ do svojho jazyka a pomôžu nám prepojiť celý svet.</p>
@@ -956,9 +959,14 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     </div>
 
     <div class="amb-stone-row">
-      <figure class="amb-stone" aria-hidden="true">
-        <p class="cv t">Spolutvorcovia MILUJ</p>
-        <div class="cv-rows"><p class="cv">Español</p><p class="cv">日本語</p><p class="cv">العربية</p><p class="cv">Français</p><p class="cv">हिन्दी</p><p class="cv">Slovenčina</p></div>
+      <figure class="amb-stone">
+        <img src="../assets/amb_stone.webp" alt="" loading="lazy" decoding="async">
+        <div class="amb-names" aria-hidden="true">
+          <p class="cv t">MILUJ · Bali</p>
+          <ul class="cv-list"><li class="cv">Elena Morales</li><li class="cv">Kenji Watanabe</li><li class="cv">Amara Okafor</li><li class="cv">Lukas Brenner</li><li class="cv">Sofia Rossi</li><li class="cv">Arjun Mehta</li><li class="cv">Léa Dubois</li><li class="cv">Nadia Haddad</li><li class="cv">Ana Costa</li><li class="cv">Jana Kováčová</li><li class="cv">Mei Lin</li><li class="cv">Olav Hansen</li></ul>
+          <p class="cv dots">· · ·</p>
+        </div>
+        <figcaption class="gold">Tu môže byť vaše meno</figcaption>
       </figure>
       <div class="amb-carve">
         <p class="eyebrow">Vytesané do kameňa</p>
