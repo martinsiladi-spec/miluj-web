@@ -95,6 +95,7 @@ def build(lang, page, d):
     for i, n in enumerate(notes): s = s.replace(f'@@NOTE{i}@@', n)
     if lang == 'en': s = re.sub(r'(["\'`(])\.\./((?:\.\./)*)assets/', r'\1\2assets/', s)   # English sits one folder higher
     s = s.replace(f'<html lang="{SRC}">', f'<html lang="{lang}">', 1)
+    s = s.replace(f'amb_wall_{SRC}.webp', f'amb_wall_{lang}.webp')   # the name wall has the gold line baked in, one image per language
     s = switcher(s, lang, page)
     out = os.path.join(ROOT, '' if lang == 'en' else lang, page, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
