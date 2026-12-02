@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 NAMES = ['Martin Siladi', 'Patricia Straková', 'Barbora Civáňová', 'Robert Gaso', 'Simona Anka', 'Maria Toma',
-         'Zuzana Bože', 'Katarína Havlíková', 'Monika Fabry']
+         'Katarína Havlíková', 'Monika Fabry']
 HEAD = 'MILUJ · BALI'
 GOLD = {'sk': 'Tu môže byť vaše meno', 'en': 'Your name could be here', 'es': 'Aquí puede estar tu nombre'}
 
