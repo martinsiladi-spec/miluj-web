@@ -690,20 +690,236 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
 @media (max-width:520px){.pnav a.back{display:none}}
 .amb{padding-top:96px}
 </style>
+<style>
+/* VOICE: warm, invitational, grounded; a calling, not a sales pitch
+   IDEA: the founders' invitation letter of a sanctuary still being built: paper pages, night bands of the centre
+   PICTURE: the centre's own renders (evening circle, hydrogen pool, pyramid), drawn value circle, timeline, steps of stone
+   COLOUR and TYPE: paper #FBF8F1, night #0B0E0C, gold #C2A25E; Cormorant Garamond titles, Jost body (as the MILUJ site)
+   LAYOUT: alternating paper and night bands, max 1240px, columns stack under 900px */
+body{margin:0}
+.fin p{margin-inline:auto}
+.band{position:relative;padding-block:clamp(72px,10vw,132px)}
+.band.paper{background:var(--paper);color:var(--ink)}
+.band.paper .eyebrow{color:#8A6D2C}
+.band.dark{background:var(--night);color:var(--ivory)}
+.band.forest{background:var(--forest);color:var(--ivory)}
+.band h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;max-width:18ch}
+.band.paper h2 em.g{color:#9A7A33}
+.lead2{font-size:clamp(18px,1.6vw,20px);max-width:58ch;margin-top:18px}
+.paper .lead2,.paper .mut{color:var(--mute-l)}
+.dark .lead2,.dark .mut,.forest .lead2,.forest .mut{color:var(--mute-d)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(36px,5vw,56px)}
+
+/* proposal notes */
+
+/* hero additions */
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.facts span{font:400 14px/1 var(--body);color:var(--ink);padding:.75em 1.1em;border-radius:999px;background:rgba(251,248,241,.86);border:1px solid rgba(154,122,51,.35)}
+.btn.line{border-color:rgba(27,26,21,.35);color:var(--ink);background:transparent}
+.amb-call .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* co-creator */
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.co figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.co figure img{width:100%;height:100%;object-fit:cover}
+.vs{margin-top:32px;display:grid;border-top:1px solid var(--line-d)}
+.vs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line-d)}
+.vs s{text-decoration:line-through;text-decoration-color:rgba(194,162,94,.6);color:rgba(245,239,226,.45);font-size:15px}
+.vs p{color:var(--ivory);font-size:17px}
+.goal{margin-top:30px;padding:22px 0 20px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.goal b{font:400 clamp(56px,7vw,96px)/.9 var(--display);color:var(--gold-2);white-space:nowrap}
+.goal p{color:var(--ivory);font-size:17px}
+.qual{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qual li{font:italic 400 clamp(22px,2.2vw,28px)/1 var(--display);color:var(--ivory);padding:.45em .8em;border-radius:999px;border:1px solid var(--line-d)}
+.co blockquote{margin:28px 0 0;font:italic 400 clamp(24px,2.4vw,32px)/1.2 var(--display);color:var(--gold-2)}
+
+/* value circle */
+.val{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.val svg{width:100%;height:auto;max-width:560px;display:block;margin-inline:auto}
+.val-cols{display:grid;gap:14px}
+.val-cols article{border:1px solid rgba(27,26,21,.14);border-radius:18px;padding:20px 22px;background:#fff}
+.val-cols h3{font-size:28px;line-height:1.05}
+.val-cols h3 small{display:block;font:500 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8A6D2C;margin-bottom:6px}
+.dots{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.dots li{position:relative;padding-left:20px;color:var(--mute-l);font-size:16px;line-height:1.5}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#C2A25E}
+.dark .dots li,.forest .dots li{color:var(--mute-d)}
+
+/* benefits */
+.ban{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(300px,38vw,460px);display:flex;align-items:flex-end;margin-bottom:28px}
+.ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,12,0) 35%,rgba(11,14,12,.86))}
+.ban div{position:relative;z-index:1;padding:clamp(20px,3vw,36px);max-width:640px}
+.ban h3{font-size:clamp(28px,3.2vw,44px);color:var(--ivory)}
+.ban p{color:var(--mute-d);margin-top:8px}
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ben article{border:1px solid var(--line-d);border-radius:18px;padding:20px 20px 22px;display:grid;gap:10px;align-content:start;background:rgba(245,239,226,.03)}
+.ben svg{width:40px;height:40px;stroke:var(--gold-2);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{font-size:24px;line-height:1.08}
+.ben p{color:var(--mute-d);font-size:15px;line-height:1.5}
+.when{justify-self:start;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--gold-2);padding:.6em .8em;border-radius:999px}
+.when.later{background:transparent;color:var(--gold-2);border:1px solid rgba(227,204,148,.5)}
+
+/* reward rows */
+.rew{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.rows{display:grid;gap:0;border-top:1px solid rgba(27,26,21,.14)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(27,26,21,.14)}
+.row h3{font-size:24px;line-height:1.1}
+.row h3 small{display:block;font:300 14px/1.4 var(--body);color:var(--mute-l);margin-top:4px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;color:var(--mute-l)}
+.bar i{display:block;height:10px;border-radius:6px;background:rgba(27,26,21,.07);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px;background:#C2A25E}
+.bar.c i b{background:#1B1A15}
+.bar em{font-style:normal;font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.side{display:grid;gap:14px}
+.side div{border-radius:18px;padding:20px 22px;background:var(--night);color:var(--ivory)}
+.side h3{font-size:26px}
+.side p{color:var(--mute-d);font-size:15px;margin-top:6px}
+.fine{font-size:14px;color:var(--mute-l);margin-top:14px;max-width:60ch}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:8px}
+.tier{border-radius:18px 18px 4px 4px;padding:22px 22px 24px;display:grid;align-content:end;gap:8px;color:var(--ivory);background:linear-gradient(180deg,#2A2A22,#1B1A15)}
+.tier:nth-child(1){min-height:220px}
+.tier:nth-child(2){min-height:290px;background:linear-gradient(180deg,#6F6A5C,#3E3B32)}
+.tier:nth-child(3){min-height:360px;background:linear-gradient(180deg,#D9BF7F,#9A7A33);color:#1B1A15}
+.tier h3{font-size:34px}
+.tier .n{font:500 13px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.tier p{font-size:15px;line-height:1.5;opacity:.9}
+
+/* timeline */
+.now{overflow:hidden}
+.now > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.now::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,14,12,.9),rgba(11,14,12,.74) 45%,rgba(11,14,12,.94))}
+.now .wrap{position:relative;z-index:1}
+.ttl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.ttl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--gold-2),var(--gold) 70%,rgba(194,162,94,.25))}
+.ttl li{position:relative;padding-top:34px}
+.ttl li::before{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--gold-2)}
+.ttl li.on::before{background:var(--gold-2);box-shadow:0 0 0 6px rgba(227,204,148,.2)}
+.ttl li.gate::before{border-color:#fff;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.ttl .k{font:500 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ttl h3{font-size:clamp(24px,2.2vw,30px);margin-top:6px;color:var(--ivory)}
+.ttl p{color:var(--mute-d);font-size:15px;margin-top:8px}
+.seats{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.seats .seat{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold-2)}
+.seats .seat.f{background:var(--gold-2)}
+.seats p{color:var(--ivory);margin-left:8px;font-size:16px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid #C2A25E;padding-top:18px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s);font:400 54px/1 var(--display);color:#9A7A33}
+.steps h3{font-size:26px}
+.steps p{color:var(--mute-l);font-size:15px}
+.rhythm{margin-top:48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;border-radius:22px;background:#F1EBDD;padding:clamp(22px,3vw,36px)}
+.rhythm h3{font-size:clamp(28px,2.8vw,38px)}
+.rhythm .mut{margin-top:10px}
+.rh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rh div{background:#fff;border-radius:16px;padding:16px 16px 18px}
+.rh b{display:block;font:400 40px/1 var(--display);color:#1B1A15}
+.rh span{display:block;font-size:14px;color:var(--mute-l);margin-top:6px;line-height:1.4}
+
+/* kit + copy lines */
+.kit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lines{display:grid;gap:12px}
+.line{border:1px solid var(--line-d);border-radius:18px;padding:18px 20px;display:grid;gap:12px;background:rgba(245,239,226,.03)}
+.line p{font:italic 400 clamp(21px,1.9vw,25px)/1.3 var(--display);color:var(--ivory)}
+.line small{font-size:13px;color:var(--gold)}
+.line button{all:unset;justify-self:start;cursor:pointer;font:500 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(227,204,148,.45);border-radius:999px;padding:.85em 1.2em;min-height:20px}
+.line button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.ideas article{border-top:1px solid var(--line-d);padding-top:18px}
+.ideas h3{font-size:24px}
+.ideas p{color:var(--mute-d);font-size:15px;margin-top:6px}
+
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.who figure img{width:100%;height:100%;object-fit:cover}
+.who .not{margin-top:28px;padding:18px 20px;border-radius:16px;border:1px dashed rgba(27,26,21,.3)}
+.who .not h3{font-size:24px}
+.who .not p{color:var(--mute-l);font-size:15px;margin-top:6px}
+
+/* faq */
+.faq{max-width:820px;display:grid;border-top:1px solid rgba(27,26,21,.16)}
+.faq details{border-bottom:1px solid rgba(27,26,21,.16)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font:400 clamp(22px,2vw,27px)/1.2 var(--display);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:300 26px var(--body);color:#9A7A33}
+.faq details[open] summary::after{content:"–"}
+.faq summary:focus-visible{outline:2px solid #8A6D2C;outline-offset:2px}
+.faq details p{color:var(--mute-l);padding:0 0 20px;max-width:64ch}
+
+/* final call */
+.fin{text-align:center;overflow:hidden}
+.fin h2{margin-inline:auto;max-width:16ch}
+.fin .lead2{margin-inline:auto}
+.fin .ctas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.fin .btn.solid{background:var(--ivory);color:var(--night)}
+
+@media (max-width:1100px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .co,.val,.rew,.kit,.who,.rhythm{grid-template-columns:minmax(0,1fr)}
+  .co figure,.who figure{aspect-ratio:16/11}
+  .ttl{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:28px}
+  .ttl::before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto;background:linear-gradient(180deg,var(--gold-2),var(--gold) 70%,rgba(194,162,94,.25))}
+  .ttl li{padding-top:0}.ttl li::before{left:-28px;top:6px}
+}
+@media (max-width:600px){
+  .ben,.ideas,.steps{grid-template-columns:minmax(0,1fr)}
+  .rh{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rh div{padding:12px 10px 14px}.rh b{font-size:32px}.rh span{font-size:12.5px}
+  .ben article{grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:16px}.ben article>svg{grid-row:span 3}
+  .tiers{gap:8px}.tier{padding:16px 12px 18px}.tier h3{font-size:24px}.tier p{font-size:13.5px}
+  .tier:nth-child(1){min-height:200px}.tier:nth-child(2){min-height:250px}.tier:nth-child(3){min-height:300px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .goal{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bar{grid-template-columns:6.4em minmax(0,1fr) 3.8em}
+}
+</style>
 </head>
 <body>
 <header class="pbar"><div class="wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><nav class="pnav"><a href="../komunita/">Comunidad ↗</a><a class="back" href="../">← Volver a MILUJ</a><nav class="plang" aria-label="Idioma"><a href="../../ambasadori/" hreflang="en" lang="en">EN</a><a href="../../sk/ambasadori/" hreflang="sk" lang="sk">SK</a><a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav></nav></div></header>
+<!-- HERO -->
 <section class="amb" id="ambassadors">
-    <div class="wrap">
+  <div class="wrap">
     <div class="amb-call">
       <img class="amb-crowd" src="../../assets/amb_crowd_real.webp" alt="" aria-hidden="true" decoding="async">
-      <p class="eyebrow">Una llamada</p>
+      <p class="eyebrow">Círculo fundador · plazas limitadas</p>
       <h2><span class="big">Embajador</span> <em class="g">del centro de retiro MILUJ</em></h2>
-      <p>Buscamos personas que lleven el mensaje de MILUJ a su idioma y nos ayuden a conectar el mundo entero.</p>
-      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Quiero ser embajador ↗</button></div>
+      <p>Buscamos cocreadores: personas que lleven MILUJ a su idioma y construyan la comunidad con nosotros antes de que se abran las puertas del centro.</p>
+      <div class="facts"><span>De 1 a 3 plazas por idioma</span><span>Solo hasta completar las plazas</span><span>Un nombre tallado en piedra</span></div>
+      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Quiero ser embajador ↗</button><a class="btn line" href="#hodnota">¿Qué gano yo? ↓</a></div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-head">
+<!-- SHARED INTENTION -->
+<section class="band dark">
+  <div class="wrap co">
+    <figure><img src="../../assets/r3_evening.webp" alt="Una velada de la comunidad en la sala principal del centro MILUJ, con velas y música" loading="lazy" decoding="async"></figure>
+    <div>
+      <p class="eyebrow">Por qué lo creamos juntos</p>
+      <h2>El esfuerzo con una misma intención <em class="g">se multiplica.</em></h2>
+      <p class="lead2">Cuando alguien hace algo solo, tiene la fuerza de una persona. Cuando personas de todo el mundo crean con la misma intención, su energía no se suma: se multiplica.</p>
+      <div class="goal">
+        <b>100 000</b>
+        <p>personas de todo el mundo cada año. Juntos queremos ayudarlas a cambiar su vida a mejor, y rápido.</p>
+      </div>
+      <ul class="qual" aria-label="Hacia qué vida en la Tierra">
+        <li>más plena</li><li>más verdadera</li><li>más amorosa</li><li>más profunda</li>
+      </ul>
+      <p class="mut" style="margin-top:14px">una vida aquí en la Tierra.</p>
+      <blockquote>«No es un trabajo. Es una misión de vida.»</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MAP (existing) -->
+<section class="amb">
+  <div class="wrap">
+    <div class="amb-head" style="margin-top:0">
       <h3>Conectaremos el mundo entero. <em class="g">El idioma no será una frontera.</em></h3>
       <div class="amb-lead">
         <p>Mientras en Bali crece el centro de piedra y agua, construimos también su segundo hogar: un espacio online para personas de todo el mundo. Formación, crecimiento personal y sanación. Los principios, valores y tecnologías sobre los que se asienta MILUJ.</p>
@@ -727,26 +943,190 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       </div>
       <div class="amb-keys" id="ambKeys" role="group" aria-label="Idiomas"></div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-cols">
-      <div><h4>Qué hace un embajador</h4><ul>
-        <li>Lleva el mensaje de MILUJ a su idioma y a su cultura, no solo a las palabras.</li>
-        <li>Construye una comunidad a su alrededor en su país.</li>
-        <li>Ayuda a que la formación y el espacio online estén disponibles también en su idioma.</li>
-        <li>Participa en reuniones seleccionadas con los fundadores y tiene voz real en cómo será el centro.</li></ul></div>
-      <div><h4>Qué recibe</h4><ul>
-        <li>Una parte de los beneficios de la comunidad que ha traído y que cuida.</li>
-        <li>Sus propios enlaces de afiliado a la plataforma online, estancias, servicios y productos MILUJ.</li>
-        <li>Acceso entre bastidores y un lugar en el documental.</li>
-        <li>Acceso a todos los proyectos y productos de MILUJ.</li>
-        <li>Unos días cada año en el centro terminado.</li></ul></div>
-      <div><h4>A quién buscamos</h4><ul>
-        <li>Alguien que vive los valores de MILUJ, no solo habla de ellos.</li>
-        <li>Consciencia y una escala de valores en la que el amor y la verdad están por encima del beneficio.</li>
-        <li>Nos conoceremos en una conversación. La energía mostrará si nos hemos encontrado.</li></ul></div>
+<!-- VALUE CIRCLE -->
+<section class="band paper" id="hodnota">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Un círculo, tres lados</p><h2>Cada invitación tiene <em class="g">tres ganadores.</em></h2></div>
+    <div class="val">
+      <svg viewBox="0 0 600 560" role="img" aria-label="El círculo de valor: invitas a tu gente, ellos viven MILUJ y MILUJ te devuelve una recompensa y una voz. En el centro está la comunidad.">
+        <defs>
+          <radialGradient id="gg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#EBD7A0"/><stop offset="1" stop-color="#B08D45"/></radialGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9A7A33"/></marker>
+        </defs>
+        <g fill="none" stroke="#9A7A33" stroke-width="2.4" marker-end="url(#ar)">
+          <path d="M218 116Q66 168 78 352"/>
+          <path d="M194 480Q300 528 406 480"/>
+          <path d="M524 352Q534 168 382 116"/>
+        </g>
+        <g font-family="Jost,sans-serif" font-size="17" fill="#7A5F1F" text-anchor="middle" letter-spacing="1.5" style="paint-order:stroke" stroke="#FBF8F1" stroke-width="8">
+          <text x="94" y="212">INVITACIÓN</text><text x="300" y="530">VIVENCIA</text><text x="508" y="212">RECOMPENSA</text>
+        </g>
+        <circle cx="300" cy="300" r="122" fill="#F3EAD6"/>
+        <circle cx="300" cy="300" r="108" fill="url(#gg)"/>
+        <text x="300" y="304" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="42" fill="#1B1A15">Comunidad</text>
+        <text x="300" y="336" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" fill="#3A2F14">gente de todo el mundo</text>
+        <g font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle">
+          <circle cx="300" cy="96" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="300" y="104" font-size="44" fill="#F5EFE2">Tú</text>
+          <text x="300" y="134" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">EMBAJADOR</text>
+          <circle cx="110" cy="440" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="110" y="446" font-size="27" fill="#F5EFE2">Tu gente</text>
+          <text x="110" y="476" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">DESCUENTO</text>
+          <circle cx="490" cy="440" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="490" y="448" font-size="36" fill="#F5EFE2">MILUJ</text>
+          <text x="490" y="476" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">VOZ LOCAL</text>
+        </g>
+      </svg>
+      <div class="val-cols">
+        <article><h3><small>Para ti</small>Cocreas y también te beneficias</h3><ul class="dots"><li>Voz en la creación de programas, cursos y productos</li><li>Una recompensa por cada compra hecha con tu código personal</li><li>Una estancia fundadora en la apertura y un descuento de por vida</li><li>Tu nombre tallado en la piedra del centro</li></ul></article>
+        <article><h3><small>Para las personas que invitas</small>Confianza y una ventaja desde el principio</h3><ul class="dots"><li>Un descuento con tu código: 10 % en formación online, 5 % en sesiones y estancias</li><li>Formación y comunidad en su propio idioma</li><li>Una recomendación de alguien que conocen, no de un anuncio</li></ul></article>
+        <article><h3><small>Para MILUJ y el centro</small>Una comunidad que espera la apertura</h3><ul class="dots"><li>Una voz en cada idioma, no solo una traducción</li><li>Personas que conocen el centro antes de que abra</li><li>Comentarios de los que nacen mejores programas</li></ul></article>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-stone-row">
+<!-- BENEFITS -->
+<section class="band dark">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Lo que recibes</p><h2>Ventajas que nadie <em class="g">recibirá después.</em></h2><p class="lead2">Solo el círculo fundador tiene estas ventajas. Algunas valen desde ya y otras crecen con el centro.</p></div>
+    <div class="ban"><img src="../../assets/t11_h2pool.webp" alt="La piscina de hidrógeno frente a la pirámide de piedra del centro MILUJ, de noche" loading="lazy" decoding="async"><div><h3>Serás de los primeros huéspedes del centro.</h3><p>En la apertura te esperan una estancia fundadora y un descuento de por vida para ti.</p></div></div>
+    <div class="ben">
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 6v-6H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 16h14M13 21h9"/></svg><h3>Voz en la creación</h3><p>Encuestas y pruebas de programas, productos y cursos online antes de su lanzamiento.</p><span class="when">Desde ya</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21L20 6h12a2 2 0 0 1 2 2v12L19 35z"/><circle cx="27" cy="13" r="2.4"/></svg><h3>Código personal</h3><p>Tu gente recibe un descuento y tú una recompensa por cada una de sus compras.</p><span class="when">Desde ya</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="4.5"/><circle cx="9" cy="20" r="3.5"/><circle cx="31" cy="20" r="3.5"/><path d="M9 34c1.5-6 5.5-9 11-9s9.5 3 11 9"/></svg><h3>El círculo de los fundadores</h3><p>Encuentros cerrados, formación y contacto directo con los fundadores.</p><span class="when">Desde ya</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M17 15l8 5-8 5z"/></svg><h3>Entre bastidores y la película</h3><p>Verás cómo nace el centro y tendrás un lugar en el documental.</p><span class="when">Durante la obra</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c6 8 11 13 11 19a11 11 0 0 1-22 0c0-6 5-11 11-19z"/><path d="M15 24a5 5 0 0 0 5 5"/></svg><h3>Tecnología en casa</h3><p>Equipos que usamos en el centro, para probarlos tú en casa.</p><span class="when later">Tras 12 meses</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7L35 33H5z"/><path d="M20 7V2M15 33l5-9 5 9"/></svg><h3>Días de embajadores</h3><p>Una vez al año, una estancia juntos en Bali que da contenido para todo el año.</p><span class="when later">Tras la apertura</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="6"/><path d="M18 20h17M30 20v5M35 20v4"/></svg><h3>Estancia fundadora</h3><p>Una estancia en la apertura del centro y un descuento de por vida para ti.</p><span class="when later">En la apertura</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="2"/><path d="M14 12h12M14 18h12M14 24h8"/></svg><h3>Un nombre en piedra</h3><p>Un lugar en el círculo fundador y tu nombre en el muro de los fundadores.</p><span class="when later">En la apertura</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="band paper">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Recompensa</p><h2>Tu código. <em class="g">Su descuento, tu recompensa.</em></h2><p class="lead2">Cuando alguien compra con tu código personal, recibe un descuento y tú una recompensa sobre el ingreso neto, siempre del mismo valor. Así MILUJ también sabe de dónde llegó cada persona.</p></div>
+    <div class="rew">
+      <div>
+        <div class="rows">
+          <div class="row"><h3>Comunidad y formación online<small>desde el lanzamiento de los productos online</small></h3><div class="bars"><div class="bar c"><span>Tu invitado</span><i><b style="width:80%"></b></i><em>−10 %</em></div><div class="bar"><span>Tú</span><i><b style="width:80%"></b></i><em>10 %</em></div></div></div>
+          <div class="row"><h3>Sesiones<small>desde ya</small></h3><div class="bars"><div class="bar c"><span>Tu invitado</span><i><b style="width:40%"></b></i><em>−5 %</em></div><div class="bar"><span>Tú</span><i><b style="width:40%"></b></i><em>5 %</em></div></div></div>
+          <div class="row"><h3>Estancias en el centro<small>tras la apertura del centro</small></h3><div class="bars"><div class="bar c"><span>Tu invitado</span><i><b style="width:40%"></b></i><em>−5 %</em></div><div class="bar"><span>Tú</span><i><b style="width:40%"></b></i><em>5 %</em></div></div></div>
+        </div>
+        <p class="fine">La recompensa se calcula sobre el ingreso neto. Se paga cada trimestre, después del plazo de 14 días para desistir de la compra. Cada mes recibes un resumen de las compras hechas con tu código. Los impuestos de tu recompensa los pagas tú.</p>
+      </div>
+      <div class="side">
+        <div><h3>24 meses</h3><p>Cuando una persona que invitaste vuelve, también recibes una recompensa por sus siguientes compras durante 24 meses.</p></div>
+        <div><h3>Cuanto antes, más</h3><p>La comunidad que construyas antes de la apertura estará contigo en el momento en que el centro abra a los huéspedes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="band paper" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Niveles</p><h2>Creces <em class="g">con la comunidad.</em></h2><p class="lead2">Definiremos las condiciones de los niveles contigo, a tu ritmo y según cuánto quieras implicarte.</p></div>
+    <div class="tiers">
+      <div class="tier"><h3>Inicio</h3></div>
+      <div class="tier"><h3>Plata</h3></div>
+      <div class="tier"><h3>Oro</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="band dark now">
+  <img src="../../assets/x_hero.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Por qué ahora</p><h2>Ser fundador es posible <em class="g">solo una vez.</em></h2><p class="lead2">La selección tiene un plazo y el número de plazas es fijo. Cuando se completen, no sumaremos más embajadores.</p></div>
+    <ol class="ttl">
+      <li class="on"><p class="k">Hoy</p><h3>La selección está abierta</h3><p>Conversaciones con los fundadores, las primeras plazas para cada idioma.</p></li>
+      <li class="gate"><p class="k">Fecha límite o plazas completas</p><h3>El círculo se cierra</h3><p>Lo que ocurra primero. Después ya no sumaremos más embajadores.</p></li>
+      <li><p class="k">Lanzamiento de la plataforma online</p><h3>Primeras invitaciones</h3><p>Tu código empieza a valer también para la formación online y la comunidad.</p></li>
+      <li><p class="k">Apertura del centro en Bali</p><h3>Estancia fundadora</h3><p>Los primeros huéspedes del centro, nombres tallados en piedra.</p></li>
+    </ol>
+    <div class="seats" aria-label="Cada idioma tiene como máximo 3 plazas"><span class="seat f"></span><span class="seat"></span><span class="seat"></span><p>Como máximo 3 embajadores por idioma. Cuando se ocupan, el idioma se cierra.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band paper">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Cómo funciona</p><h2>De tu solicitud <em class="g">a tu primera invitación.</em></h2></div>
+    <ol class="steps">
+      <li><h3>Solicitud</h3><p>Unas líneas sobre ti y el idioma que llevas. Te lleva dos minutos.</p></li>
+      <li><h3>Conversación</h3><p>Nos conocemos con los fundadores. La energía mostrará si nos hemos encontrado.</p></li>
+      <li><h3>Entrada</h3><p>Una formación breve, el kit de embajador y tu código personal.</p></li>
+      <li><h3>Creas</h3><p>Compartes, invitas y te encuentras con gente. Los tres primeros meses, con nuestro apoyo en cada publicación.</p></li>
+    </ol>
+    <div class="rhythm">
+      <div><h3>Un ritmo que encaja con tu vida</h3><p class="mut">El programa es para personas activas. Por eso tiene sentido para ti y para la comunidad.</p></div>
+      <div class="rh"><div><b>4</b><span>publicaciones u 8 historias al mes</span></div><div><b>1</b><span>encuentro online de embajadores al mes</span></div><div><b>1</b><span>evento de la comunidad en tu país cada trimestre</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT + ONE-LINERS -->
+<section class="band forest">
+  <div class="wrap">
+    <div class="kit">
+      <div>
+        <p class="eyebrow">Lo que recibes en mano</p>
+        <h2>No empiezas <em class="g">desde cero.</em></h2>
+        <ul class="dots" style="margin-top:22px">
+          <li>Visuales y vídeos de Bali listos para usar</li>
+          <li>Traducciones a tu idioma</li>
+          <li>Un plan de contenidos mensual</li>
+          <li>Formación inicial y mensajes clave</li>
+          <li>Una persona de contacto en el equipo para todas tus preguntas</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Cómo contarlo en una frase</p>
+        <div class="lines" style="margin-top:14px">
+          <div class="line"><p>«Ayudo a crear MILUJ, un centro en Bali, y su comunidad en mi idioma. Con mi código tienes descuento en formación online, sesiones y estancias.»</p><small>Para Instagram o un mensaje a un amigo</small><button type="button" data-copy>Copiar</button></div>
+          <div class="line"><p>«En Bali está naciendo un lugar donde las personas vuelven a sí mismas. Yo soy su voz en nuestro idioma. Ven a verlo.»</p><small>Para una historia o el inicio de un directo</small><button type="button" data-copy>Copiar</button></div>
+          <div class="line"><p>«Juntos queremos ayudar cada año a 100 000 personas a vivir de forma más plena, verdadera y amorosa. ¿Te unes?»</p><small>Cuando alguien te pregunta de qué se trata</small><button type="button" data-copy>Copiar</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="ideas">
+      <article><h3>Pequeñas veladas</h3><p>Una muestra de sesión, una charla sobre valores e imágenes de Bali en tu ciudad.</p></article>
+      <article><h3>Directos</h3><p>Invitas a tu público y moderas. Habla uno de los fundadores.</p></article>
+      <article><h3>Alianzas</h3><p>Eventos conjuntos con estudios de yoga y bienestar, terapeutas y cafeterías.</p></article>
+      <article><h3>Historias de personas</h3><p>Las personas que llegaron con tu código comparten su experiencia, con su permiso.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="band paper">
+  <div class="wrap who">
+    <figure><img src="../../assets/r0_restaurant.webp" alt="Personas de blanco conversando bajo una bóveda de mimbre trenzado en el centro MILUJ" loading="lazy" decoding="async"></figure>
+    <div>
+      <p class="eyebrow">A quién buscamos</p>
+      <h2>Personas que <em class="g">viven los valores.</em></h2>
+      <ul class="dots" style="margin-top:22px">
+        <li>Alguien que vive los valores de MILUJ, no solo habla de ellos.</li>
+        <li>Una conciencia y unos valores en los que el amor y la verdad están por encima del dinero.</li>
+        <li>Influencia natural en tu idioma: una comunidad, clientes, amigos o un público.</li>
+        <li>Ganas de crear a largo plazo, no para una temporada.</li>
+      </ul>
+      <div class="not"><h3>Para quién no es</h3><p>Si buscas ingresos rápidos o una oportunidad de negocio, esto no es para ti. Buscamos personas que quieran construir algo más grande que ellas mismas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STONE (existing) -->
+<section class="amb" style="padding-top:0">
+  <div class="wrap">
+    <div class="amb-stone-row" style="margin-top:0">
       <figure class="amb-stone"><img src="../../assets/amb_wall_es.webp" alt="La pared de mármol blanco del centro con los nombres de los embajadores tallados y en dorado Aquí puede estar tu nombre" width="1412" height="1600" loading="lazy" decoding="async"></figure>
       <div class="amb-carve">
         <p class="eyebrow">Tallado en piedra</p>
@@ -756,8 +1136,35 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <p class="wa-note">Cuéntanos qué idioma llevas. Te responderemos y te invitaremos a una conversación.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
+<!-- FAQ -->
+<section class="band paper" style="background:#F4EEE1">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que la gente <em class="g">pregunta.</em></h2></div>
+    <div class="faq">
+      
+      <details><summary>¿Cuánto tiempo lleva?</summary><p>Unas horas al mes: algunas publicaciones o historias, un encuentro online de embajadores y un evento en tu país una vez por trimestre.</p></details>
+      <details><summary>¿Tengo que hablar otro idioma?</summary><p>No. Llevas tu propio idioma. Las traducciones y los materiales te los damos nosotros.</p></details>
+      <details><summary>¿Tengo que estar en Bali?</summary><p>No. Construyes la comunidad donde vives. Conocerás el centro en la apertura y en los días de embajadores.</p></details>
+      <details><summary>¿Cómo recibo mi recompensa?</summary><p>Cada trimestre, después del plazo de 14 días para desistir de la compra. Cada mes recibes un resumen de las compras hechas con tu código. Facturas como autónomo o según lo acordado, y los impuestos los pagas tú.</p></details>
+      <details><summary>¿Hasta cuándo puedo apuntarme?</summary><p>Hasta la fecha límite o hasta completar las plazas, lo que ocurra primero. Después ya no sumaremos más embajadores.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CALL -->
+<section class="band dark fin">
+  <div class="wrap">
+    <p class="eyebrow">Tu idioma espera</p>
+    <h2>Cada idioma espera <em class="g">su voz.</em></h2>
+    <p class="lead2">Puede ser la tuya. Escríbenos y te invitaremos a una conversación con los fundadores.</p>
+    <div class="ctas"><button type="button" class="btn solid" data-amb-open>Quiero ser embajador ↗</button></div>
+  </div>
+</section>
+
+<dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
       <form class="inv-form" id="ambForm" novalidate>
         <button type="button" class="inv-close" id="ambClose" aria-label="Cerrar">×</button>
         <h3 id="ambTitle">Quiero ser embajador</h3>
@@ -783,9 +1190,6 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <button type="button" class="btn dark" id="ambDoneClose">Cerrar</button>
       </div>
     </dialog>
-
-  </div>
-</section>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -899,6 +1303,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     const dlg = document.getElementById('ambDialog'); if (!dlg) return;
     const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
     const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
+    const SHEET = '';   // URL of the Google Apps Script web app that writes each request into the Google Sheet (empty = e-mail only)
     const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
     const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     window.ambOpen = open;
@@ -914,20 +1319,31 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Por favor, indica tu nombre y un correo electrónico válido.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
       if (form._honey.value) return;
       send.disabled = true; send.textContent = 'Enviando…';
+      const data = { name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim() };
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
-          name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim(),
+        let saved = false;
+        if (SHEET) {   // the sheet answers opaquely (no-cors): a request that went out counts as saved
+          try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: JSON.stringify(Object.assign({ page: location.pathname }, data)) }); saved = true; } catch (_) {}
+        }
+        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({}, data, {
           _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
           _autoresponse: 'Gracias por querer llevar el mensaje de MILUJ en tu idioma. Hemos recibido tu mensaje y pronto te escribiremos con una invitación a una conversación con los fundadores. Con amor, el equipo de MILUJ.'
-        }) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+        })) }).catch(() => null);
+        const j = r ? await r.json().catch(() => ({})) : {};
+        if (!saved && (!r || !r.ok || String(j.success) === 'false')) throw new Error(j.message || 'send failed');
         form.reset(); form.hidden = true; done.hidden = false; document.getElementById('ambDoneClose').focus();
       } catch (x) {
         err.textContent = 'Ahora mismo no se ha podido enviar el mensaje. Escríbenos directamente a ' + TO + '.'; err.hidden = false;
       } finally { send.disabled = false; send.textContent = 'Enviar'; }
     });
   })();
+  /* copy-ready lines */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const p = b.parentElement.querySelector('p'), t = p.textContent.trim().replace(/^[„“"«]\s*|\s*[“”"»]$/g, '');
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; }
+    catch (x) { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; }
+    setTimeout(() => { b.textContent = 'Copiar'; }, 2200);
+  }));
 })();
 </script>
 </body>

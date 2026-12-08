@@ -235,3 +235,10 @@ Kód: CSS bloky `/* step navigation */`, `/* 1 · philosophy */` … `/* 8 · su
   - `sk/komunita/` – diagram (Ambasádori → Online platforma → Retreat centrum, v strede Komunita), súbežná časová os, „jeden hlas, veľa jazykov“, online platforma a pre koho je.
 - **Stena s menami** (Martinova mramorová stena bez symbolov, mená vytesané v perspektíve): mená sú v `tools/name_wall/make_name_wall.py` (`NAMES`), spustenie vygeneruje `assets/amb_wall_sk|en|es.webp` (zlatý nápis „Tu môže byť vaše meno“ v každom jazyku). Prekladač sám vymení `amb_wall_sk` → `_en/_es` a `kom_diagram_sk` → `_en/_es`.
 - Záverečná veta úvodnej stránky: „Ak vás tento projekt volá, už to cítite.“ Banner „Čo robí vodu živou?“ vedie na podstránku o vode.
+
+## 12. Rozšírená podstránka Ambasádori (8. 12.)
+- `sk/ambasadori/` má nové časti: „Úsilie s rovnakým zámerom sa násobí“ (100 000 ľudí ročne), kruh hodnoty (SVG), 8 výhod, odmeny, úrovne Štart/Strieborný/Zlatý (zatiaľ bez podmienok), časová os náboru, 4 kroky, balík a hotové vety s tlačidlom Kopírovať, koho hľadáme, časté otázky, záverečná výzva. Preklady v `tools/i18n_amb.py` (blok „extended page (8. 12.)“).
+- Odmeny (zákazník = ambasádor): online vzdelávanie 10 % / 10 %, sedenia 5 % / 5 %, pobyty 5 % / 5 %.
+- Nábor: do uzávierky alebo do naplnenia kapacity (najviac 3 na jazyk), potom už nikoho. **Presný dátum uzávierky zatiaľ nie je** – doplniť do časovej osi a do otázky „Dokedy sa môžem prihlásiť?“.
+- Na webe nesmie byť nič o „nepredávam“ a nič o podiele zo zisku (opravené aj v `sk/komunita/`).
+- Formulár: FormSubmit ako doteraz + voliteľne Google Sheet. V skripte je `const SHEET = ''`; po nasadení Apps Script web appu tam vložiť jej URL a spustiť generátor.

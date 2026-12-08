@@ -690,20 +690,236 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
 @media (max-width:520px){.pnav a.back{display:none}}
 .amb{padding-top:96px}
 </style>
+<style>
+/* VOICE: warm, invitational, grounded; a calling, not a sales pitch
+   IDEA: the founders' invitation letter of a sanctuary still being built: paper pages, night bands of the centre
+   PICTURE: the centre's own renders (evening circle, hydrogen pool, pyramid), drawn value circle, timeline, steps of stone
+   COLOUR and TYPE: paper #FBF8F1, night #0B0E0C, gold #C2A25E; Cormorant Garamond titles, Jost body (as the MILUJ site)
+   LAYOUT: alternating paper and night bands, max 1240px, columns stack under 900px */
+body{margin:0}
+.fin p{margin-inline:auto}
+.band{position:relative;padding-block:clamp(72px,10vw,132px)}
+.band.paper{background:var(--paper);color:var(--ink)}
+.band.paper .eyebrow{color:#8A6D2C}
+.band.dark{background:var(--night);color:var(--ivory)}
+.band.forest{background:var(--forest);color:var(--ivory)}
+.band h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;max-width:18ch}
+.band.paper h2 em.g{color:#9A7A33}
+.lead2{font-size:clamp(18px,1.6vw,20px);max-width:58ch;margin-top:18px}
+.paper .lead2,.paper .mut{color:var(--mute-l)}
+.dark .lead2,.dark .mut,.forest .lead2,.forest .mut{color:var(--mute-d)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(36px,5vw,56px)}
+
+/* proposal notes */
+
+/* hero additions */
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.facts span{font:400 14px/1 var(--body);color:var(--ink);padding:.75em 1.1em;border-radius:999px;background:rgba(251,248,241,.86);border:1px solid rgba(154,122,51,.35)}
+.btn.line{border-color:rgba(27,26,21,.35);color:var(--ink);background:transparent}
+.amb-call .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* co-creator */
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.co figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.co figure img{width:100%;height:100%;object-fit:cover}
+.vs{margin-top:32px;display:grid;border-top:1px solid var(--line-d)}
+.vs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line-d)}
+.vs s{text-decoration:line-through;text-decoration-color:rgba(194,162,94,.6);color:rgba(245,239,226,.45);font-size:15px}
+.vs p{color:var(--ivory);font-size:17px}
+.goal{margin-top:30px;padding:22px 0 20px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.goal b{font:400 clamp(56px,7vw,96px)/.9 var(--display);color:var(--gold-2);white-space:nowrap}
+.goal p{color:var(--ivory);font-size:17px}
+.qual{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qual li{font:italic 400 clamp(22px,2.2vw,28px)/1 var(--display);color:var(--ivory);padding:.45em .8em;border-radius:999px;border:1px solid var(--line-d)}
+.co blockquote{margin:28px 0 0;font:italic 400 clamp(24px,2.4vw,32px)/1.2 var(--display);color:var(--gold-2)}
+
+/* value circle */
+.val{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.val svg{width:100%;height:auto;max-width:560px;display:block;margin-inline:auto}
+.val-cols{display:grid;gap:14px}
+.val-cols article{border:1px solid rgba(27,26,21,.14);border-radius:18px;padding:20px 22px;background:#fff}
+.val-cols h3{font-size:28px;line-height:1.05}
+.val-cols h3 small{display:block;font:500 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8A6D2C;margin-bottom:6px}
+.dots{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.dots li{position:relative;padding-left:20px;color:var(--mute-l);font-size:16px;line-height:1.5}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#C2A25E}
+.dark .dots li,.forest .dots li{color:var(--mute-d)}
+
+/* benefits */
+.ban{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(300px,38vw,460px);display:flex;align-items:flex-end;margin-bottom:28px}
+.ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,12,0) 35%,rgba(11,14,12,.86))}
+.ban div{position:relative;z-index:1;padding:clamp(20px,3vw,36px);max-width:640px}
+.ban h3{font-size:clamp(28px,3.2vw,44px);color:var(--ivory)}
+.ban p{color:var(--mute-d);margin-top:8px}
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ben article{border:1px solid var(--line-d);border-radius:18px;padding:20px 20px 22px;display:grid;gap:10px;align-content:start;background:rgba(245,239,226,.03)}
+.ben svg{width:40px;height:40px;stroke:var(--gold-2);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{font-size:24px;line-height:1.08}
+.ben p{color:var(--mute-d);font-size:15px;line-height:1.5}
+.when{justify-self:start;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--gold-2);padding:.6em .8em;border-radius:999px}
+.when.later{background:transparent;color:var(--gold-2);border:1px solid rgba(227,204,148,.5)}
+
+/* reward rows */
+.rew{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.rows{display:grid;gap:0;border-top:1px solid rgba(27,26,21,.14)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(27,26,21,.14)}
+.row h3{font-size:24px;line-height:1.1}
+.row h3 small{display:block;font:300 14px/1.4 var(--body);color:var(--mute-l);margin-top:4px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;color:var(--mute-l)}
+.bar i{display:block;height:10px;border-radius:6px;background:rgba(27,26,21,.07);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px;background:#C2A25E}
+.bar.c i b{background:#1B1A15}
+.bar em{font-style:normal;font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.side{display:grid;gap:14px}
+.side div{border-radius:18px;padding:20px 22px;background:var(--night);color:var(--ivory)}
+.side h3{font-size:26px}
+.side p{color:var(--mute-d);font-size:15px;margin-top:6px}
+.fine{font-size:14px;color:var(--mute-l);margin-top:14px;max-width:60ch}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:8px}
+.tier{border-radius:18px 18px 4px 4px;padding:22px 22px 24px;display:grid;align-content:end;gap:8px;color:var(--ivory);background:linear-gradient(180deg,#2A2A22,#1B1A15)}
+.tier:nth-child(1){min-height:220px}
+.tier:nth-child(2){min-height:290px;background:linear-gradient(180deg,#6F6A5C,#3E3B32)}
+.tier:nth-child(3){min-height:360px;background:linear-gradient(180deg,#D9BF7F,#9A7A33);color:#1B1A15}
+.tier h3{font-size:34px}
+.tier .n{font:500 13px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.tier p{font-size:15px;line-height:1.5;opacity:.9}
+
+/* timeline */
+.now{overflow:hidden}
+.now > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.now::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,14,12,.9),rgba(11,14,12,.74) 45%,rgba(11,14,12,.94))}
+.now .wrap{position:relative;z-index:1}
+.ttl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.ttl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--gold-2),var(--gold) 70%,rgba(194,162,94,.25))}
+.ttl li{position:relative;padding-top:34px}
+.ttl li::before{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--gold-2)}
+.ttl li.on::before{background:var(--gold-2);box-shadow:0 0 0 6px rgba(227,204,148,.2)}
+.ttl li.gate::before{border-color:#fff;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.ttl .k{font:500 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ttl h3{font-size:clamp(24px,2.2vw,30px);margin-top:6px;color:var(--ivory)}
+.ttl p{color:var(--mute-d);font-size:15px;margin-top:8px}
+.seats{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.seats .seat{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold-2)}
+.seats .seat.f{background:var(--gold-2)}
+.seats p{color:var(--ivory);margin-left:8px;font-size:16px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid #C2A25E;padding-top:18px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s);font:400 54px/1 var(--display);color:#9A7A33}
+.steps h3{font-size:26px}
+.steps p{color:var(--mute-l);font-size:15px}
+.rhythm{margin-top:48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;border-radius:22px;background:#F1EBDD;padding:clamp(22px,3vw,36px)}
+.rhythm h3{font-size:clamp(28px,2.8vw,38px)}
+.rhythm .mut{margin-top:10px}
+.rh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rh div{background:#fff;border-radius:16px;padding:16px 16px 18px}
+.rh b{display:block;font:400 40px/1 var(--display);color:#1B1A15}
+.rh span{display:block;font-size:14px;color:var(--mute-l);margin-top:6px;line-height:1.4}
+
+/* kit + copy lines */
+.kit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lines{display:grid;gap:12px}
+.line{border:1px solid var(--line-d);border-radius:18px;padding:18px 20px;display:grid;gap:12px;background:rgba(245,239,226,.03)}
+.line p{font:italic 400 clamp(21px,1.9vw,25px)/1.3 var(--display);color:var(--ivory)}
+.line small{font-size:13px;color:var(--gold)}
+.line button{all:unset;justify-self:start;cursor:pointer;font:500 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(227,204,148,.45);border-radius:999px;padding:.85em 1.2em;min-height:20px}
+.line button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.ideas article{border-top:1px solid var(--line-d);padding-top:18px}
+.ideas h3{font-size:24px}
+.ideas p{color:var(--mute-d);font-size:15px;margin-top:6px}
+
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.who figure img{width:100%;height:100%;object-fit:cover}
+.who .not{margin-top:28px;padding:18px 20px;border-radius:16px;border:1px dashed rgba(27,26,21,.3)}
+.who .not h3{font-size:24px}
+.who .not p{color:var(--mute-l);font-size:15px;margin-top:6px}
+
+/* faq */
+.faq{max-width:820px;display:grid;border-top:1px solid rgba(27,26,21,.16)}
+.faq details{border-bottom:1px solid rgba(27,26,21,.16)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font:400 clamp(22px,2vw,27px)/1.2 var(--display);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:300 26px var(--body);color:#9A7A33}
+.faq details[open] summary::after{content:"–"}
+.faq summary:focus-visible{outline:2px solid #8A6D2C;outline-offset:2px}
+.faq details p{color:var(--mute-l);padding:0 0 20px;max-width:64ch}
+
+/* final call */
+.fin{text-align:center;overflow:hidden}
+.fin h2{margin-inline:auto;max-width:16ch}
+.fin .lead2{margin-inline:auto}
+.fin .ctas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.fin .btn.solid{background:var(--ivory);color:var(--night)}
+
+@media (max-width:1100px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .co,.val,.rew,.kit,.who,.rhythm{grid-template-columns:minmax(0,1fr)}
+  .co figure,.who figure{aspect-ratio:16/11}
+  .ttl{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:28px}
+  .ttl::before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto;background:linear-gradient(180deg,var(--gold-2),var(--gold) 70%,rgba(194,162,94,.25))}
+  .ttl li{padding-top:0}.ttl li::before{left:-28px;top:6px}
+}
+@media (max-width:600px){
+  .ben,.ideas,.steps{grid-template-columns:minmax(0,1fr)}
+  .rh{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rh div{padding:12px 10px 14px}.rh b{font-size:32px}.rh span{font-size:12.5px}
+  .ben article{grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:16px}.ben article>svg{grid-row:span 3}
+  .tiers{gap:8px}.tier{padding:16px 12px 18px}.tier h3{font-size:24px}.tier p{font-size:13.5px}
+  .tier:nth-child(1){min-height:200px}.tier:nth-child(2){min-height:250px}.tier:nth-child(3){min-height:300px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .goal{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bar{grid-template-columns:6.4em minmax(0,1fr) 3.8em}
+}
+</style>
 </head>
 <body>
 <header class="pbar"><div class="wrap"><a href="../"><img src="../../assets/x_logo_hero.webp" alt="MILUJ Healing &amp; Retreat Centrum"></a><nav class="pnav"><a href="../komunita/">Komunita ↗</a><a class="back" href="../">← Späť na MILUJ</a><nav class="plang" aria-label="Jazyk"><a href="../../ambasadori/" hreflang="en" lang="en">EN</a><a href="./" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="../../es/ambasadori/" hreflang="es" lang="es">ES</a></nav></nav></div></header>
+<!-- HERO -->
 <section class="amb" id="ambassadors">
-    <div class="wrap">
+  <div class="wrap">
     <div class="amb-call">
       <img class="amb-crowd" src="../../assets/amb_crowd_real.webp" alt="" aria-hidden="true" decoding="async">
-      <p class="eyebrow">Výzva</p>
+      <p class="eyebrow">Zakladajúci kruh · obmedzený počet miest</p>
       <h2><span class="big">Ambasádor</span> <em class="g">retreat centra MILUJ</em></h2>
-      <p>Hľadáme ľudí, ktorí prenesú odkaz MILUJ do svojho jazyka a pomôžu nám prepojiť celý svet.</p>
-      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Chcem byť ambasádorom ↗</button></div>
+      <p>Hľadáme spolutvorcov: ľudí, ktorí prenesú MILUJ do svojho jazyka a postavia s nami komunitu skôr, než sa otvoria brány centra.</p>
+      <div class="facts"><span>1 až 3 miesta na jazyk</span><span>Nábor len do naplnenia kapacity</span><span>Meno vytesané do kameňa</span></div>
+      <div class="ctas"><button type="button" class="btn dark" data-amb-open>Chcem byť ambasádorom ↗</button><a class="btn line" href="#hodnota">Čo tým získam ↓</a></div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-head">
+<!-- SHARED INTENTION -->
+<section class="band dark">
+  <div class="wrap co">
+    <figure><img src="../../assets/r3_evening.webp" alt="Večerné stretnutie komunity v hlavnej sále centra MILUJ pri sviečkach a hudbe" loading="lazy" decoding="async"></figure>
+    <div>
+      <p class="eyebrow">Prečo to tvoríme spolu</p>
+      <h2>Úsilie s rovnakým zámerom <em class="g">sa násobí.</em></h2>
+      <p class="lead2">Keď niečo robí jeden človek, má to silu jedného človeka. Keď ľudia z celého sveta tvoria s rovnakým zámerom, ich energia sa nesčíta, ale znásobí.</p>
+      <div class="goal">
+        <b>100 000</b>
+        <p>ľudí z celého sveta každý rok. Spoločne im chceme pomôcť rýchlo zmeniť život k lepšiemu.</p>
+      </div>
+      <ul class="qual" aria-label="K akému zážitku na Zemi">
+        <li>plnšiemu</li><li>pravdivejšiemu</li><li>láskavejšiemu</li><li>hlbšiemu</li>
+      </ul>
+      <p class="mut" style="margin-top:14px">zážitku tu na Zemi.</p>
+      <blockquote>„Nie je to práca. Je to životné poslanie.“</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MAP (existing) -->
+<section class="amb">
+  <div class="wrap">
+    <div class="amb-head" style="margin-top:0">
       <h3>Prepojíme celý svet. <em class="g">Jazyk nebude hranicou.</em></h3>
       <div class="amb-lead">
         <p>Kým na Bali rastie centrum z kameňa a vody, staviame aj jeho druhý domov: online priestor pre ľudí z celého sveta. Vzdelávanie, osobný rast a liečenie. Princípy, hodnoty a technológie, na ktorých MILUJ stojí.</p>
@@ -727,26 +943,190 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       </div>
       <div class="amb-keys" id="ambKeys" role="group" aria-label="Jazyky"></div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-cols">
-      <div><h4>Čo ambasádor robí</h4><ul>
-        <li>Prenáša odkaz MILUJ do svojho jazyka a kultúry, nielen do slov.</li>
-        <li>Buduje okolo neho komunitu vo svojej krajine.</li>
-        <li>Pomáha, aby vzdelávanie a online priestor boli dostupné aj v jeho jazyku.</li>
-        <li>Zúčastňuje sa vybraných stretnutí so zakladateľmi a má skutočný hlas pri tom, ako bude centrum vyzerať.</li></ul></div>
-      <div><h4>Čo dostáva</h4><ul>
-        <li>Podiel zo zisku komunity, ktorú priviedol a o ktorú sa stará.</li>
-        <li>Vlastné affiliate odkazy na online platformu, pobyty, služby a produkty MILUJ.</li>
-        <li>Prístup do zákulisia a miesto v dokumentárnom filme.</li>
-        <li>Prístup ku všetkým projektom a produktom MILUJ.</li>
-        <li>Každý rok niekoľko dní v hotovom centre.</li></ul></div>
-      <div><h4>Koho hľadáme</h4><ul>
-        <li>Človeka, ktorý hodnoty MILUJ žije, nielen o nich hovorí.</li>
-        <li>Vedomie a rebríček hodnôt, v ktorom láska a pravda stoja vyššie než zisk.</li>
-        <li>Spoznáme sa v rozhovore. Energia ukáže, či sme sa našli.</li></ul></div>
+<!-- VALUE CIRCLE -->
+<section class="band paper" id="hodnota">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Jeden kruh, tri strany</p><h2>Každé pozvanie má <em class="g">troch víťazov.</em></h2></div>
+    <div class="val">
+      <svg viewBox="0 0 600 560" role="img" aria-label="Kruh hodnoty: vy pozvete svojich ľudí, oni zažijú MILUJ, MILUJ vám vráti odmenu a hlas. V strede je komunita.">
+        <defs>
+          <radialGradient id="gg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#EBD7A0"/><stop offset="1" stop-color="#B08D45"/></radialGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9A7A33"/></marker>
+        </defs>
+        <g fill="none" stroke="#9A7A33" stroke-width="2.4" marker-end="url(#ar)">
+          <path d="M218 116Q66 168 78 352"/>
+          <path d="M194 480Q300 528 406 480"/>
+          <path d="M524 352Q534 168 382 116"/>
+        </g>
+        <g font-family="Jost,sans-serif" font-size="17" fill="#7A5F1F" text-anchor="middle" letter-spacing="1.5" style="paint-order:stroke" stroke="#FBF8F1" stroke-width="8">
+          <text x="94" y="212">POZVÁNKA</text><text x="300" y="530">ZÁŽITOK</text><text x="508" y="212">ODMENA</text>
+        </g>
+        <circle cx="300" cy="300" r="122" fill="#F3EAD6"/>
+        <circle cx="300" cy="300" r="108" fill="url(#gg)"/>
+        <text x="300" y="304" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="42" fill="#1B1A15">Komunita</text>
+        <text x="300" y="336" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" fill="#3A2F14">ľudia celého sveta</text>
+        <g font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle">
+          <circle cx="300" cy="96" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="300" y="104" font-size="44" fill="#F5EFE2">Vy</text>
+          <text x="300" y="134" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">AMBASÁDOR</text>
+          <circle cx="110" cy="440" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="110" y="446" font-size="27" fill="#F5EFE2">Vaši ľudia</text>
+          <text x="110" y="476" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">ZĽAVA</text>
+          <circle cx="490" cy="440" r="84" fill="#0B0E0C" stroke="#FBF8F1" stroke-width="6"/>
+          <text x="490" y="448" font-size="36" fill="#F5EFE2">MILUJ</text>
+          <text x="490" y="476" font-family="Jost,sans-serif" font-size="15" letter-spacing="2" fill="#E3CC94">HLAS V JAZYKU</text>
+        </g>
+      </svg>
+      <div class="val-cols">
+        <article><h3><small>Pre vás</small>Spolutvoríte a máte z toho úžitok</h3><ul class="dots"><li>Hlas pri tvorbe programov, kurzov a produktov</li><li>Odmena z každého nákupu cez váš osobný kód</li><li>Zakladajúci pobyt pri otvorení a doživotná zľava</li><li>Meno vytesané v kameni centra</li></ul></article>
+        <article><h3><small>Pre ľudí, ktorých pozvete</small>Dôvera a výhoda od začiatku</h3><ul class="dots"><li>Zľava s vaším kódom: 10 % na online vzdelávanie, 5 % na sedenia a pobyty</li><li>Vzdelávanie a komunita vo vlastnom jazyku</li><li>Odporúčanie od človeka, ktorého poznajú, nie od reklamy</li></ul></article>
+        <article><h3><small>Pre MILUJ a centrum</small>Komunita, ktorá čaká na otvorenie</h3><ul class="dots"><li>Hlas v každom jazyku, nielen preklad</li><li>Ľudia, ktorí centrum poznajú skôr, než sa otvorí</li><li>Spätná väzba, z ktorej rastú lepšie programy</li></ul></article>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="amb-stone-row">
+<!-- BENEFITS -->
+<section class="band dark">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Čo získate</p><h2>Výhody, ktoré <em class="g">neskôr nikto nedostane.</em></h2><p class="lead2">Tieto výhody má len zakladajúci kruh. Niektoré platia hneď, iné rastú spolu s centrom.</p></div>
+    <div class="ban"><img src="../../assets/t11_h2pool.webp" alt="Vodíkový bazén pred kamennou pyramídou centra MILUJ v noci" loading="lazy" decoding="async"><div><h3>Prví hostia centra budete vy.</h3><p>Pri otvorení vás čaká zakladajúci pobyt a doživotná zľava pre seba.</p></div></div>
+    <div class="ben">
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 6v-6H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 16h14M13 21h9"/></svg><h3>Hlas pri tvorbe</h3><p>Ankety a testovanie programov, produktov a online kurzov ešte pred spustením.</p><span class="when">Hneď</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21L20 6h12a2 2 0 0 1 2 2v12L19 35z"/><circle cx="27" cy="13" r="2.4"/></svg><h3>Osobný kód</h3><p>Vaši ľudia dostanú zľavu, vy odmenu z každého ich nákupu.</p><span class="when">Hneď</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="4.5"/><circle cx="9" cy="20" r="3.5"/><circle cx="31" cy="20" r="3.5"/><path d="M9 34c1.5-6 5.5-9 11-9s9.5 3 11 9"/></svg><h3>Kruh so zakladateľmi</h3><p>Uzavreté stretnutia, vzdelávanie a priamy kontakt so zakladateľmi.</p><span class="when">Hneď</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M17 15l8 5-8 5z"/></svg><h3>Zákulisie a film</h3><p>Uvidíte, ako centrum vzniká, a máte miesto v dokumentárnom filme.</p><span class="when">Počas stavby</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c6 8 11 13 11 19a11 11 0 0 1-22 0c0-6 5-11 11-19z"/><path d="M15 24a5 5 0 0 0 5 5"/></svg><h3>Technológie domov</h3><p>Zariadenia, ktoré používame v centre, na vlastné testovanie doma.</p><span class="when later">Po 12 mesiacoch</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7L35 33H5z"/><path d="M20 7V2M15 33l5-9 5 9"/></svg><h3>Ambasádorské dni</h3><p>Raz ročne spoločný pobyt na Bali, z ktorého vznikne obsah na celý rok.</p><span class="when later">Po otvorení</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="6"/><path d="M18 20h17M30 20v5M35 20v4"/></svg><h3>Zakladajúci pobyt</h3><p>Pobyt pri otvorení centra a doživotná zľava pre vás.</p><span class="when later">Pri otvorení</span></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="2"/><path d="M14 12h12M14 18h12M14 24h8"/></svg><h3>Meno v kameni</h3><p>Miesto v zakladajúcom kruhu a meno na stene zakladateľov.</p><span class="when later">Pri otvorení</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="band paper">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Odmena</p><h2>Váš kód. <em class="g">Ich zľava, vaša odmena.</em></h2><p class="lead2">Keď niekto nakúpi cez váš osobný kód, dostane zľavu a vy odmenu z čistej tržby, vždy v rovnakej výške. MILUJ zároveň vie, odkiaľ človek prišiel.</p></div>
+    <div class="rew">
+      <div>
+        <div class="rows">
+          <div class="row"><h3>Online komunita a vzdelávanie<small>od spustenia online produktov</small></h3><div class="bars"><div class="bar c"><span>Váš človek</span><i><b style="width:80%"></b></i><em>−10 %</em></div><div class="bar"><span>Vy</span><i><b style="width:80%"></b></i><em>10 %</em></div></div></div>
+          <div class="row"><h3>Sedenia<small>hneď</small></h3><div class="bars"><div class="bar c"><span>Váš človek</span><i><b style="width:40%"></b></i><em>−5 %</em></div><div class="bar"><span>Vy</span><i><b style="width:40%"></b></i><em>5 %</em></div></div></div>
+          <div class="row"><h3>Pobyty v centre<small>po otvorení centra</small></h3><div class="bars"><div class="bar c"><span>Váš človek</span><i><b style="width:40%"></b></i><em>−5 %</em></div><div class="bar"><span>Vy</span><i><b style="width:40%"></b></i><em>5 %</em></div></div></div>
+        </div>
+        <p class="fine">Odmena sa počíta z čistej tržby. Vypláca sa štvrťročne, po uplynutí 14-dňovej lehoty na odstúpenie od nákupu. Prehľad nákupov cez váš kód dostanete každý mesiac. Dane z odmeny si platíte sami.</p>
+      </div>
+      <div class="side">
+        <div><h3>24 mesiacov</h3><p>Keď sa človek, ktorého ste pozvali, vráti, odmenu dostanete aj z jeho ďalších nákupov počas 24 mesiacov.</p></div>
+        <div><h3>Čím skôr, tým viac</h3><p>Komunitu, ktorú si vybudujete pred otvorením, budete mať pri sebe vo chvíli, keď sa centrum otvorí pre hostí.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="band paper" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Úrovne</p><h2>Rastiete <em class="g">s komunitou.</em></h2><p class="lead2">Podmienky úrovní spresníme spolu s vami, podľa vášho tempa a toho, ako veľmi sa chcete zapojiť.</p></div>
+    <div class="tiers">
+      <div class="tier"><h3>Štart</h3></div>
+      <div class="tier"><h3>Strieborný</h3></div>
+      <div class="tier"><h3>Zlatý</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="band dark now">
+  <img src="../../assets/x_hero.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Prečo práve teraz</p><h2>Zakladajúcim sa dá stať <em class="g">len raz.</em></h2><p class="lead2">Nábor je časovo obmedzený a počet miest je pevný. Keď naplníme kapacitu, ďalších ambasádorov už nepriberáme.</p></div>
+    <ol class="ttl">
+      <li class="on"><p class="k">Dnes</p><h3>Nábor je otvorený</h3><p>Rozhovory so zakladateľmi, prvé miesta pre každý jazyk.</p></li>
+      <li class="gate"><p class="k">Uzávierka alebo plná kapacita</p><h3>Kruh sa uzavrie</h3><p>Podľa toho, čo nastane skôr. Potom už ďalších ambasádorov nepriberáme.</p></li>
+      <li><p class="k">Spustenie online platformy</p><h3>Prvé pozvania</h3><p>Váš kód začína platiť aj na online vzdelávanie a komunitu.</p></li>
+      <li><p class="k">Otvorenie centra na Bali</p><h3>Zakladajúci pobyt</h3><p>Prví hostia centra, mená vytesané v kameni.</p></li>
+    </ol>
+    <div class="seats" aria-label="Na každý jazyk sú najviac 3 miesta"><span class="seat f"></span><span class="seat"></span><span class="seat"></span><p>Najviac 3 ambasádori na jeden jazyk. Keď sú obsadené, jazyk sa uzavrie.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band paper">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Ako to prebieha</p><h2>Od prihlášky <em class="g">k prvému pozvaniu.</em></h2></div>
+    <ol class="steps">
+      <li><h3>Prihláška</h3><p>Pár riadkov o vás a jazyku, ktorý nesiete. Zaberie to dve minúty.</p></li>
+      <li><h3>Rozhovor</h3><p>Spoznáme sa so zakladateľmi. Energia ukáže, či sme sa našli.</p></li>
+      <li><h3>Vstup</h3><p>Krátke školenie, ambasádorský balík a váš osobný kód.</p></li>
+      <li><h3>Tvoríte</h3><p>Zdieľate, pozývate, stretávate sa. Prvé tri mesiace s našou podporou pri každom príspevku.</p></li>
+    </ol>
+    <div class="rhythm">
+      <div><h3>Rytmus, ktorý zvládnete popri živote</h3><p class="mut">Program je pre aktívnych ľudí. Preto má zmysel pre vás aj pre komunitu.</p></div>
+      <div class="rh"><div><b>4</b><span>príspevky alebo 8 príbehov mesačne</span></div><div><b>1</b><span>online stretnutie ambasádorov mesačne</span></div><div><b>1</b><span>komunitná akcia vo vašej krajine za štvrťrok</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT + ONE-LINERS -->
+<section class="band forest">
+  <div class="wrap">
+    <div class="kit">
+      <div>
+        <p class="eyebrow">Čo dostanete do rúk</p>
+        <h2>Nezačínate <em class="g">od nuly.</em></h2>
+        <ul class="dots" style="margin-top:22px">
+          <li>Hotové vizuály a videá z Bali</li>
+          <li>Preklady do vášho jazyka</li>
+          <li>Mesačný obsahový plán</li>
+          <li>Vstupné školenie a kľúčové posolstvá</li>
+          <li>Jeden kontaktný človek v tíme na všetky otázky</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Ako o tom povedať jednou vetou</p>
+        <div class="lines" style="margin-top:14px">
+          <div class="line"><p>„Pomáham tvoriť MILUJ, centrum na Bali, a jeho komunitu v slovenčine. S mojím kódom máš zľavu na online vzdelávanie, sedenia aj pobyty.“</p><small>Na Instagram, do správy priateľovi</small><button type="button" data-copy>Kopírovať</button></div>
+          <div class="line"><p>„Na Bali vzniká miesto, kde sa ľudia vracajú k sebe. Ja som jeho hlas v našom jazyku. Poď sa pozrieť.“</p><small>Na príbeh alebo úvod živého vysielania</small><button type="button" data-copy>Kopírovať</button></div>
+          <div class="line"><p>„Spolu chceme každý rok pomôcť 100 000 ľuďom žiť plnšie, pravdivejšie a láskavejšie. Pridáš sa?“</p><small>Keď sa niekto pýta, o čo ide</small><button type="button" data-copy>Kopírovať</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="ideas">
+      <article><h3>Malé večery</h3><p>Ukážka sedenia, rozhovor o hodnotách a zábery z Bali vo vašom meste.</p></article>
+      <article><h3>Živé vysielania</h3><p>Pozvete svoje publikum a moderujete. Zakladateľ rozpráva.</p></article>
+      <article><h3>Partnerstvá</h3><p>Spoločné akcie s jogovými a wellness štúdiami, terapeutmi a kaviarňami.</p></article>
+      <article><h3>Príbehy ľudí</h3><p>Ľudia, ktorí prišli cez váš kód, zdieľajú svoj zážitok so súhlasom.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="band paper">
+  <div class="wrap who">
+    <figure><img src="../../assets/r0_restaurant.webp" alt="Ľudia v bielom sa rozprávajú pod klenbou z prúteného pletiva v centre MILUJ" loading="lazy" decoding="async"></figure>
+    <div>
+      <p class="eyebrow">Koho hľadáme</p>
+      <h2>Ľudí, ktorí hodnoty <em class="g">žijú.</em></h2>
+      <ul class="dots" style="margin-top:22px">
+        <li>Človeka, ktorý hodnoty MILUJ žije, nielen o nich hovorí.</li>
+        <li>Vedomie a rebríček hodnôt, v ktorom láska a pravda stoja vyššie než peniaze.</li>
+        <li>Prirodzený vplyv vo svojom jazyku: komunitu, klientov, priateľov alebo publikum.</li>
+        <li>Chuť tvoriť dlhodobo, nie na jednu sezónu.</li>
+      </ul>
+      <div class="not"><h3>Pre koho to nie je</h3><p>Ak hľadáte rýchly príjem alebo obchodnú príležitosť, toto nie je pre vás. Hľadáme ľudí, ktorí chcú stavať niečo, čo ich presiahne.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STONE (existing) -->
+<section class="amb" style="padding-top:0">
+  <div class="wrap">
+    <div class="amb-stone-row" style="margin-top:0">
       <figure class="amb-stone"><img src="../../assets/amb_wall_sk.webp" alt="Biela mramorová stena centra s vytesanými menami ambasádorov a zlatým nápisom Tu môže byť vaše meno" width="1412" height="1600" loading="lazy" decoding="async"></figure>
       <div class="amb-carve">
         <p class="eyebrow">Vytesané do kameňa</p>
@@ -756,8 +1136,35 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <p class="wa-note">Napíšte nám, aký jazyk nesiete. Ozveme sa a pozveme vás na rozhovor.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
+<!-- FAQ -->
+<section class="band paper" style="background:#F4EEE1">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Časté otázky</p><h2>Čo sa ľudia <em class="g">pýtajú.</em></h2></div>
+    <div class="faq">
+      
+      <details><summary>Koľko času to zaberie?</summary><p>Pár hodín mesačne: niekoľko príspevkov alebo príbehov, jedno online stretnutie ambasádorov a raz za štvrťrok akcia vo vašej krajine.</p></details>
+      <details><summary>Musím ovládať cudzí jazyk?</summary><p>Nie. Nesiete svoj vlastný jazyk. Preklady a materiály dostanete od nás.</p></details>
+      <details><summary>Musím byť na Bali?</summary><p>Nie. Komunitu budujete tam, kde žijete. Centrum spoznáte pri otvorení a na ambasádorských dňoch.</p></details>
+      <details><summary>Ako dostanem odmenu?</summary><p>Štvrťročne, po uplynutí 14-dňovej lehoty na odstúpenie od nákupu. Každý mesiac dostanete prehľad nákupov cez váš kód. Fakturujete ako podnikateľ alebo podľa dohody a dane si platíte sami.</p></details>
+      <details><summary>Dokedy sa môžem prihlásiť?</summary><p>Do uzávierky náboru alebo do naplnenia kapacity, podľa toho, čo nastane skôr. Potom už ďalších ambasádorov nepriberáme.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CALL -->
+<section class="band dark fin">
+  <div class="wrap">
+    <p class="eyebrow">Váš jazyk čaká</p>
+    <h2>Každý jazyk čaká <em class="g">na svoj hlas.</em></h2>
+    <p class="lead2">Môže to byť ten váš. Napíšte nám a pozveme vás na rozhovor so zakladateľmi.</p>
+    <div class="ctas"><button type="button" class="btn solid" data-amb-open>Chcem byť ambasádorom ↗</button></div>
+  </div>
+</section>
+
+<dialog class="inv-dialog" id="ambDialog" aria-labelledby="ambTitle">
       <form class="inv-form" id="ambForm" novalidate>
         <button type="button" class="inv-close" id="ambClose" aria-label="Zavrieť">×</button>
         <h3 id="ambTitle">Chcem byť ambasádorom</h3>
@@ -783,9 +1190,6 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
         <button type="button" class="btn dark" id="ambDoneClose">Zavrieť</button>
       </div>
     </dialog>
-
-  </div>
-</section>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -899,6 +1303,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     const dlg = document.getElementById('ambDialog'); if (!dlg) return;
     const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
     const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
+    const SHEET = '';   // URL of the Google Apps Script web app that writes each request into the Google Sheet (empty = e-mail only)
     const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
     const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     window.ambOpen = open;
@@ -914,20 +1319,31 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Vyplňte, prosím, meno a platnú e-mailovú adresu.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
       if (form._honey.value) return;
       send.disabled = true; send.textContent = 'Odosielam…';
+      const data = { name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim() };
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
-          name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim(),
+        let saved = false;
+        if (SHEET) {   // the sheet answers opaquely (no-cors): a request that went out counts as saved
+          try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: JSON.stringify(Object.assign({ page: location.pathname }, data)) }); saved = true; } catch (_) {}
+        }
+        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({}, data, {
           _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
           _autoresponse: 'Ďakujeme, že chcete niesť odkaz MILUJ vo svojom jazyku. Vašu správu sme prijali a čoskoro sa vám ozveme s pozvaním na rozhovor so zakladateľmi. S láskou, tím MILUJ.'
-        }) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+        })) }).catch(() => null);
+        const j = r ? await r.json().catch(() => ({})) : {};
+        if (!saved && (!r || !r.ok || String(j.success) === 'false')) throw new Error(j.message || 'send failed');
         form.reset(); form.hidden = true; done.hidden = false; document.getElementById('ambDoneClose').focus();
       } catch (x) {
         err.textContent = 'Správu sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ' + TO + '.'; err.hidden = false;
       } finally { send.disabled = false; send.textContent = 'Odoslať'; }
     });
   })();
+  /* copy-ready lines */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const p = b.parentElement.querySelector('p'), t = p.textContent.trim().replace(/^[„“"«]\s*|\s*[“”"»]$/g, '');
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Skopírované'; }
+    catch (x) { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Označené'; }
+    setTimeout(() => { b.textContent = 'Kopírovať'; }, 2200);
+  }));
 })();
 </script>
 </body>
