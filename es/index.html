@@ -1704,6 +1704,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     const dlg = document.getElementById('ambDialog'); if (!dlg) return;
     const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
     const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
+    const FORM_ID = '454dad752b8307c9a76398f86d6e9ca6';   // FormSubmit's private alias for TO (activated form), keeps the address out of the request
     const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
     const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     window.ambOpen = open;
@@ -1719,7 +1720,7 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
       if (form._honey.value) return;
       send.disabled = true; send.textContent = 'Enviando…';
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
+        const r = await fetch('https://formsubmit.co/ajax/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
           name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim(),
           _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
           _autoresponse: 'Gracias por querer llevar el mensaje de MILUJ en tu idioma. Hemos recibido tu mensaje y pronto te escribiremos con una invitación a una conversación con los fundadores. Con amor, el equipo de MILUJ.'
