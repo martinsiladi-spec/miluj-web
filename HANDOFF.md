@@ -242,3 +242,11 @@ Kód: CSS bloky `/* step navigation */`, `/* 1 · philosophy */` … `/* 8 · su
 - Nábor: do uzávierky alebo do naplnenia kapacity (najviac 3 na jazyk), potom už nikoho. **Presný dátum uzávierky zatiaľ nie je** – doplniť do časovej osi a do otázky „Dokedy sa môžem prihlásiť?“.
 - Na webe nesmie byť nič o „nepredávam“ a nič o podiele zo zisku (opravené aj v `sk/komunita/`).
 - Formulár: FormSubmit ako doteraz + voliteľne Google Sheet. V skripte je `const SHEET = ''`; po nasadení Apps Script web appu tam vložiť jej URL a spustiť generátor.
+
+## 13. Podstránka Ambasádori: dve cesty (10. 12.)
+- Na stránke sú dve cesty: **Budovateľ** a **Spolutvorca** (`#cesty`). Iné interné dohody sa na web nedávajú.
+- **Na webe nie sú žiadne čísla ani percentá odmien**; sekcia Odmena hovorí len, za čo odmena prichádza, podmienky sú v zmluve.
+- Nové časti: „Prečo ambasádori, a nie reklama“, „Dve cesty, jedno poslanie“, „Váš kurz môže obísť celý svet“ (cesta tvorcu v 4 krokoch). Upravené: hero, mapa, časová os, 4 kroky so skúšobným obdobím, časté otázky.
+- Formulár má nové pole `path` („Ktorá cesta vás láka?“).
+- Hotová veta na kopírovanie: SK „…v slovenčine“, EN „…in English“, ES „…en español“.
+- Preklady v `tools/i18n_amb.py`, blok z 10. 12. (EN Builder / Co-creator, ES Constructor / Cocreador).
