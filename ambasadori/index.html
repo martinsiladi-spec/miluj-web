@@ -1369,12 +1369,12 @@ body{margin:0}
     }
   })();
 
-  /* ambassador request: same dialog style as the investor request, sent through FormSubmit */
+  /* ambassador request: dialog form, sent through Web3Forms (arrives at hello.julimvillas@gmail.com) */
   (() => {
     const dlg = document.getElementById('ambDialog'); if (!dlg) return;
     const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
-    const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
-    const FORM_ID = '454dad752b8307c9a76398f86d6e9ca6';   // FormSubmit's private alias for TO (activated form), keeps the address out of the request
+    const TO = 'hello.julimvillas@gmail.com';
+    const KEY = '36a3df02-8825-4680-978a-973723d2f49a';   // Web3Forms access key (public by design): requests go to the inbox that owns it
     const SHEET = '';   // URL of the Google Apps Script web app that writes each request into the Google Sheet (empty = e-mail only)
     const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
     const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
@@ -1397,9 +1397,8 @@ body{margin:0}
         if (SHEET) {   // the sheet answers opaquely (no-cors): a request that went out counts as saved
           try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: JSON.stringify(Object.assign({ page: location.pathname }, data)) }); saved = true; } catch (_) {}
         }
-        const r = await fetch('https://formsubmit.co/ajax/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({}, data, {
-          _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
-          _autoresponse: 'Thank you for wanting to carry the message of MILUJ in your language. We have received your message and will soon get back to you with an invitation to a conversation with the founders. With love, the MILUJ team.'
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({}, data, {
+          access_key: KEY, subject: 'MILUJ Sanctuary · new ambassador request', from_name: 'MILUJ Sanctuary', page: location.href
         })) }).catch(() => null);
         const j = r ? await r.json().catch(() => ({})) : {};
         if (!saved && (!r || !r.ok || String(j.success) === 'false')) throw new Error(j.message || 'send failed');
