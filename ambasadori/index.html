@@ -1390,7 +1390,7 @@ body{margin:0}
       const name = form.name.value.trim(), email = form.email.value.trim();
       if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please fill in your name and a valid email address.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
       if (form._honey.value) return;
-      send.disabled = true; send.textContent = 'Sending…';
+      send.disabled = true; send.textContent = 'Sending… this can take a few seconds';
       const data = { name, email, language: form.language.value.trim(), country: form.country.value.trim(), path: form.path.value, message: form.message.value.trim() };
       try {
         let saved = false;

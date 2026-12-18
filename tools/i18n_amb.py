@@ -112,6 +112,7 @@ T = [
 ("Country", "Krajina", "País"),
 ("What brings you to MILUJ?", "Čo vás k MILUJ privádza?", "¿Qué te trae a MILUJ?"),
 ("Send", "Odoslať", "Enviar"),
+("Sending… this can take a few seconds", "Odosielam… môže to trvať pár sekúnd", "Enviando… puede tardar unos segundos"),
 ("Your message has reached us. We will get back to you soon and invite you to a conversation.", "Vaša správa k nám dorazila. Čoskoro sa vám ozveme a pozveme vás na rozhovor.",
  "Tu mensaje nos ha llegado. Pronto te escribiremos y te invitaremos a una conversación."),
 ("The message could not be sent right now. Please write to us directly at ", "Správu sa teraz nepodarilo odoslať. Napíšte nám, prosím, priamo na ",
