@@ -1699,6 +1699,40 @@ h2.g-h,.layers h2{font-size:clamp(36px,3.6vw,56px)}
     }
   })();
 
+  /* ambassador request: same dialog style as the investor request, sent through FormSubmit */
+  (() => {
+    const dlg = document.getElementById('ambDialog'); if (!dlg) return;
+    const form = document.getElementById('ambForm'), done = document.getElementById('ambDone'), err = document.getElementById('ambError'), send = document.getElementById('ambSend');
+    const TO = 'hello.julimvillas@gmail.com', CC = 'martin.siladi@gmail.com';
+    const FORM_ID = '454dad752b8307c9a76398f86d6e9ca6';   // FormSubmit's private alias for TO (activated form), keeps the address out of the request
+    const open = lang => { form.hidden = false; done.hidden = true; err.hidden = true; if (typeof lang === 'string' && lang) form.language.value = lang; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => document.getElementById('ambNameIn').focus(), 50); };
+    const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+    window.ambOpen = open;
+    document.getElementById('ambOpen').addEventListener('click', () => open());
+    document.querySelectorAll('[data-amb-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
+    document.getElementById('ambClose').addEventListener('click', close);
+    document.getElementById('ambDoneClose').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); err.hidden = true;
+      const name = form.name.value.trim(), email = form.email.value.trim();
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please fill in your name and a valid email address.'; err.hidden = false; (name ? form.email : form.name).focus(); return; }
+      if (form._honey.value) return;
+      send.disabled = true; send.textContent = 'Sending…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
+          name, email, language: form.language.value.trim(), country: form.country.value.trim(), message: form.message.value.trim(),
+          _subject: 'MILUJ Sanctuary · new ambassador request', _cc: CC, _template: 'table', _captcha: 'false',
+          _autoresponse: 'Thank you for wanting to carry the message of MILUJ in your language. We have received your message and will soon get back to you with an invitation to a conversation with the founders. With love, the MILUJ team.'
+        }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+        form.reset(); form.hidden = true; done.hidden = false; document.getElementById('ambDoneClose').focus();
+      } catch (x) {
+        err.textContent = 'The message could not be sent right now. Please write to us directly at ' + TO + '.'; err.hidden = false;
+      } finally { send.disabled = false; send.textContent = 'Send'; }
+    });
+  })();
 })();
 </script>
 
